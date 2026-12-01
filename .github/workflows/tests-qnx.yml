@@ -50,7 +50,11 @@ jobs:
         (github.event_name == 'pull_request_target' &&
          github.event.pull_request.head.repo.full_name != github.repository)
       )
-    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@2d1dc93f0edb9f99dbcce4c0065d31d73996f04a # main (2026-11-24)
+    permissions:
+      contents: read
+      # Allows bazel.yml to prune replaced cache generations once it supports this.
+      actions: write
+    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@00b5acc27d2d569526998a8d90a65c9b47cc6b6d # bazel/v0.2.0
     with:
       test-targets: //tests/end_to_end/tests:cpp_semantics_qnx_test
       # The outer pytest runs on Linux. Its nested Bazel invocation selects

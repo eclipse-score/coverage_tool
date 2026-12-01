@@ -77,39 +77,18 @@ jobs:
           retention-days: 3
 
   end_to_end_tests:
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-      - name: Free Disk Space (Ubuntu)
-        uses: eclipse-score/more-disk-space@v1
-        with:
-          level: 4
-      - uses: eclipse-score/cicd-actions/setup-bazel-cache@setup-bazel-cache/v0.1.0
-        with:
-          disk-cache-key: end_to_end_tests
-
-      - name: Run the end-to-end pytest cases
-        run: bazel test --lockfile_mode=error --nozip_undeclared_test_outputs //tests/end_to_end/tests:all
-
-      - name: Upload end-to-end pytest results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: end-to-end-tests-report
-          # Preserve paths below bazel-testlogs for the docs job's tests-report tree.
-          path: bazel-testlogs/**/test.xml
-          if-no-files-found: ignore
-          retention-days: 3
-
-      - name: Upload coverage report of the end-to-end workspace
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: end_to_end_coverage_report
-          path: bazel-testlogs/tests/end_to_end/tests/blackbox_test/test.outputs/coverage_artifacts.zip
-          if-no-files-found: ignore
-          retention-days: 10
+    permissions:
+      contents: read
+      # Allows bazel.yml to prune replaced cache generations once it supports this.
+      actions: write
+    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@00b5acc27d2d569526998a8d90a65c9b47cc6b6d # bazel/v0.2.0
+    with:
+      test-targets: //tests/end_to_end/tests:all
+      test-args: --nozip_undeclared_test_outputs
+      cache-key: end_to_end_tests
+      # The docs job reads the test.xml files from this artifact.
+      artifact-name: end-to-end-tests-report
+      extra-artifact-paths: bazel-testlogs/tests/end_to_end/tests/blackbox_test/test.outputs/coverage_artifacts.zip
 
   docs:
     needs: [unit_tests, end_to_end_tests]
