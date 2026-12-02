@@ -31,11 +31,12 @@ The documentation is docs-as-code under [`docs/`](docs/) and published at
 - **User manual** — adoption guide (six steps), command reference,
   [constraints of use](docs/manual/constraints.rst) and
   [known problems](docs/manual/known_problems.rst).
-- **Requirements** — potential errors (HazOp style) and the tool requirements
-  the tests verify.
+- **Requirements** — the tool requirements the tests verify.
 - **Architecture** — the two-phase pipeline and the module/consumer split.
-- **Verification report** — test inventory, structural coverage of the tool,
-  static analysis, end-to-end validation, deviations.
+- **Verification** — the draft Tool Verification Report with the use cases and
+  potential malfunctions of the tool, and the verification report with test
+  inventory, structural coverage of the tool, static analysis, end-to-end
+  validation, deviations.
 
 Build it locally with `bazel run //docs:docs` (output in `docs/_build/`) or
 `bazel run //docs:live_preview`.

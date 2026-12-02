@@ -16,11 +16,10 @@ Requirements
 ============
 
 The :doc:`Tool Verification Report <../verification/tool_verification_report_draft>`
-describes the intended uses. The potential error analysis identifies failures
-that the tool requirements mitigate. Tests link to the requirements they verify.
+describes the intended uses and the potential malfunctions of the tool. Tests
+link to the requirements they verify.
 
 .. toctree::
    :maxdepth: 2
 
-   potential_errors
    tool_requirements

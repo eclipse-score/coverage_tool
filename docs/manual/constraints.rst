@@ -18,9 +18,7 @@ Constraints of use
 ==================
 
 The correctness of the coverage figures depends on the environment and on how
-the tool is invoked. Each constraint below mitigates one of the potential errors
-in :doc:`../requirements/potential_errors`; the Tool Verification Report refers
-to them by their anchors.
+the tool is invoked.
 
 .. _cstr_coverage_environment:
 

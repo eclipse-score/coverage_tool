@@ -356,7 +356,7 @@ scope is a dependency of that generator. The aspect therefore resolves
 ``select()`` and toolchains for the host platform unless the scope's
 ``platform`` attribute names the run's target platform; its transition sets
 ``--platforms`` next to ``--collect_code_coverage`` for the traversal, the
-baseline objects and the gcno notes (ERR-14). The report generator itself
+baseline objects and the gcno notes. The report generator itself
 keeps running on the host.
 
 The scope exports a file allowlist, the source files, a header path map and
@@ -380,7 +380,7 @@ as well as the tests. In the integration workspace,
 production code under ``//score`` can use ``^//score[/:]``. Relying on Bazel's
 guessed filter can omit libraries tested from a separate ``test/`` package.
 Report-time scope filtering then selects which instrumented files count.
-The reporters warn about suspected omissions of this kind (ERR-13).
+The reporters warn about suspected omissions of this kind.
 
 For LLVM, ``--experimental_use_llvm_covmap`` and the C++ ``coverage`` feature
 enable coverage maps; ``rules_rust`` enables Rust coverage instrumentation when
