@@ -483,7 +483,7 @@
                   
   <section id="architecture">
 <h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-c3b0452d">
+<div class="need_container docutils container" id="SNCB-96866e43">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__coverage_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -781,7 +781,7 @@ scope is a dependency of that generator. The aspect therefore resolves
 <code class="docutils literal notranslate"><span class="pre">select()</span></code> and toolchains for the host platform unless the scope’s
 <code class="docutils literal notranslate"><span class="pre">platform</span></code> attribute names the run’s target platform; its transition sets
 <code class="docutils literal notranslate"><span class="pre">--platforms</span></code> next to <code class="docutils literal notranslate"><span class="pre">--collect_code_coverage</span></code> for the traversal, the
-baseline objects and the gcno notes (ERR-14). The report generator itself
+baseline objects and the gcno notes. The report generator itself
 keeps running on the host.</p>
 <p>The scope exports a file allowlist, the source files, a header path map and
 backend-specific baseline manifests. The path map translates Bazel-generated
@@ -802,7 +802,7 @@ as well as the tests. In the integration workspace,
 production code under <code class="docutils literal notranslate"><span class="pre">//score</span></code> can use <code class="docutils literal notranslate"><span class="pre">^//score[/:]</span></code>. Relying on Bazel’s
 guessed filter can omit libraries tested from a separate <code class="docutils literal notranslate"><span class="pre">test/</span></code> package.
 Report-time scope filtering then selects which instrumented files count.
-The reporters warn about suspected omissions of this kind (ERR-13).</p>
+The reporters warn about suspected omissions of this kind.</p>
 <p>For LLVM, <code class="docutils literal notranslate"><span class="pre">--experimental_use_llvm_covmap</span></code> and the C++ <code class="docutils literal notranslate"><span class="pre">coverage</span></code> feature
 enable coverage maps; <code class="docutils literal notranslate"><span class="pre">rules_rust</span></code> enables Rust coverage instrumentation when
 the toolchain provides coverage tools. Continuous profiling and runtime counter
