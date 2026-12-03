@@ -98,9 +98,9 @@ tool requirements. Uncertain detection counts as insufficient.
          tool_req__coverage_just_markers,
          tool_req__coverage_eff_html
 
-      The HTML or LCOV report shows a line or branch direction as executed or
-      justified although no test executed it and no justification applies, or
-      does not show it at all.
+      The HTML or LCOV report shows a line or branch direction as executed
+      although no test executed it, or does not show it at all, or the HTML
+      report marks it as justified although no justification applies.
 
       **Possible causes:** Counts are attributed to the wrong location, a
       justification marker takes effect on more lines than it encloses, or a
@@ -122,11 +122,12 @@ tool requirements. Uncertain detection counts as insufficient.
          tool_req__coverage_just_markers,
          tool_req__coverage_instrumentation_hint
 
-      The HTML or LCOV report shows a line or branch direction as a gap
-      although a test executed it or a justification applies.
+      The HTML or LCOV report shows a line or branch direction as unexecuted
+      although a test executed it, or the HTML report does not mark it as
+      justified although a justification applies.
 
-      **Possible causes:** A test's counters are lost, or the report does not
-      mark a justified line.
+      **Possible causes:** A test's counters are lost, or the HTML report does
+      not mark a justified line.
 
       **Effect:** Contributors look for a missing test that is not missing.
       Safety is not affected.
@@ -368,7 +369,8 @@ tool requirements. Uncertain detection counts as insufficient.
 
       The run reaches a verdict, but the archive lacks an artifact a complete
       archive contains: the HTML report, the LCOV data, the list of files
-      without coverage data, the justification report or test results.
+      without coverage data, test results or, where justifications are used,
+      the justification report.
 
       **Possible causes:** The tool does not copy an artifact, or accepts a
       run that did not produce it.
