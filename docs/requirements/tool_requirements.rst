@@ -334,6 +334,25 @@ Report
    be categorised as not instrumentable
    (:need:`tool_req__coverage_report_unmapped`).
 
+.. tool_req:: gcov backend excludes exception edges from branch coverage
+   :id: tool_req__coverage_gcov_throw_branches
+   :version: 1
+   :implemented: YES
+   :tags: report, gcov
+   :safety: ASIL_B
+   :satisfies: gd_req__verification_reporting
+
+   When ``--exclude-throw-branches`` is given (``exclude_throw_branches`` on
+   ``score_coverage_reporter``), the gcov reporter shall remove from the
+   merged data every branch that gcov marks ``throw`` in the ``.gcno``
+   baseline of the line (the exception edge GCC adds to a call that may
+   throw), identified by the same per-line branch index as Bazel's collector
+   writes to ``BRDA``, and shall recompute ``BRF`` and ``BRH`` from the
+   remaining branches. A line for which the translation units of the scope
+   report differing branch layouts shall be left unchanged. The number of
+   removed branches and of lines left unchanged shall be logged. Without the
+   option the exception edges shall be reported as branches.
+
 .. tool_req:: gcov backend HTML and summary through gcovr
    :id: tool_req__coverage_gcov_html
    :version: 1

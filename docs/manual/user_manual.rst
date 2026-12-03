@@ -315,6 +315,7 @@ that built the tests. The example below uses SDP 8.0.5 on x86-64. Expose
        backend = "gcov",
        coverage_scope = ":coverage_scope_qnx",  # platform = the QNX platform, see step 3
        gcov = "@qnx_sdp_8_0_5_pkg//:gcov_x86_64",
+       exclude_throw_branches = True,  # optional, see "Known differences" below
        tags = ["manual"],  # keeps `bazel build //...` on a Linux host from fetching the QNX SDP
    )
 
@@ -367,11 +368,17 @@ Run and report as on Linux, with the platform filter for justifications:
        --yaml tools/coverage/coverage_justifications.yaml --archive-dir coverage_qnx_artifacts
 
 Known differences to the LLVM backend: gcov has no lines for unused inline
-functions and for closing braces; gcov counts every conditional jump the
-compiler emits as a branch, including exception-handling edges, so branch
-percentages are structurally lower than LLVM's; the report lists the
-toolchain's line semantics, not LLVM's, so the two reports are compared per
-file, not merged. Headers a workspace target vendors from an external
+functions and for closing braces; the report lists the toolchain's line
+semantics, not LLVM's, so the two reports are compared per file, not merged.
+
+gcov counts every conditional jump the compiler emits as a branch, including
+the exception edge GCC adds to each call that may throw (marked ``throw`` in
+gcov's output), so branch percentages are structurally lower than LLVM's.
+Those edges are no decisions in the source and make lines without any
+conditional partially covered. With ``exclude_throw_branches = True`` on
+``score_coverage_reporter`` the reporter removes them and reports the
+remaining branches; a line whose branch layout differs between translation
+units (a header inlined under different conditions) is left as reported. Headers a workspace target vendors from an external
 repository are measured as long as the vendoring target is inside the
 instrumentation filter (Bazel's collector keeps the sources of instrumented
 targets, external headers included).
