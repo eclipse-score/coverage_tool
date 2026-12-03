@@ -73,10 +73,11 @@ class ConvertTest(unittest.TestCase):
 
     def test_one_package_per_directory_one_class_per_file(self):
         root = _convert()
-        packages = {p.get("name"): p for p in root.iter("package")}
+        packages = {p.get("name", ""): p for p in root.iter("package")}
         self.assertEqual(sorted(packages), ["rust", "src.foo"])
         cls = packages["src.foo"].find("classes/class")
-        self.assertEqual(cls.get("filename"), "src/foo/a.cpp")
+        self.assertIsNotNone(cls)
+        self.assertEqual(cls.get("filename") if cls is not None else None, "src/foo/a.cpp")
 
     def test_branch_line_has_condition_coverage(self):
         root = _convert()

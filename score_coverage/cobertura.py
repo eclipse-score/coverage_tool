@@ -123,7 +123,7 @@ def _class_element(name: str, file: _File) -> tuple[ET.Element, int, int, int, i
             covered, total = _line_branches(per_line)
             attrs["branch"] = "true"
             attrs["condition-coverage"] = f"{100 * covered // total}% ({covered}/{total})"
-        line_el = ET.SubElement(lines_el, "line", **attrs)
+        line_el = ET.SubElement(lines_el, "line", attrs)
         if per_line:
             conditions = ET.SubElement(line_el, "conditions")
             for index, key in enumerate(sorted(per_line)):
@@ -152,7 +152,7 @@ def lcov_to_cobertura(content: str) -> str:
     for directory in sorted(packages):
         entries = packages[directory]
         sums = [sum(entry[i] for entry in entries) for i in (1, 2, 3, 4)]
-        totals = [a + b for a, b in zip(totals, sums)]
+        totals = [a + b for a, b in zip(totals, sums, strict=True)]
         package = ET.SubElement(
             packages_el,
             "package",
