@@ -858,7 +858,7 @@ evidence.</p>
 <p>The draft uses the existing security classification provisionally. The
 evaluation will confirm security relevance and record the exact tool release
 or source revision.</p>
-<div class="need_container docutils container" id="SNCB-3ee80f6f">
+<div class="need_container docutils container" id="SNCB-037423ae">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_doc_tool table" id="doc_tool__score_coverage">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1223,7 +1223,7 @@ table.tool-qualification-report tbody a {
 </div>
 </td>
 <td><p>YES</p></td>
-<td><p>Inspection of the module verification report</p></td>
+<td><p>—</p></td>
 <td><p>NO</p></td>
 <td><p>LOW</p></td>
 </tr>
@@ -1238,7 +1238,7 @@ table.tool-qualification-report tbody a {
 </div>
 </td>
 <td><p>YES</p></td>
-<td><p>Inspection of the module verification report</p></td>
+<td><p>—</p></td>
 <td><p>NO</p></td>
 <td><p>LOW</p></td>
 </tr>
@@ -1253,7 +1253,7 @@ table.tool-qualification-report tbody a {
 </div>
 </td>
 <td><p>YES</p></td>
-<td><p>Code review of justifications and markers</p></td>
+<td><p>—</p></td>
 <td><p>NO</p></td>
 <td><p>LOW</p></td>
 </tr>
@@ -1268,7 +1268,7 @@ table.tool-qualification-report tbody a {
 </div>
 </td>
 <td><p>YES</p></td>
-<td><p>Inspection of the module verification report</p></td>
+<td><p>—</p></td>
 <td><p>NO</p></td>
 <td><p>LOW</p></td>
 </tr>
@@ -1283,7 +1283,7 @@ table.tool-qualification-report tbody a {
 </div>
 </td>
 <td><p>YES</p></td>
-<td><p>Inspection of the module verification report</p></td>
+<td><p>—</p></td>
 <td><p>NO</p></td>
 <td><p>LOW</p></td>
 </tr>
@@ -1298,7 +1298,7 @@ table.tool-qualification-report tbody a {
 </div>
 </td>
 <td><p>YES</p></td>
-<td><p>Inspection of the module verification report</p></td>
+<td><p>—</p></td>
 <td><p>NO</p></td>
 <td><p>LOW</p></td>
 </tr>
@@ -1313,7 +1313,7 @@ table.tool-qualification-report tbody a {
 </div>
 </td>
 <td><p>YES</p></td>
-<td><p>Inspection of the module verification report</p></td>
+<td><p>—</p></td>
 <td><p>NO</p></td>
 <td><p>LOW</p></td>
 </tr>
@@ -1558,7 +1558,7 @@ has to reject is. A run that ends without a verdict is not listed, because its
 output is not used.</p>
 <p>Detection credits only measures outside the tool; the tool’s own checks are
 tool requirements. Uncertain detection counts as insufficient.</p>
-<div class="need_container docutils container" id="SNCB-c19da8d2">
+<div class="need_container docutils container" id="SNCB-79b78b5d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__score_coverage__coverage_review">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1593,7 +1593,7 @@ where to add tests or justify remaining gaps.</p>
 <p>Both usually inspect the HTML report, with justification
 annotations when enabled. An IDE can also import the tool’s LCOV
 report and display the raw coverage data.</p>
-<div class="need_container docutils container" id="SNCB-5fdef38e">
+<div class="need_container docutils container" id="SNCB-5e86b61c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__hidden">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1622,9 +1622,9 @@ report and display the raw coverage data.</p>
 </td>
 <td class="meta" colspan="3"></td>
 </tr>
-<tr class="content row-odd"><td class="content" colspan="6"><p>The HTML or LCOV report shows a line or branch direction as executed or
-justified although no test executed it and no justification applies, or
-does not show it at all.</p>
+<tr class="content row-odd"><td class="content" colspan="6"><p>The HTML or LCOV report shows a line or branch direction as executed
+although no test executed it, or does not show it at all, or the HTML
+report marks it as justified although no justification applies.</p>
 <p><strong>Possible causes:</strong> Counts are attributed to the wrong location, a
 justification marker takes effect on more lines than it encloses, or a
 file is absent from the report.</p>
@@ -1649,7 +1649,7 @@ affected.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-fc8fa1ff">
+<div class="need_container docutils container" id="SNCB-6661d90d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__phantom">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1678,10 +1678,11 @@ affected.</p>
 </td>
 <td class="meta" colspan="3"></td>
 </tr>
-<tr class="content row-odd"><td class="content" colspan="6"><p>The HTML or LCOV report shows a line or branch direction as a gap
-although a test executed it or a justification applies.</p>
-<p><strong>Possible causes:</strong> A test’s counters are lost, or the report does not
-mark a justified line.</p>
+<tr class="content row-odd"><td class="content" colspan="6"><p>The HTML or LCOV report shows a line or branch direction as unexecuted
+although a test executed it, or the HTML report does not mark it as
+justified although a justification applies.</p>
+<p><strong>Possible causes:</strong> A test’s counters are lost, or the HTML report does
+not mark a justified line.</p>
 <p><strong>Effect:</strong> Contributors look for a missing test that is not missing.
 Safety is not affected.</p>
 </td>
@@ -1716,7 +1717,7 @@ Safety is not affected.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-3ac9cba8">
+<div class="need_container docutils container" id="SNCB-386f9b65">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__score_coverage__ci_gate">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1751,7 +1752,7 @@ justifications. The check fails if coverage is below the threshold or
 the run produces no verdict.</p>
 <p>For example, the <a class="reference external" href="https://github.com/eclipse-score/lifecycle/blob/7d7f67d364e5999ca8665bf35fe98098f12a0208/.github/workflows/code_coverage.yml#L49-L53">Lifecycle coverage workflow</a>
 sets <code class="docutils literal notranslate"><span class="pre">COVERAGE_THRESHOLD</span></code> when it runs coverage in CI.</p>
-<div class="need_container docutils container" id="SNCB-e61c4332">
+<div class="need_container docutils container" id="SNCB-706d1eb0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__passes">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1803,7 +1804,7 @@ gate. Safety is not affected.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-768c2649">
+<div class="need_container docutils container" id="SNCB-53480f63">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__fails">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1870,7 +1871,7 @@ Safety is not affected.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-6b9a9061">
+<div class="need_container docutils container" id="SNCB-a46a2c04">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__score_coverage__module_evidence">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1916,7 +1917,7 @@ the revision is suitable for safety-related use.</p>
 <p>Line coverage is not statement coverage: a line counts as executed
 when any code on it ran. Branch coverage shows the untaken path of a
 condition on such a line.</p>
-<div class="need_container docutils container" id="SNCB-8d95cf1d">
+<div class="need_container docutils container" id="SNCB-827b802e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__hits">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1937,7 +1938,6 @@ condition on such a line.</p>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
-<div class="line"><span class="needs_safety_measures"><span class="needs_label">safety_measures: </span><span class="needs_data">Inspection of the module verification report</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="parent_needs"><span><a class="reference internal" href="#tool_usecase__score_coverage__module_evidence" title="potential_tool_malfunction__coverage__hits">tool_usecase__score_coverage__module_evidence</a></span></span></div>
@@ -1954,8 +1954,8 @@ from outside the run is merged in, or counts are attributed to another
 file.</p>
 <p><strong>Effect:</strong> The evidence counts the location as tested. A missing test
 or unintended functionality there stays undetected.</p>
-<p><strong>Detection:</strong> The inspection checks the recorded figures, not
-individual hit counts. Detection is insufficient.</p>
+<p><strong>Detection:</strong> Nothing in the intended use compares a hit count with
+what the tests executed. Detection is insufficient.</p>
 </td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
@@ -1972,7 +1972,7 @@ individual hit counts. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d6aeb9b9">
+<div class="need_container docutils container" id="SNCB-dbe22268">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__missing">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1993,7 +1993,6 @@ individual hit counts. Detection is insufficient.</p>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
-<div class="line"><span class="needs_safety_measures"><span class="needs_label">safety_measures: </span><span class="needs_data">Inspection of the module verification report</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="parent_needs"><span><a class="reference internal" href="#tool_usecase__score_coverage__module_evidence" title="potential_tool_malfunction__coverage__missing">tool_usecase__score_coverage__module_evidence</a></span></span></div>
@@ -2013,8 +2012,8 @@ merge into one record.</p>
 <p><strong>Effect:</strong> The absent code shows no gap and counts in no figure. A
 missing test or unintended functionality there stays undetected.</p>
 <p><strong>Detection:</strong> The inspection sees the files the list names. It has no
-independent inventory of the in-scope code to notice an omitted file or
-line. Detection is insufficient.</p>
+independent inventory of the in-scope code to notice an omitted file,
+line or branch direction. Detection is insufficient.</p>
 </td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
@@ -2031,7 +2030,7 @@ line. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-099581e7">
+<div class="need_container docutils container" id="SNCB-b3103a77">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__justify">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2052,7 +2051,6 @@ line. Detection is insufficient.</p>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
-<div class="line"><span class="needs_safety_measures"><span class="needs_label">safety_measures: </span><span class="needs_data">Code review of justifications and markers</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="parent_needs"><span><a class="reference internal" href="#tool_usecase__score_coverage__module_evidence" title="potential_tool_malfunction__coverage__justify">tool_usecase__score_coverage__module_evidence</a></span></span></div>
@@ -2087,7 +2085,7 @@ the tool applies it. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-51c175e8">
+<div class="need_container docutils container" id="SNCB-83acd5eb">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__figures">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2108,7 +2106,6 @@ the tool applies it. Detection is insufficient.</p>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
-<div class="line"><span class="needs_safety_measures"><span class="needs_label">safety_measures: </span><span class="needs_data">Inspection of the module verification report</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="parent_needs"><span><a class="reference internal" href="#tool_usecase__score_coverage__module_evidence" title="potential_tool_malfunction__coverage__figures">tool_usecase__score_coverage__module_evidence</a></span></span></div>
@@ -2145,7 +2142,7 @@ not how they were computed. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ec31c7e3">
+<div class="need_container docutils container" id="SNCB-d6a7e3c5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__origin">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2166,7 +2163,6 @@ not how they were computed. Detection is insufficient.</p>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
-<div class="line"><span class="needs_safety_measures"><span class="needs_label">safety_measures: </span><span class="needs_data">Inspection of the module verification report</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="parent_needs"><span><a class="reference internal" href="#tool_usecase__score_coverage__module_evidence" title="potential_tool_malfunction__coverage__origin">tool_usecase__score_coverage__module_evidence</a></span></span></div>
@@ -2205,7 +2201,7 @@ insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-0b1c3e4f">
+<div class="need_container docutils container" id="SNCB-e713bb55">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__archive">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2226,7 +2222,6 @@ insufficient.</p>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
-<div class="line"><span class="needs_safety_measures"><span class="needs_label">safety_measures: </span><span class="needs_data">Inspection of the module verification report</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="parent_needs"><span><a class="reference internal" href="#tool_usecase__score_coverage__module_evidence" title="potential_tool_malfunction__coverage__archive">tool_usecase__score_coverage__module_evidence</a></span></span></div>
@@ -2238,7 +2233,8 @@ insufficient.</p>
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><p>The run reaches a verdict, but the archive lacks an artifact a complete
 archive contains: the HTML report, the LCOV data, the list of files
-without coverage data, the justification report or test results.</p>
+without coverage data, test results or, where justifications are used,
+the justification report.</p>
 <p><strong>Possible causes:</strong> The tool does not copy an artifact, or accepts a
 run that did not produce it.</p>
 <p><strong>Effect:</strong> What the absent artifact would show does not reach the
@@ -2262,7 +2258,7 @@ insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f0da0ad7">
+<div class="need_container docutils container" id="SNCB-a0c48015">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__invalid">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2283,7 +2279,6 @@ insufficient.</p>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
-<div class="line"><span class="needs_safety_measures"><span class="needs_label">safety_measures: </span><span class="needs_data">Inspection of the module verification report</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="parent_needs"><span><a class="reference internal" href="#tool_usecase__score_coverage__module_evidence" title="potential_tool_malfunction__coverage__invalid">tool_usecase__score_coverage__module_evidence</a></span></span></div>
@@ -2319,7 +2314,7 @@ evidence from invalid. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-9d2424a6">
+<div class="need_container docutils container" id="SNCB-fd5d08ae">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__under">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
