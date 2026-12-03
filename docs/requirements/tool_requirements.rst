@@ -277,7 +277,9 @@ Report
 
    The reporter's output shall be a zip containing ``html_report/`` (llvm-cov
    HTML with branch counts), ``lcov_report/lcov.dat`` (LCOV with line and
-   branch records) and ``text_report/summary.txt`` (llvm-cov text summary), with
+   branch records), ``cobertura_report/cobertura.xml`` (the same data as
+   Cobertura XML, independent of the backend) and ``text_report/summary.txt``
+   (llvm-cov text summary), with
    ``llvm-cov`` warnings kept out of the LCOV data. When no valid per-test
    output exists, the output shall be an empty zip. The gcov backend shall
    produce the same layout (see :need:`tool_req__coverage_gcov_html`).
@@ -345,7 +347,8 @@ Report
    The gcov reporter shall render ``html_report/`` with gcovr from the merged
    data (``index.html`` plus one page per file with branch information, the
    sources staged under their canonical paths) and ``text_report/summary.txt``
-   from the same data, and shall write ``lcov_report/lcov.dat`` and
+   from the same data, and shall write ``lcov_report/lcov.dat``,
+   ``cobertura_report/cobertura.xml`` and
    ``text_report/unmapped_files.txt`` in the same format as the LLVM backend,
    so that ``generate_coverage_html``, the justification layer and the archive
    need no backend-specific handling.
@@ -583,7 +586,8 @@ Summary and archive
    :satisfies: gd_req__verification_reporting, gd_req__verification_report_archiving
 
    With ``--archive-dir`` the tool shall assemble the HTML report, the LCOV data
-   as ``coverage_report.dat``, the justification report directory and the
+   as ``coverage_report.dat``, the Cobertura XML as ``coverage_report.xml``
+   (when the report contains it), the justification report directory and the
    ``test.xml`` files of the selected ``bazel-testlogs`` subtree with their
    paths preserved, also when the gate fails; a missing test-logs directory
    shall be an error.

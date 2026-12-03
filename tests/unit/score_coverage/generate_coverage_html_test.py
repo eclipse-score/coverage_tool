@@ -47,6 +47,9 @@ def _write(path: Path, content: str) -> Path:
     return path
 
 
+COBERTURA_STUB = "<coverage/>"
+
+
 def _make_workspace(
     root: Path,
     lcov: str = LCOV_25_PERCENT,
@@ -62,6 +65,7 @@ def _make_workspace(
             zf.writestr("html_report/index.html", "<html>report</html>")
             zf.writestr("html_report/style.css", "body {}")
         zf.writestr("lcov_report/lcov.dat", lcov)
+        zf.writestr("cobertura_report/cobertura.xml", COBERTURA_STUB)
         zf.writestr("text_report/summary.txt", "TOTAL 50%")
         if unmapped is not None:
             zf.writestr("text_report/unmapped_files.txt", unmapped)
@@ -336,11 +340,17 @@ class RunWithoutYamlTest(unittest.TestCase):
         )
         self.assertEqual(rc, gch.EXIT_OK)
         base = self.root / "artifacts_dir"
-        for rel in ["coverage_linux/index.html", "coverage_report.dat", "bazel-testlogs/pkg/some_test/test.xml"]:
+        for rel in [
+            "coverage_linux/index.html",
+            "coverage_report.dat",
+            "coverage_report.xml",
+            "bazel-testlogs/pkg/some_test/test.xml",
+        ]:
             with self.subTest(rel=rel):
                 self.assertTrue((base / rel).is_file())
         self.assertFalse((base / "bazel-testlogs/pkg/some_test/test.log").exists())
         self.assertEqual((base / "coverage_report.dat").read_text(encoding="utf-8"), LCOV_25_PERCENT)
+        self.assertEqual((base / "coverage_report.xml").read_text(encoding="utf-8"), COBERTURA_STUB)
         self.assertIn("Coverage artifacts written to: artifacts_dir/", out)
 
     def test_archive_zip_layout(self):
