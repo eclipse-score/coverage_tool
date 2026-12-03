@@ -13,7 +13,7 @@
 """Generate the HTML coverage report from `bazel coverage` output and gate it.
 
 The LLVM pipeline's reporter leaves a zip at bazel-out/_coverage/_coverage_report.dat
-containing html_report/, lcov_report/ and text_report/. This tool
+containing html_report/, lcov_report/, cobertura_report/ and text_report/. This tool
 
 1. extracts the HTML report into the output directory,
 2. optionally applies coverage justifications (--yaml) and computes the
@@ -335,8 +335,9 @@ def assemble_artifacts(
     lcov: Path,
     justification_dir: Path | None,
     unmapped: Path | None = None,
+    cobertura: Path | None = None,
 ) -> None:
-    """Copy JUnit XMLs (tree preserved), HTML report, LCOV, unmapped-files list and justification report."""
+    """Copy JUnit XMLs (tree preserved), HTML report, LCOV, Cobertura, unmapped-files list and justification report."""
     dest.mkdir(parents=True, exist_ok=True)
     testlogs = workspace / "bazel-testlogs" / testlogs_subdir if testlogs_subdir else workspace / "bazel-testlogs"
     if not testlogs.is_dir():
@@ -349,6 +350,8 @@ def assemble_artifacts(
     shutil.copytree(output_dir, dest / output_dir.name, dirs_exist_ok=True)
     if lcov.is_file():
         shutil.copy2(lcov, dest / "coverage_report.dat")
+    if cobertura is not None and cobertura.is_file():
+        shutil.copy2(cobertura, dest / "coverage_report.xml")
     if unmapped is not None and unmapped.is_file():
         shutil.copy2(unmapped, dest / "unmapped_files.txt")
     if justification_dir is not None and justification_dir.is_dir():
@@ -377,6 +380,7 @@ def run(opts: Options, workspace: Path, environ: dict | None = None) -> int:
         print(f"Coverage report written to: {output_dir}")
 
         lcov = extract_dir / "lcov_report" / "lcov.dat"
+        cobertura = extract_dir / "cobertura_report" / "cobertura.xml"
         unmapped = extract_dir / "text_report" / "unmapped_files.txt"
         report_unmapped_files(unmapped)
         justification_dir: Path | None = None
@@ -408,7 +412,7 @@ def run(opts: Options, workspace: Path, environ: dict | None = None) -> int:
             if archive_dir.exists():
                 shutil.rmtree(archive_dir)
             assemble_artifacts(
-                archive_dir, workspace, opts.testlogs_subdir, output_dir, lcov, justification_dir, unmapped
+                archive_dir, workspace, opts.testlogs_subdir, output_dir, lcov, justification_dir, unmapped, cobertura
             )
             print(f"Coverage artifacts written to: {opts.archive_dir}/")
 
@@ -416,7 +420,9 @@ def run(opts: Options, workspace: Path, environ: dict | None = None) -> int:
             tree = workspace / "artifacts"
             if tree.exists():
                 shutil.rmtree(tree)
-            assemble_artifacts(tree, workspace, opts.testlogs_subdir, output_dir, lcov, justification_dir, unmapped)
+            assemble_artifacts(
+                tree, workspace, opts.testlogs_subdir, output_dir, lcov, justification_dir, unmapped, cobertura
+            )
             shutil.make_archive(str(workspace / opts.archive), "zip", root_dir=workspace, base_dir="artifacts")
             shutil.rmtree(tree)
             print(f"Coverage archive written to: {opts.archive}.zip")
