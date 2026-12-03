@@ -73,6 +73,10 @@ class FileRecord:
     """(line, block, branch) -> taken count, or None when the block was never reached ('-')."""
     functions: dict[str, tuple[int, int]] = field(default_factory=dict)
     """function name -> (start line, execution count)."""
+    layouts: dict[int, set[tuple[bool, ...]]] = field(default_factory=dict)
+    """line -> the branch layouts gcov reported for it (one ``throw`` flag per branch, in branch
+    order), one layout per translation unit that compiled the line. Baseline records only; LCOV
+    carries no such mark."""
 
     def add(self, other: "FileRecord") -> None:
         """Accumulate another record of the same file (another test's run): counts add up."""
@@ -87,6 +91,8 @@ class FileRecord:
         for name, (line, count) in other.functions.items():
             _, current = self.functions.get(name, (line, 0))
             self.functions[name] = (line, current + count)
+        for line, layouts in other.layouts.items():
+            self.layouts.setdefault(line, set()).update(layouts)
 
     def zeroed(self) -> "FileRecord":
         """The same structure with every count at zero (a baseline entry)."""
@@ -94,6 +100,7 @@ class FileRecord:
             lines=dict.fromkeys(self.lines, 0),
             branches={key: (None if count is None else 0) for key, count in self.branches.items()},
             functions={name: (line, 0) for name, (line, _) in self.functions.items()},
+            layouts={line: set(layouts) for line, layouts in self.layouts.items()},
         )
 
 
@@ -161,6 +168,13 @@ def main(argv: list[str] | None = None) -> None:
     report_selection(selection, not_instrumented)
 
     merged = merge_records(tested, baseline, selection)
+    if args.exclude_throw_branches:
+        dropped, ambiguous = drop_throw_branches(merged, baseline)
+        print(
+            f"INFO: Dropped {dropped} exception branches (gcov 'throw' edges); "
+            f"{ambiguous} lines with differing branch layouts kept as reported.",
+            file=sys.stderr,
+        )
 
     # Stage the in-scope sources so gcovr can render them (generated headers
     # and external repositories are not reachable through the workspace).
@@ -412,6 +426,7 @@ def records_from_gcov_json(data: dict) -> dict[str, FileRecord]:
     for entry in data.get("files", []):
         rec = FileRecord()
         blocks: dict[int, int] = defaultdict(int)
+        throw_flags: dict[int, list[bool]] = defaultdict(list)
         for line in entry.get("lines", []):
             number = int(line["line_number"])
             rec.lines[number] = rec.lines.get(number, 0) + int(line.get("count", 0))
@@ -419,6 +434,8 @@ def records_from_gcov_json(data: dict) -> dict[str, FileRecord]:
                 index = blocks[number]
                 blocks[number] += 1
                 rec.branches[(number, "0", str(index))] = int(branch.get("count", 0))
+                throw_flags[number].append(bool(branch.get("throw", False)))
+        rec.layouts = {number: {tuple(flags)} for number, flags in throw_flags.items()}
         for function in entry.get("functions", []):
             rec.functions[function["name"]] = (
                 int(function.get("start_line", 0)),
@@ -426,6 +443,34 @@ def records_from_gcov_json(data: dict) -> dict[str, FileRecord]:
             )
         records[entry["file"]] = rec
     return records
+
+
+def drop_throw_branches(merged: dict[str, FileRecord], baseline: dict[str, FileRecord]) -> tuple[int, int]:
+    """Remove the exception edges from ``merged`` in place; returns (branches dropped, lines left as is).
+
+    GCC adds a branch for the exception edge of every call that may throw and
+    gcov marks it ``throw`` in its JSON output. Bazel's collector drops the mark
+    when it writes LCOV, so the per-test data counts these edges like source-level
+    decisions. The mark survives in the baseline (``gcov`` over the ``.gcno``),
+    whose branch numbering is the same sequential index per line as the
+    collector's, so the baseline tells which ``BRDA`` entries are exception edges.
+
+    A line that several translation units report with differing branch layouts
+    (a header inlined under different conditions) cannot be mapped reliably and
+    is left unchanged.
+    """
+    dropped = ambiguous = 0
+    for name, rec in merged.items():
+        layouts = baseline[name].layouts if name in baseline else {}
+        for line, variants in layouts.items():
+            if len(variants) > 1:
+                ambiguous += any(True in layout for layout in variants)
+                continue
+            (layout,) = variants
+            for index, is_throw in enumerate(layout):
+                if is_throw and rec.branches.pop((line, "0", str(index)), None) is not None:
+                    dropped += 1
+    return dropped, ambiguous
 
 
 # -----------------------------------------------------------------------------
@@ -507,6 +552,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--gcno_manifest", type=str, default=None, help="Rlocation path to the gcno manifest")
     parser.add_argument("--workspace_root", type=str, required=True, help="Real workspace root path")
     parser.add_argument("--gcov", type=str, default=None, help="Rlocation path to the toolchain's gcov binary")
+    parser.add_argument(
+        "--exclude-throw-branches",
+        action="store_true",
+        help="Drop the exception edges GCC adds to calls that may throw (gcov's 'throw' mark) from branch coverage",
+    )
     return parser.parse_args(argv)
 
 

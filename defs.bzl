@@ -75,6 +75,7 @@ def score_coverage_reporter(
         module_bazel = "//:MODULE.bazel",
         backend = "llvm",
         gcov = None,
+        exclude_throw_branches = False,
         **kwargs):
     """Declare the consumer-side coverage report generator.
 
@@ -106,6 +107,10 @@ def score_coverage_reporter(
             .gcno/.gcda files, e.g. "@score_qcc_x86_64_toolchain_pkg//:gcov" or
             "@score_gcc_x86_64_toolchain_pkg//:gcov". Required for
             backend = "gcov".
+        exclude_throw_branches: gcov backend only. Drop the exception edges
+            GCC adds to calls that may throw (gcov's "throw" mark) from branch
+            coverage; see the user manual, "Known differences to the LLVM
+            backend". Default False: the edges are counted as branches.
         **kwargs: Common rule attributes (testonly, visibility, tags, ...).
     """
     if backend == "llvm" and (not llvm_cov or not llvm_profdata):
@@ -121,5 +126,6 @@ def score_coverage_reporter(
         llvm_profdata = llvm_profdata,
         llvm_cxxfilt = llvm_cxxfilt,
         gcov = gcov,
+        exclude_throw_branches = exclude_throw_branches,
         **kwargs
     )

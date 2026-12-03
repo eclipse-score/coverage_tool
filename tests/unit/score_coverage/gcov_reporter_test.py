@@ -105,6 +105,56 @@ GCOV_JSON = {
 }
 
 
+# A call that may throw on line 17 (gcov marks its exception edge "throw") and a
+# plain `if` on line 18; Bazel's collector numbers both lines' branches 0, 1.
+GCOV_JSON_THROW = {
+    "format_version": "1",
+    "gcc_version": "12.2.0",
+    "current_working_directory": "/proc/self/cwd",
+    "data_file": "call.pic.gcno",
+    "files": [
+        {
+            "file": "src/call.cpp",
+            "functions": [{"name": "_Z1gv", "start_line": 16, "end_line": 20, "execution_count": 0}],
+            "lines": [
+                {
+                    "line_number": 17,
+                    "count": 0,
+                    "unexecuted_block": True,
+                    "branches": [
+                        {"count": 0, "throw": False, "fallthrough": True},
+                        {"count": 0, "throw": True, "fallthrough": False},
+                    ],
+                },
+                {
+                    "line_number": 18,
+                    "count": 0,
+                    "unexecuted_block": True,
+                    "branches": [
+                        {"count": 0, "throw": False, "fallthrough": False},
+                        {"count": 0, "throw": False, "fallthrough": True},
+                    ],
+                },
+            ],
+        }
+    ],
+}
+
+LCOV_CALL = """SF:src/call.cpp
+DA:17,3
+DA:18,3
+BRDA:17,0,0,3
+BRDA:17,0,1,0
+BRDA:18,0,0,2
+BRDA:18,0,1,1
+BRF:4
+BRH:3
+LF:2
+LH:2
+end_of_record
+"""
+
+
 def _fake_gcov(path: Path, payload: dict) -> Path:
     path.write_text(
         "#!/usr/bin/env python3\nimport json, sys\n"
@@ -272,6 +322,52 @@ class BaselineTest(unittest.TestCase):
         self.assertEqual(merged["src/a.cpp"].lines, {3: 2, 4: 1, 5: 0})
         self.assertEqual(merged["src/uncovered.cpp"].lines, {16: 0, 17: 0})
         self.assertEqual(merged["src/uncovered.cpp"].functions, {"_Z1fv": (16, 0)})
+
+
+@verifies("tool_req__coverage_gcov_throw_branches")
+class ThrowBranchesTest(unittest.TestCase):
+    def test_records_from_gcov_json_keeps_the_throw_layout_per_line(self):
+        rec = gcov_reporter.records_from_gcov_json(GCOV_JSON_THROW)["src/call.cpp"]
+        self.assertEqual(rec.layouts, {17: {(False, True)}, 18: {(False, False)}})
+        self.assertEqual(
+            gcov_reporter.records_from_gcov_json(GCOV_JSON)["src/uncovered.cpp"].layouts, {17: {(False, False)}}
+        )
+
+    def test_add_and_zeroed_carry_the_layouts_of_every_translation_unit(self):
+        rec = FileRecord(layouts={17: {(False, True)}})
+        rec.add(FileRecord(layouts={17: {(False, False)}, 20: {(True,)}}))
+        self.assertEqual(rec.layouts, {17: {(False, True), (False, False)}, 20: {(True,)}})
+        self.assertEqual(rec.zeroed().layouts, rec.layouts)
+
+    def test_drop_throw_branches_removes_the_exception_edge_only(self):
+        baseline = gcov_reporter.records_from_gcov_json(GCOV_JSON_THROW)
+        merged = parse_lcov(LCOV_CALL)
+        self.assertEqual(gcov_reporter.drop_throw_branches(merged, baseline), (1, 0))
+        rec = merged["src/call.cpp"]
+        self.assertEqual(rec.branches, {(17, "0", "0"): 3, (18, "0", "0"): 2, (18, "0", "1"): 1})
+        self.assertEqual(rec.lines, {17: 3, 18: 3})
+        lcov = render_lcov(merged)
+        self.assertNotIn("BRDA:17,0,1,", lcov)
+        self.assertIn("BRF:3\n", lcov)
+        self.assertIn("BRH:3\n", lcov)
+
+    def test_lines_with_differing_layouts_are_left_unchanged(self):
+        baseline = {"inc/h.h": FileRecord(layouts={17: {(False, True), (False, False)}, 18: {(False, False), (True,)}})}
+        merged = {"inc/h.h": FileRecord(branches={(17, "0", "0"): 1, (17, "0", "1"): 0, (18, "0", "0"): 1})}
+        self.assertEqual(gcov_reporter.drop_throw_branches(merged, baseline), (0, 2))
+        self.assertEqual(merged["inc/h.h"].branches, {(17, "0", "0"): 1, (17, "0", "1"): 0, (18, "0", "0"): 1})
+
+    def test_files_without_baseline_or_without_the_branch_are_tolerated(self):
+        merged = {"src/other.cpp": FileRecord(branches={(5, "0", "0"): 1})}
+        self.assertEqual(gcov_reporter.drop_throw_branches(merged, {}), (0, 0))
+        baseline = {"src/other.cpp": FileRecord(layouts={5: {(False, True)}})}
+        self.assertEqual(gcov_reporter.drop_throw_branches(merged, baseline), (0, 0))
+        self.assertEqual(merged["src/other.cpp"].branches, {(5, "0", "0"): 1})
+
+    def test_exclude_throw_branches_is_opt_in(self):
+        base = ["--output_file", "o.zip", "--reports_file", "r.txt", "--workspace_root", "/w"]
+        self.assertFalse(gcov_reporter.parse_args(base).exclude_throw_branches)
+        self.assertTrue(gcov_reporter.parse_args([*base, "--exclude-throw-branches"]).exclude_throw_branches)
 
 
 @verifies("tool_req__coverage_gcov_html", "tool_req__coverage_report_outputs")
