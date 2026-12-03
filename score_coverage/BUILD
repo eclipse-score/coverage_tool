@@ -43,7 +43,17 @@ py_binary(
     name = "reporter",
     srcs = ["reporter.py"],
     imports = [".."],
-    deps = ["@rules_python//python/runfiles"],
+    deps = [
+        ":cobertura",
+        "@rules_python//python/runfiles",
+    ],
+)
+
+# LCOV -> Cobertura XML conversion used by both reporters. Stdlib only.
+py_binary(
+    name = "cobertura",
+    srcs = ["cobertura.py"],
+    imports = [".."],
 )
 
 py_binary(
@@ -51,6 +61,7 @@ py_binary(
     srcs = ["gcov_reporter.py"],
     imports = [".."],
     deps = [
+        ":cobertura",
         ":reporter",
         "@rules_python//python/runfiles",
         requirement("gcovr"),

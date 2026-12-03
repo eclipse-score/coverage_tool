@@ -36,6 +36,8 @@ from typing import Protocol
 
 from python.runfiles import Runfiles
 
+from score_coverage.cobertura import write_cobertura
+
 
 class RunfilesLike(Protocol):
     """The part of ``python.runfiles.Runfiles`` this module uses; tests provide fakes."""
@@ -185,6 +187,10 @@ def main(argv: list[str] | None = None) -> None:
     with open(lcov_report_dir / "lcov.dat", "w", encoding="utf-8") as f:
         f.write(lcov_content)
 
+    # Tool-independent Cobertura rendering of the same LCOV data.
+    cobertura_report_dir = Path.cwd() / "cobertura_report"
+    write_cobertura(lcov_report_dir / "lcov.dat", cobertura_report_dir / "cobertura.xml")
+
     # Generate text summary.
     text_report_dir = Path.cwd() / "text_report"
     text_report_dir.mkdir(exist_ok=True)
@@ -199,7 +205,7 @@ def main(argv: list[str] | None = None) -> None:
         f.write(format_unmapped_files(selection))
 
     # Package everything into the output zip.
-    directories = [html_report_dir, lcov_report_dir, text_report_dir]
+    directories = [html_report_dir, lcov_report_dir, cobertura_report_dir, text_report_dir]
     create_zip(
         root=Path.cwd(),
         directories=directories,
