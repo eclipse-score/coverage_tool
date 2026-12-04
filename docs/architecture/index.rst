@@ -360,7 +360,8 @@ baseline objects and the gcno notes. The report generator itself
 keeps running on the host.
 
 The scope exports a file allowlist, the source files, a header path map and
-backend-specific baseline manifests. The path map translates Bazel-generated
+backend-specific baseline manifests. The allowlist holds one canonical path
+per line, sorted and deduplicated. The path map translates Bazel-generated
 ``_virtual_includes/`` names back to declared header paths. This lets a header
 appear under its source name even when include-prefix settings change the
 path seen by the compiler.
@@ -391,9 +392,12 @@ tests. Rust branch coverage additionally needs the unstable
 Ferrocene toolchain.
 
 For each test, ``merger.py`` merges raw LLVM profiles (``.profraw``) with
-``llvm-profdata`` and records the instrumented objects in a zip. The final
-``reporter.py`` merges the profiles from all tests and invokes ``llvm-cov``
-for HTML, LCOV and text output.
+``llvm-profdata`` and records the instrumented objects in a zip. It finds
+``llvm-profdata`` through ``LLVM_PROFDATA`` or ``RUST_LLVM_PROFDATA`` and
+fails the test's collection when the tool is missing or fails. A test without
+instrumented objects or raw profiles produces no output and does not fail.
+The final ``reporter.py`` merges the profiles from all tests and invokes
+``llvm-cov`` for HTML, LCOV and text output.
 
 The LLVM baseline uses ``llvm-cov --empty-profile`` on compiled scope objects.
 Archives with members lacking coverage maps are expanded, and only members
@@ -409,6 +413,9 @@ runtime counters supplies the baseline. On QNX, the runner sets
 host's ``COVERAGE_DIR``. Bazel's existing collector then handles the per-test
 conversion to LCOV. ``gcov_reporter.py`` merges these per-test LCOV records,
 adds baseline-only files and uses gcovr to render HTML and the text summary.
+Baseline data is never added to a file that has test data. A ``.gcno`` file
+that the scope lists but that is missing is an error; a ``gcov`` failure on
+one notes file is reported and does not abort the run.
 The QNX transport is provided by ``score_qnx_unit_tests``.
 
 Bazel integration and the report interface
@@ -432,7 +439,9 @@ Both reporters write a zip at ``bazel-out/_coverage/_coverage_report.dat``.
 Despite the ``.dat`` extension, this is an archive containing ``html_report/``,
 ``lcov_report/lcov.dat`` and ``text_report/``. The latter includes the text
 summary and ``unmapped_files.txt``. This shared interface allows both backends
-to use the same evaluation and archive code.
+to use the same evaluation and archive code. When there is no per-test
+output to report, the zip is empty. The LLVM reporter skips unusable per-test
+outputs first.
 
 Evaluation modules
 ~~~~~~~~~~~~~~~~~~
