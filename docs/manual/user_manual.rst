@@ -432,7 +432,8 @@ marker whose id is unknown is reported as a warning and does not count.
 The YAML is validated before it is applied. Every entry needs a unique
 kebab-case ``id``, a valid ``category``, a non-empty ``platforms`` list
 (``linux``, ``qnx``) and a non-blank ``reason``. An invalid file is rejected
-with a message per finding. Two gaps are listed under
+with a message per finding; for an entry without a string ``id`` only that
+finding is reported. Two gaps are listed under
 :doc:`known_problems`: a YAML syntax error ends in a traceback, and some
 malformed ``locations`` pass the validation.
 
@@ -464,7 +465,10 @@ How justifications count:
   stale and adds nothing to the effective coverage.
 - A justified line that is executed but has an unexecuted branch direction
   counts those directions as justified branches, not as a justified line.
-  The gcov backend counts one justified branch per such line
+  The unexecuted branch directions of an unexecuted justified line count as
+  justified branches as well. The gcov backend instead counts one justified
+  branch per executed line with unexecuted directions, and none for an
+  unexecuted line
   (`issue #97 <https://github.com/eclipse-score/coverage_tool/issues/97>`_).
 - Effective line coverage is ``(executed + justified) / total``, effective
   branch coverage likewise for branch directions. Both are rounded down to

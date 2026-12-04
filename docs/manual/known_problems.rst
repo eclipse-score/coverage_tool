@@ -193,10 +193,13 @@ stay listed with their upstream references.
        Tracked in `issue #98 <https://github.com/eclipse-score/coverage_tool/issues/98>`_.
    * - **Some malformed justification locations are accepted.** A location
        without a line selector, or with only ``line_start`` or only ``line_end``,
-       passes the validation and justifies nothing.
+       passes the validation and justifies nothing. A boolean is accepted
+       where an integer is required; as a line selector it ends the run with
+       a traceback.
      - A justification with ``locations`` does not appear among the applied
        justifications of the justification report.
-     - Give ``lines``, ``line``, or both ``line_start`` and ``line_end``.
+     - Give ``lines``, ``line``, or both ``line_start`` and ``line_end``, with
+       integer values.
        Tracked in `issue #99 <https://github.com/eclipse-score/coverage_tool/issues/99>`_.
    * - **A file that lost its coverage data can be listed in a harmless
        category.** A header is listed as ``declaration-only`` when any file with
