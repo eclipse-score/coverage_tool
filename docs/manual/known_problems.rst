@@ -162,6 +162,54 @@ stay listed with their upstream references.
        output.
      - Set ``--instrumentation_filter=^//<root>[/:]`` in every coverage
        config (user manual, step 4).
+   * - **Effective coverage can use function totals as line totals.** When
+       the LLVM report holds no branch data, the totals of the HTML index page are
+       read one column off.
+     - The index page shows ``- (0/0)`` as branch total, and the effective line
+       coverage equals the function coverage.
+     - Without justification YAML the raw gate uses LCOV and is not affected.
+       Compare the effective figures with the HTML index page.
+       Tracked in `issue #95 <https://github.com/eclipse-score/coverage_tool/issues/95>`_.
+   * - **A rejected nested region closes the enclosing region.** A
+       ``COV_JUSTIFIED_START`` with an unknown id, or an id of another platform,
+       inside another region lets its ``STOP`` end the outer region.
+     - Warnings ``references unknown ID`` together with ``COV_JUSTIFIED_STOP
+       without matching START`` for the same file.
+     - Do not nest regions; resolve unknown-id warnings before relying on the
+       effective figures.
+       Tracked in `issue #96 <https://github.com/eclipse-score/coverage_tool/issues/96>`_.
+   * - **The gcov backend counts justified branches differently.** An executed
+       justified line adds one justified branch whatever the number of unexecuted
+       directions; an unexecuted justified line adds none.
+     - Effective branch coverage of a gcov report is lower than the
+       justifications suggest.
+     - The error is towards under-reporting. Compare effective branch coverage
+       between the backends with that in mind.
+       Tracked in `issue #97 <https://github.com/eclipse-score/coverage_tool/issues/97>`_.
+   * - **Percentages can be one hundredth too low.** Rounding down to two
+       decimals works on a binary fraction.
+     - For example 29 of 10,000 lines prints as 0.28 % instead of 0.29 %.
+     - The error is towards under-reporting.
+       Tracked in `issue #98 <https://github.com/eclipse-score/coverage_tool/issues/98>`_.
+   * - **Some malformed justification locations are accepted.** A location
+       without a line selector, or with only ``line_start`` or only ``line_end``,
+       passes the validation and justifies nothing. A boolean is accepted
+       where an integer is required; as a line selector it ends the run with
+       a traceback.
+     - A justification with ``locations`` does not appear among the applied
+       justifications of the justification report.
+     - Give ``lines``, ``line``, or both ``line_start`` and ``line_end``, with
+       integer values.
+       Tracked in `issue #99 <https://github.com/eclipse-score/coverage_tool/issues/99>`_.
+   * - **A file that lost its coverage data can be listed in a harmless
+       category.** A header is listed as ``declaration-only`` when any file with
+       the same path apart from the extension has data. On the gcov backend a
+       source whose ``gcov`` call failed is listed as ``compiled-without-code``.
+     - A ``gcov failed`` warning in the reporter log; two headers that differ only
+       in their extension.
+     - Review the ``gcov failed`` warnings, and review ``declaration-only``
+       entries that have no source file of the same name.
+       Tracked in `issue #100 <https://github.com/eclipse-score/coverage_tool/issues/100>`_.
    * - **Effective coverage can pass despite missing untested files.** If LLVM
        cannot render HTML with the baseline archives, the reporter retries
        using only test binaries. LCOV still includes baseline-only files, but
@@ -178,7 +226,8 @@ stay listed with their upstream references.
      - The command returns exit 1 instead of exit 2, or even exit 0 when the
        threshold is 0, despite having no usable effective-coverage totals.
      - Check that the HTML contains usable totals. The raw LCOV path rejects
-       zero measurable lines.
+       zero measurable lines and more executed than instrumented lines; the
+       effective path checks neither.
        Tracked in `issue #15 <https://github.com/eclipse-score/coverage_tool/issues/15>`_.
    * - **Malformed YAML can bypass the error-code handling.** A syntax error
        in the justification YAML can terminate the command before it reports

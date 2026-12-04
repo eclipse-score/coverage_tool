@@ -159,6 +159,27 @@ report. The scope list is the written record of what is covered: a production
 library missing from it silently vanishes from the report, so every new
 library must be added, and exclusions need a written decision.
 
+The traversal follows the attributes ``deps``, ``implementation_deps``,
+``exported_deps``, ``components`` and ``implementation``. From every
+workspace target that provides C++ compilation information (``cc_library``,
+``cc_binary``, ``rust_library``) it collects the source files in ``srcs``
+and ``hdrs``, and from ``rust_binary`` targets the crate sources. Code that a
+target reaches only through another attribute, for example ``data``, is not
+in scope.
+
+Generated files and files of external targets are not in scope. The one
+exception is a file that a workspace target lists in its own ``srcs`` or
+``hdrs`` from an external repository, typically a vendored header; the
+report names it ``external/<repo>/<path>``.
+Headers that a wrapper target merely forwards from a third-party library stay
+out. A header exposed through ``strip_include_prefix`` or ``include_prefix``
+appears under its declared path, not under the generated
+``_virtual_includes/`` path.
+
+A scope without any file is an error, not an empty report. When the run
+also produced no coverage data, the report step ends earlier with an empty
+report, and ``generate_coverage_html`` rejects that report instead.
+
 .. _scope_platform:
 
 **The scope is evaluated for a platform.** Bazel analyses the coverage report
@@ -408,6 +429,57 @@ orange in the HTML and count as covered in the *effective* metric. A
 justification on a line that is meanwhile covered is flagged as **stale**. A
 marker whose id is unknown is reported as a warning and does not count.
 
+The YAML is validated before it is applied. Every entry needs a unique
+kebab-case ``id``, a valid ``category``, a non-empty ``platforms`` list
+(``linux``, ``qnx``) and a non-blank ``reason``. An invalid file is rejected
+with a message per finding; for an entry without a string ``id`` only that
+finding is reported. Two gaps are listed under
+:doc:`known_problems`: a YAML syntax error ends in a traceback, and some
+malformed ``locations`` pass the validation.
+
+Instead of a marker, an entry can name its lines in the YAML:
+
+.. code-block:: yaml
+
+   locations:
+     - file: src/mylib/io.cpp
+       lines: [41, 42]        # or line: 41, or line_start: 41 and line_end: 45
+
+Give either ``lines``, ``line``, or both ``line_start`` and ``line_end``
+(inclusive). A location whose file does not exist is an error if its entry
+applies to the platform. A justified path and the source path of a report
+page match when they are equal or when one ends the other at a directory
+boundary: ``bar.cpp`` does not apply to ``foobar.cpp``.
+
+How justifications count:
+
+- A region justifies the lines strictly between ``COV_JUSTIFIED_START`` and
+  ``COV_JUSTIFIED_STOP``. A ``START`` without ``STOP``, or a ``STOP`` without
+  ``START``, is reported as a warning and justifies nothing. Do not nest a
+  region with an unknown id in another region
+  (`issue #96 <https://github.com/eclipse-score/coverage_tool/issues/96>`_).
+- Only justifications that list the platform given with ``--platform`` apply;
+  the default is ``linux``. A marker whose entry does not list that platform
+  is reported like a marker with an unknown id.
+- A justified line that is executed and has no unexecuted branch direction is
+  stale and adds nothing to the effective coverage.
+- A justified line that is executed but has an unexecuted branch direction
+  counts those directions as justified branches, not as a justified line.
+  The unexecuted branch directions of an unexecuted justified line count as
+  justified branches as well. The gcov backend instead counts one justified
+  branch per executed line with unexecuted directions, and none for an
+  unexecuted line
+  (`issue #97 <https://github.com/eclipse-score/coverage_tool/issues/97>`_).
+- Effective line coverage is ``(executed + justified) / total``, effective
+  branch coverage likewise for branch directions. Both are rounded down to
+  two decimals. The raw figures are reported alongside. The totals come from
+  the index page of the HTML report.
+
+In the HTML report of the LLVM backend an unexecuted justified line carries a
+``J`` marker with the justification id and reason as tooltip. The HTML report
+of the gcov backend marks justified lines by colour only. The index page of
+both shows the effective figures.
+
 Step 6: run it
 --------------
 
@@ -429,9 +501,52 @@ gate applies to the **raw** line coverage computed from the LCOV data.
 matched by the pattern, including manual-tagged or platform-incompatible test
 binaries.
 
+Without ``--yaml`` the gate compares the unrounded percentage: coverage that
+prints as 100.00 % but is below 100 fails a threshold of 100. With ``--yaml``
+it compares the effective percentage after rounding down to two decimals
+(see :doc:`known_problems`). Tests without instrumentation, for example
+Python tests, contribute no coverage data and do not fail the collection.
+
+With ``--archive-dir`` or ``--archive`` the archive is assembled also when
+the gate fails. A missing test-logs directory is then an error (exit code
+``2``).
+
 Inside GitHub Actions a markdown summary is appended to ``GITHUB_STEP_SUMMARY``
 automatically when ``--summary-md`` is absent. The summary is written before the
 gate decides the exit code, so a failing gate still leaves it on the run page.
+
+Files without coverage data
+---------------------------
+
+A file in the report is named by its workspace-relative path, or by
+``external/<repo>/<path>`` for a vendored file, without machine-specific or
+configuration-specific prefixes, so an archived report reads the same on any
+machine. :doc:`known_problems` lists the cases in which a path stays
+unresolved.
+
+A file in scope for which the compiler produced no coverage information
+cannot be shown at 0 %. The tool lists such files in ``unmapped_files.txt``
+as ``<category><TAB><path>``. Every report contains the file; it is empty
+when there are none.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
+
+   * - Category
+     - Meaning
+   * - ``declaration-only``
+     - A header for which a file with the same path apart from the extension
+       has coverage data.
+   * - ``compiled-without-code``
+     - A source that was compiled and has no coverage data of its own.
+   * - ``not-instrumented``
+     - A Rust source in a scope measured by the gcov backend.
+   * - ``no-data``
+     - Everything else. This is the category to review: the tool warns about
+       these files and shows their count in the markdown summary.
+
+None of these files contributes to a coverage total.
 
 Command reference
 -----------------
@@ -468,3 +583,8 @@ Command reference
 
 Exit codes: ``0`` gate passed, ``1`` gate failed, ``2`` no verdict possible
 (missing or non-zip report, invalid threshold, justification or tool failure).
+The run also ends with exit code ``2`` when the report has no ``html_report``
+directory or when the justification file is missing. Without ``--yaml`` it
+does so as well when the LCOV data holds no instrumented lines or more
+executed than instrumented lines; with ``--yaml`` these two checks are not
+made (see :doc:`known_problems`).
