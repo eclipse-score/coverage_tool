@@ -27,7 +27,6 @@ Usage:
 
 import argparse
 import json
-import math
 import re
 import sys
 from pathlib import Path
@@ -40,9 +39,11 @@ UNCOVERED_LINE_TD_RE = re.compile(r"<td class='uncovered-line'>")
 COVERED_LINE_TD_RE = re.compile(r"<td class='covered-line'>")
 
 
-def floor_two_decimals(value: float) -> float:
-    """Floor a percentage value to two decimal places."""
-    return math.floor(value * 100.0) / 100.0
+def floor_coverage_percentage(covered: int, total: int) -> float:
+    """Calculate coverage floored to two decimal places."""
+    if total <= 0:
+        return 0.0
+    return (10000 * covered // total) / 100.0
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -114,19 +115,13 @@ def _main_llvm_cov(args: argparse.Namespace, html_dir: Path, justified_files: di
         "justified_lines": total_justified,
         "unjustified_uncovered_lines": max(0, unjustified_uncovered),
         "stale_justifications": total_stale,
-        "raw_line_coverage_pct": floor_two_decimals(100.0 * raw_covered / raw_total) if raw_total > 0 else 0.0,
-        "effective_line_coverage_pct": floor_two_decimals(100.0 * (raw_covered + total_justified) / raw_total)
-        if raw_total > 0
-        else 0.0,
+        "raw_line_coverage_pct": floor_coverage_percentage(raw_covered, raw_total),
+        "effective_line_coverage_pct": floor_coverage_percentage(raw_covered + total_justified, raw_total),
         "total_branches": raw_branch_total,
         "covered_branches": raw_branch_covered,
         "justified_branches": total_justified_branches,
-        "raw_branch_coverage_pct": floor_two_decimals(100.0 * raw_branch_covered / raw_branch_total)
-        if raw_branch_total > 0
-        else 0.0,
-        "effective_branch_coverage_pct": floor_two_decimals(100.0 * effective_branch_covered / raw_branch_total)
-        if raw_branch_total > 0
-        else 0.0,
+        "raw_branch_coverage_pct": floor_coverage_percentage(raw_branch_covered, raw_branch_total),
+        "effective_branch_coverage_pct": floor_coverage_percentage(effective_branch_covered, raw_branch_total),
     }
 
     # Inject CSS for justified lines into style.css
@@ -497,7 +492,7 @@ def update_index_page(html_dir: Path, stats: dict[str, Any], per_file_stats: dic
             covered = int(line_cell.group(3))
             total = int(line_cell.group(4))
             eff_covered = covered + justified_lines
-            eff_pct = floor_two_decimals(100.0 * eff_covered / total) if total > 0 else 0.0
+            eff_pct = floor_coverage_percentage(eff_covered, total)
             color = _get_coverage_color(eff_pct)
             old_cell = line_cell.group(0)
             new_cell = f"<td class='column-entry-{color}'><pre>{eff_pct:>7.2f}% ({eff_covered}/{total})</pre></td>"
@@ -509,7 +504,7 @@ def update_index_page(html_dir: Path, stats: dict[str, Any], per_file_stats: dic
             covered = int(branch_cell.group(3))
             total = int(branch_cell.group(4))
             eff_covered = covered + justified_branches
-            eff_pct = floor_two_decimals(100.0 * eff_covered / total) if total > 0 else 0.0
+            eff_pct = floor_coverage_percentage(eff_covered, total)
             color = _get_coverage_color(eff_pct)
             old_cell = branch_cell.group(0)
             new_cell = f"<td class='column-entry-{color}'><pre>{eff_pct:>7.2f}% ({eff_covered}/{total})</pre></td>"
@@ -832,19 +827,13 @@ def _main_gcovr(args: argparse.Namespace, html_dir: Path, justified_files: dict)
         "justified_lines": total_justified,
         "unjustified_uncovered_lines": max(0, unjustified_uncovered),
         "stale_justifications": total_stale,
-        "raw_line_coverage_pct": floor_two_decimals(100.0 * raw_covered / raw_total) if raw_total > 0 else 0.0,
-        "effective_line_coverage_pct": floor_two_decimals(100.0 * (raw_covered + total_justified) / raw_total)
-        if raw_total > 0
-        else 0.0,
+        "raw_line_coverage_pct": floor_coverage_percentage(raw_covered, raw_total),
+        "effective_line_coverage_pct": floor_coverage_percentage(raw_covered + total_justified, raw_total),
         "total_branches": raw_branch_total,
         "covered_branches": raw_branch_covered,
         "justified_branches": total_justified_branches,
-        "raw_branch_coverage_pct": floor_two_decimals(100.0 * raw_branch_covered / raw_branch_total)
-        if raw_branch_total > 0
-        else 0.0,
-        "effective_branch_coverage_pct": floor_two_decimals(100.0 * effective_branch_covered / raw_branch_total)
-        if raw_branch_total > 0
-        else 0.0,
+        "raw_branch_coverage_pct": floor_coverage_percentage(raw_branch_covered, raw_branch_total),
+        "effective_branch_coverage_pct": floor_coverage_percentage(effective_branch_covered, raw_branch_total),
     }
 
     # Inject CSS for justified lines
