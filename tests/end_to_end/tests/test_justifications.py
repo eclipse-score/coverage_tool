@@ -20,6 +20,7 @@ uncovered branch direction. Expected figures are computed from the LCOV
 totals, independently of how the tool derives them.
 """
 
+import json
 from dataclasses import dataclass
 from pathlib import Path
 from textwrap import dedent
@@ -166,6 +167,14 @@ def test_start_stop_markers_justify_the_lines_strictly_between(consumer: Path, l
     report = _evaluate(consumer)
     assert _applied(report) == [(lines.uncovered, _ID)]
     assert report["summary"]["justified_lines"] == 1
+    # The marker lines are covered: including one would show up as a stale
+    # justification, not in the applied list. The manifest names every resolved line.
+    assert report["summary"]["stale_justifications"] == 0
+    with open(consumer / _ARCHIVE / "justification_report/manifest.json", encoding="utf-8") as manifest:
+        resolved = json.load(manifest)["justified_files"]
+    assert {path: sorted(int(line) for line in entries) for path, entries in resolved.items()} == {
+        str(_SOURCE): [lines.uncovered]
+    }
 
 
 @verifies("tool_req__coverage_just_unknown_id")
@@ -346,5 +355,7 @@ def test_unparseable_yaml_yields_no_verdict(consumer: Path) -> None:
     """A YAML syntax error must end with exit 2 like every other broken input."""
     (consumer / _YAML).write_text("version: [1\njustifications: ]\n", encoding="utf-8")
     result = run_cli(consumer, "--yaml", _YAML)
+    # Documented symptom: the parser's exception escapes as a traceback with exit 1.
+    if result.returncode != 1 or "Traceback" not in result.stderr:
+        pytest.fail(f"expected the known problem's symptom (exit 1 with a traceback), got exit {result.returncode}")
     assert result.returncode == 2, result.stderr
-    assert "Traceback" not in result.stderr
