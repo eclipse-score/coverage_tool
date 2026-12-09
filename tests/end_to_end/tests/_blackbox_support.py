@@ -14,14 +14,28 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
 import subprocess
+from collections.abc import Callable
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import Any
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from attribute_plugin import Decorator, DerivationTechnique, add_test_properties
+
+# Where `bazel coverage` leaves the reporter's zip inside a consumer workspace.
+REPORT_PATH = Path("bazel-out/_coverage/_coverage_report.dat")
+
+# The example project's justified source: one uncovered line carries the marker
+# of the one entry in its justification YAML.
+EXAMPLE_SOURCE = Path("src/coverable.cpp")
+EXAMPLE_JUSTIFICATIONS = "tools/coverage/coverage_justifications.yaml"
+EXAMPLE_JUSTIFICATION_ID = "itest-positive-branch"
+EXAMPLE_MARKER = f"  // COV_JUSTIFIED {EXAMPLE_JUSTIFICATION_ID}"
 
 EXPECTED_CPP_UNMAPPED = (
     "compiled-without-code\tsrc/empty_unit.cpp",
@@ -125,6 +139,56 @@ def run_bazel(
     return result
 
 
+def run_cli(
+    workspace: Path, *args: str, threshold: str | None = "0", env: dict[str, str] | None = None
+) -> subprocess.CompletedProcess[str]:
+    """Launch the Bazel-built CLI with the workspace environment normally set by bazel run.
+
+    The exit code is returned, not checked: the CLI's verdict is what these
+    tests observe. ``threshold`` is the COVERAGE_THRESHOLD value, ``None``
+    leaves the variable unset.
+    """
+    # Keep the runfiles path intact so the launcher can find its packaged dependencies.
+    executable = Path(__file__).absolute().parents[3] / "score_coverage/generate_coverage_html"
+    process_env = os.environ.copy()
+    process_env.pop("GITHUB_STEP_SUMMARY", None)
+    process_env.pop("COVERAGE_THRESHOLD", None)
+    process_env["BUILD_WORKSPACE_DIRECTORY"] = str(workspace)
+    if threshold is not None:
+        process_env["COVERAGE_THRESHOLD"] = threshold
+    if env:
+        process_env.update(env)
+    return subprocess.run(
+        [executable, *args], cwd=workspace, env=process_env, capture_output=True, text=True, check=False
+    )
+
+
+def consumer_workspace(root: Path, report: Path, *, test_logs: bool = True) -> Path:
+    """Lay out the minimum the CLI needs from a consumer checkout: the report zip and a test logs directory."""
+    target = root / REPORT_PATH
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(report, target)
+    if test_logs:
+        (root / "bazel-testlogs").mkdir(exist_ok=True)
+    return root
+
+
+def rewrite_report(source: Path, target: Path, transform: Callable[[str, bytes], bytes | None]) -> None:
+    """Copy a report zip while ``transform`` replaces each member's bytes, or drops the member with ``None``."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(source) as original, ZipFile(target, "w", ZIP_DEFLATED) as rewritten:
+        for info in original.infolist():
+            data = transform(info.filename, original.read(info.filename))
+            if data is not None:
+                rewritten.writestr(info.filename, data)
+
+
+def effective_report(archive_dir: Path) -> dict[str, Any]:
+    """Read the archived justification report (report.json) produced with --yaml."""
+    with open(archive_dir / "justification_report/report.json", encoding="utf-8") as report:
+        return json.load(report)
+
+
 def lcov_records(content: str) -> dict[str, list[str]]:
     """Index LCOV records by source path, ignoring comments and function metadata.
 
@@ -151,6 +215,50 @@ def lcov_records(content: str) -> dict[str, list[str]]:
             entries.append(line)
     assert source is None, f"Unterminated LCOV record for {source}"
     return records
+
+
+def lcov_totals(records: dict[str, list[str]]) -> dict[str, tuple[int, int]]:
+    """Sum the LH/LF and BRH/BRF summaries of all records into (hit, found) pairs."""
+    sums = {"LH": 0, "LF": 0, "BRH": 0, "BRF": 0}
+    for entries in records.values():
+        for entry in entries:
+            key, _, value = entry.partition(":")
+            if key in sums:
+                sums[key] += int(value)
+    return {"lines": (sums["LH"], sums["LF"]), "branches": (sums["BRH"], sums["BRF"])}
+
+
+def line_hits(records: list[str]) -> dict[int, int]:
+    """Execution count per instrumented line of one LCOV record (``DA:<line>,<count>[,<checksum>]``)."""
+    hits = {}
+    for entry in records:
+        if entry.startswith("DA:"):
+            line, count = entry[3:].split(",")[:2]
+            hits[int(line)] = int(count)
+    return hits
+
+
+def lines_with_uncovered_branches(records: list[str]) -> set[int]:
+    """Lines of one LCOV record with a measured branch that was never taken.
+
+    The scenarios built on this need measured counters; a branch gcov never
+    evaluated (``BRDA:<line>,<block>,<branch>,-``) is reported as an error
+    instead of being silently classified either way.
+    """
+    lines = set()
+    for entry in records:
+        if entry.startswith("BRDA:"):
+            line, _, _, taken = entry[5:].split(",")
+            if taken == "-":
+                raise ValueError(f"branch without measurement, scenario selection needs measured branches: {entry}")
+            if taken == "0":
+                lines.add(int(line))
+    return lines
+
+
+def floored_percent(hit: int, found: int) -> float:
+    """The two-decimal floor the effective metric reports, computed exactly in integers."""
+    return (10000 * hit // found) / 100 if found else 0.0
 
 
 def summary_metric(content: str, label: str, unit: str = "") -> float:

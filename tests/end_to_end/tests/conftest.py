@@ -19,7 +19,7 @@ from subprocess import CompletedProcess
 from zipfile import ZipFile
 
 import pytest
-from _blackbox_support import lcov_records, run_bazel
+from _blackbox_support import REPORT_PATH, consumer_workspace, lcov_records, run_bazel
 
 # This local-only target needs symlinked runfiles: resolve() follows conftest.py
 # back into the checkout. Copied runfiles and remote execution cannot supply
@@ -55,6 +55,12 @@ def llvm_lcov(example_project_with_llvm_coverage: Path) -> dict[str, list[str]]:
     """Read the shared LLVM report without running the CLI or rebuilding coverage."""
     with ZipFile(example_project_with_llvm_coverage / "bazel-out/_coverage/_coverage_report.dat") as report:
         return lcov_records(report.read("lcov_report/lcov.dat").decode("utf-8"))
+
+
+@pytest.fixture
+def raw_consumer(tmp_path: Path, example_project_with_llvm_coverage: Path) -> Path:
+    """An isolated consumer for one CLI case: the shared LLVM report, an empty test logs directory, nothing else."""
+    return consumer_workspace(tmp_path, example_project_with_llvm_coverage / REPORT_PATH)
 
 
 @pytest.fixture(scope="session")

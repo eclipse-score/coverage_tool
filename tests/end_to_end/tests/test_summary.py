@@ -12,14 +12,15 @@
 # *******************************************************************************
 """Markdown summaries produced by the public CLI against LLVM consumer coverage."""
 
+import json
 import re
 from pathlib import Path
 from subprocess import CompletedProcess
 from zipfile import ZipFile
 
-from _blackbox_support import lcov_records, run_bazel, summary_metric, verifies
+from _blackbox_support import EXAMPLE_JUSTIFICATIONS, lcov_records, lcov_totals, run_bazel, summary_metric, verifies
 
-_JUSTIFICATIONS = "tools/coverage/coverage_justifications.yaml"
+_JUSTIFICATIONS = EXAMPLE_JUSTIFICATIONS
 
 
 @verifies("tool_req__coverage_summary_first")
@@ -108,3 +109,27 @@ def test_github_step_summary_appends_without_explicit_flag(
     content = summary.read_text(encoding="utf-8")
     assert content.startswith(earlier_content)
     assert "## Coverage summary" in content
+
+
+@verifies("tool_req__coverage_summary_first", "tool_req__coverage_eff_metric")
+def test_markdown_summary_figures_agree_with_lcov_and_the_justification_report(
+    llvm_rejected_run: tuple[Path, CompletedProcess[str]], llvm_lcov: dict[str, list[str]]
+) -> None:
+    """The totals table repeats the LCOV sums and the raw/effective table the justification report."""
+    output, _ = llvm_rejected_run
+    content = (output / "summary.md").read_text(encoding="utf-8")
+    totals = lcov_totals(llvm_lcov)
+    hit, found = totals["lines"]
+    branch_hit, branch_found = totals["branches"]
+    assert f"| Lines | {hit} | {found} | {100.0 * hit / found:.2f}% |" in content
+    assert f"| Branches | {branch_hit} | {branch_found} | {100.0 * branch_hit / branch_found:.2f}% |" in content
+    with ZipFile(output / "coverage_artifacts.zip") as archive:
+        summary = json.loads(archive.read("artifacts/justification_report/report.json"))["summary"]
+    assert (
+        f"| Line coverage | {summary['raw_line_coverage_pct']}% | {summary['effective_line_coverage_pct']}% |"
+        in content
+    )
+    assert (
+        f"| Branch coverage | {summary['raw_branch_coverage_pct']}% | {summary['effective_branch_coverage_pct']}% |"
+        in content
+    )

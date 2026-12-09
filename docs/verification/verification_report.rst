@@ -82,16 +82,23 @@ Test inventory
      - scope_transitive, scope_excludes, scope_baseline_objects, scope_gcno,
        scope_platform
    * - ``//tests/end_to_end/tests:blackbox_test``
-     - 38
-     - gate_no_verdict, gate_threshold, gate_exit_codes, summary_first,
-       validation_ground_truth, report_baseline_zero, report_merged_profile,
-       scope_platform, report_relative_paths, report_allowlist, report_unmapped,
-       report_outputs, artifacts, eff_metric, just_unknown_id
+     - 81 (77 passed, four strict expected failures for the known gate
+       problems `#14 <https://github.com/eclipse-score/coverage_tool/issues/14>`_,
+       `#15 <https://github.com/eclipse-score/coverage_tool/issues/15>`_,
+       `#16 <https://github.com/eclipse-score/coverage_tool/issues/16>`_ and
+       `#17 <https://github.com/eclipse-score/coverage_tool/issues/17>`_)
+     - gate_no_verdict, gate_threshold, gate_metric, gate_unrounded,
+       gate_exit_codes, summary_first, validation_ground_truth,
+       report_baseline_zero, report_merged_profile, scope_platform,
+       report_relative_paths, report_allowlist, report_unmapped,
+       report_outputs, artifacts, eff_metric, eff_stale, eff_branch_only,
+       eff_path_match, eff_html, just_yaml, just_markers, just_unknown_id,
+       just_platform, just_missing_file
    * - ``//tests/end_to_end/tests:gcov_test``
-     - 9
+     - 10
      - validation_ground_truth, instrumentation_hint, scope_platform,
-       report_unmapped, gcov_baseline, gcov_html, eff_gcovr, gate_exit_codes,
-       artifacts, summary_first
+       report_unmapped, gcov_baseline, gcov_html, eff_gcovr, eff_metric,
+       gate_exit_codes, artifacts, summary_first
    * - ``//tests/end_to_end/tests:cpp_semantics_test``
      - 88 (85 passed, three strict expected failures: two for LLVM
        exception unwinding and one for LLVM scope filtering,

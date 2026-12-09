@@ -16,7 +16,18 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import pytest
-from _blackbox_support import EXPECTED_CPP_UNMAPPED, lcov_records, verifies
+from _blackbox_support import (
+    EXAMPLE_JUSTIFICATION_ID,
+    EXAMPLE_SOURCE,
+    EXPECTED_CPP_UNMAPPED,
+    effective_report,
+    floored_percent,
+    lcov_records,
+    lcov_totals,
+    line_hits,
+    summary_metric,
+    verifies,
+)
 
 
 @verifies("tool_req__coverage_artifacts", "tool_req__coverage_gate_threshold", "tool_req__coverage_gate_exit_codes")
@@ -54,3 +65,50 @@ def test_archived_unmapped_sources_have_expected_categories(llvm_artifacts: Path
     """The LLVM archive lists each unmapped finding once with its category."""
     records = (llvm_artifacts / "artifacts/unmapped_files.txt").read_text(encoding="utf-8").splitlines()
     assert sorted(records) == sorted(EXPECTED_CPP_UNMAPPED)
+
+
+def _uncovered_lines(records: list[str]) -> list[int]:
+    return sorted(line for line, count in line_hits(records).items() if count == 0)
+
+
+@verifies("tool_req__coverage_eff_metric", "tool_req__coverage_gate_metric", "tool_req__coverage_artifacts")
+def test_archived_justification_report_agrees_with_the_lcov_totals(
+    llvm_artifacts: Path, llvm_lcov: dict[str, list[str]]
+) -> None:
+    """The effective metric is the LCOV totals plus the one justified line, floored to two decimals."""
+    report = effective_report(llvm_artifacts / "artifacts")
+    summary = report["summary"]
+    totals = lcov_totals(llvm_lcov)
+    hit, found = totals["lines"]
+    branch_hit, branch_found = totals["branches"]
+    assert (summary["covered_lines"], summary["total_instrumented_lines"]) == (hit, found)
+    assert (summary["covered_branches"], summary["total_branches"]) == (branch_hit, branch_found)
+    assert summary["justified_lines"] == 1
+    assert summary["justified_branches"] == 0
+    assert summary["stale_justifications"] == 0
+    assert summary["unjustified_uncovered_lines"] == found - hit - 1
+    assert summary["raw_line_coverage_pct"] == floored_percent(hit, found)
+    assert summary["effective_line_coverage_pct"] == floored_percent(hit + 1, found)
+    assert summary["raw_branch_coverage_pct"] == floored_percent(branch_hit, branch_found)
+    assert summary["effective_branch_coverage_pct"] == summary["raw_branch_coverage_pct"]
+    # Only line and id: the LLVM path records the page's basename in "file",
+    # the gcovr path the source path, so the field is not comparable yet.
+    applied = [(entry["line"], entry["id"]) for entry in report["applied_justifications"]]
+    assert applied == [(line, EXAMPLE_JUSTIFICATION_ID) for line in _uncovered_lines(llvm_lcov[str(EXAMPLE_SOURCE)])]
+    assert report["stale_justifications"] == []
+
+
+@verifies("tool_req__coverage_eff_metric", "tool_req__coverage_artifacts")
+def test_archived_justification_summary_text_repeats_the_report(llvm_artifacts: Path) -> None:
+    """summary.txt, the human-readable copy, carries the same figures as report.json."""
+    summary = effective_report(llvm_artifacts / "artifacts")["summary"]
+    text = (llvm_artifacts / "artifacts/justification_report/summary.txt").read_text(encoding="utf-8")
+    assert summary_metric(text, "Total instrumented lines") == summary["total_instrumented_lines"]
+    assert summary_metric(text, "Covered lines") == summary["covered_lines"]
+    assert summary_metric(text, "Justified lines") == summary["justified_lines"]
+    assert summary_metric(text, "Unjustified uncovered") == summary["unjustified_uncovered_lines"]
+    assert summary_metric(text, "Raw line coverage", "%") == summary["raw_line_coverage_pct"]
+    assert summary_metric(text, "Effective line coverage", "%") == summary["effective_line_coverage_pct"]
+    assert summary_metric(text, "Total branches") == summary["total_branches"]
+    assert summary_metric(text, "Raw branch coverage", "%") == summary["raw_branch_coverage_pct"]
+    assert "Stale justifications" not in text
