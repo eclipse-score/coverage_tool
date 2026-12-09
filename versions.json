@@ -262,5 +262,9 @@
   {
     "version": "pr-102",
     "url": "https://eclipse-score.github.io/coverage_tool/pr-102/"
+  },
+  {
+    "version": "pr-106",
+    "url": "https://eclipse-score.github.io/coverage_tool/pr-106/"
   }
 ]
