@@ -266,5 +266,9 @@
   {
     "version": "pr-106",
     "url": "https://eclipse-score.github.io/coverage_tool/pr-106/"
+  },
+  {
+    "version": "pr-107",
+    "url": "https://eclipse-score.github.io/coverage_tool/pr-107/"
   }
 ]
