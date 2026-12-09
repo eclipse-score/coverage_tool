@@ -42,7 +42,7 @@ jobs:
         uses: eclipse-score/more-disk-space@v1
         with:
           level: 4
-      - uses: eclipse-score/cicd-actions/setup-bazel-cache@setup-bazel-cache/v0.1.0
+      - uses: eclipse-score/cicd-actions/setup-bazel-cache@d8f1ca7808fe21b755ef3277d3581a1d57dec15f # setup-bazel-cache/v0.2.0
         with:
           disk-cache-key: unit_tests
 
@@ -81,7 +81,7 @@ jobs:
       contents: read
       # Allows bazel.yml to prune replaced cache generations once it supports this.
       actions: write
-    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@00b5acc27d2d569526998a8d90a65c9b47cc6b6d # bazel/v0.2.0
+    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@59bdabd07a2efc7a77e3b406c61505b3bdd30c75 # bazel/v0.3.0
     with:
       test-targets: //tests/end_to_end/tests:all
       test-args: --nozip_undeclared_test_outputs
@@ -92,7 +92,7 @@ jobs:
 
   docs:
     needs: [unit_tests, end_to_end_tests]
-    uses: eclipse-score/cicd-workflows/.github/workflows/docs.yml@a94fd56474c89168317addc877c91624829049f3 # main (2026-11-11)
+    uses: eclipse-score/cicd-workflows/.github/workflows/docs.yml@419f87cb66c1a0eb444416ae47c4c97bdc5732fc # docs/v0.0.1
     permissions:
       contents: read
     with:
