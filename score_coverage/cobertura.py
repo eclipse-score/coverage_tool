@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # *******************************************************************************
 # Copyright (c) 2026 Contributors to the Eclipse Foundation
 #
@@ -20,15 +19,12 @@ need not care which backend produced it. Stdlib only.
 Mapping: one ``<package>`` per source directory, one ``<class>`` per source
 file. ``DA`` becomes ``<line>``, ``BRDA`` the branches of that line
 (``condition-coverage``), ``FN``/``FNDA`` a ``<method>`` (its start line).
+A line with ``BRDA`` but no ``DA`` still counts as executable, with the highest
+branch count as its hits, so that the ``<line>`` elements and the totals agree.
 Records of the same ``SF`` path are summed. The ``timestamp`` is fixed at 0 so
 the output is reproducible.
-
-Usage:
-    cobertura.py --lcov <lcov.dat> --output <cobertura.xml>
 """
 
-import argparse
-import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -89,8 +85,11 @@ def _line_branches(branches: dict[tuple[str, str], int]) -> tuple[int, int]:
 
 def _class_element(name: str, file: _File) -> tuple[ET.Element, int, int, int, int]:
     """``<class>`` element plus (lines covered, lines valid, branches covered, branches valid)."""
-    lines_valid = len(file.lines)
-    lines_covered = sum(1 for hits in file.lines.values() if hits > 0)
+    # A line with branch data but no DA ran at least as often as its most taken
+    # branch; counting it keeps the <line> elements and the totals consistent.
+    line_hits = {number: max(per_line.values()) for number, per_line in file.branches.items()} | file.lines
+    lines_valid = len(line_hits)
+    lines_covered = sum(1 for hits in line_hits.values() if hits > 0)
     branches_covered = sum(_line_branches(b)[0] for b in file.branches.values())
     branches_valid = sum(len(b) for b in file.branches.values())
     cls = ET.Element(
@@ -115,9 +114,8 @@ def _class_element(name: str, file: _File) -> tuple[ET.Element, int, int, int, i
         lines = ET.SubElement(method, "lines")
         ET.SubElement(lines, "line", number=str(start), hits=str(hits), branch="false")
     lines_el = ET.SubElement(cls, "lines")
-    # Branch data on a line without DA still belongs in the report.
-    for number in sorted(set(file.lines) | set(file.branches)):
-        attrs = {"number": str(number), "hits": str(file.lines.get(number, 0)), "branch": "false"}
+    for number in sorted(line_hits):
+        attrs = {"number": str(number), "hits": str(line_hits[number]), "branch": "false"}
         per_line = file.branches.get(number)
         if per_line:
             covered, total = _line_branches(per_line)
@@ -179,20 +177,3 @@ def write_cobertura(lcov: Path, output: Path) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     text = lcov.read_text(encoding="utf-8", errors="replace")
     output.write_text(lcov_to_cobertura(text), encoding="utf-8")
-
-
-def main(argv: list[str] | None = None) -> int:
-    """Command-line entry point."""
-    parser = argparse.ArgumentParser(description="Convert LCOV to Cobertura XML")
-    parser.add_argument("--lcov", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args(argv)
-    if not args.lcov.is_file():
-        print(f"ERROR: LCOV file not found: {args.lcov}", file=sys.stderr)
-        return 1
-    write_cobertura(args.lcov, args.output)
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

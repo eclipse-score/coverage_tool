@@ -19,7 +19,6 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from score_coverage import cobertura
 from score_coverage.cobertura import lcov_to_cobertura, parse_lcov, write_cobertura
 from tests.unit.score_coverage.traceability import verifies
 
@@ -91,10 +90,15 @@ class ConvertTest(unittest.TestCase):
         self.assertEqual(methods["_Z1fv"].get("line-rate"), "1")
         self.assertEqual(methods["_Z1gv"].get("line-rate"), "0")
 
-    def test_branch_without_line_record_is_kept(self):
-        root = _convert("SF:a.c\nBRDA:5,0,0,1\nend_of_record\n")
-        line = next(root.iter("line"))
-        self.assertEqual((line.get("number"), line.get("hits"), line.get("branch")), ("5", "0", "true"))
+    def test_branch_without_line_record_counts_as_executed_line(self):
+        root = _convert("SF:a.c\nFN:5,f\nFNDA:3,f\nBRDA:5,0,0,1\nBRDA:5,0,1,3\nBRDA:7,0,0,-\nend_of_record\n")
+        # Only the class lines; <method> carries a <line> of its own.
+        lines = root.findall("packages/package/classes/class/lines/line")
+        self.assertEqual(
+            [(el.get("number"), el.get("hits"), el.get("branch")) for el in lines],
+            [("5", "3", "true"), ("7", "0", "true")],
+        )
+        self.assertEqual((root.get("lines-valid"), root.get("lines-covered")), (str(len(lines)), "1"))
 
     def test_empty_input_gives_empty_report(self):
         root = _convert("")
@@ -118,14 +122,6 @@ class WriteTest(unittest.TestCase):
         out = self.root / "cobertura_report" / "cobertura.xml"
         write_cobertura(lcov, out)
         self.assertEqual(ET.parse(out).getroot().tag, "coverage")
-
-    def test_main_ok_and_missing_input(self):
-        lcov = self.root / "lcov.dat"
-        lcov.write_text(LCOV, encoding="utf-8")
-        out = self.root / "c.xml"
-        self.assertEqual(cobertura.main(["--lcov", str(lcov), "--output", str(out)]), 0)
-        self.assertTrue(out.is_file())
-        self.assertEqual(cobertura.main(["--lcov", str(self.root / "nope"), "--output", str(out)]), 1)
 
 
 if __name__ == "__main__":
