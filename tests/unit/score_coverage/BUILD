@@ -26,6 +26,12 @@ py_library(
     deps = ["@score_tools//score_pytest:attribute_plugin"],
 )
 
+py_library(
+    name = "report_zip",
+    srcs = ["report_zip.py"],
+    imports = ["../../.."],
+)
+
 score_pytest(
     name = "merger_test",
     srcs = ["merger_test.py"],
@@ -48,6 +54,7 @@ score_pytest(
     name = "reporter_test",
     srcs = ["reporter_test.py"],
     deps = [
+        ":report_zip",
         ":traceability",
         "//score_coverage:reporter",
     ],
@@ -57,6 +64,7 @@ score_pytest(
     name = "gcov_reporter_test",
     srcs = ["gcov_reporter_test.py"],
     deps = [
+        ":report_zip",
         ":traceability",
         "//score_coverage:gcov_reporter",
     ],

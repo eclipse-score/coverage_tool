@@ -28,6 +28,7 @@ from unittest import mock
 from score_coverage import gcov_reporter
 from score_coverage.gcov_reporter import FileRecord, parse_lcov, render_lcov
 from score_coverage.reporter import FileSelection
+from tests.unit.score_coverage.report_zip import assert_cobertura_matches_lcov, cobertura_line_hits
 from tests.unit.score_coverage.traceability import verifies
 
 LCOV_A = """SF:src/a.cpp
@@ -416,7 +417,11 @@ class GcovReporterMainTest(unittest.TestCase):
             lcov = zf.read("lcov_report/lcov.dat").decode()
             unmapped = zf.read("text_report/unmapped_files.txt").decode()
             summary = zf.read("text_report/summary.txt").decode()
+            assert_cobertura_matches_lcov(zf)
+            cobertura = cobertura_line_hits(zf)
         self.assertIn("html_report/index.html", names)
+        # the zero-coverage baseline file is part of the Cobertura report too
+        self.assertEqual(cobertura["src/uncovered.cpp"][16], 0)
         self.assertTrue(any(n.startswith("html_report/index.a.cpp.") for n in names), names)
         # two tests summed for a.cpp; the virtual-include header under its declared path;
         # the untested TU from the gcno baseline at 0; gtest excluded
