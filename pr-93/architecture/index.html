@@ -483,7 +483,7 @@
                   
   <section id="architecture">
 <h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-82403135">
+<div class="need_container docutils container" id="SNCB-f793ff14">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__coverage_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -784,7 +784,8 @@ scope is a dependency of that generator. The aspect therefore resolves
 baseline objects and the gcno notes. The report generator itself
 keeps running on the host.</p>
 <p>The scope exports a file allowlist, the source files, a header path map and
-backend-specific baseline manifests. The path map translates Bazel-generated
+backend-specific baseline manifests. The allowlist holds one canonical path
+per line, sorted and deduplicated. The path map translates Bazel-generated
 <code class="docutils literal notranslate"><span class="pre">_virtual_includes/</span></code> names back to declared header paths. This lets a header
 appear under its source name even when include-prefix settings change the
 path seen by the compiler.</p>
@@ -811,9 +812,12 @@ tests. Rust branch coverage additionally needs the unstable
 <code class="docutils literal notranslate"><span class="pre">-Zcoverage-options=branch</span></code> option supported by the configured rolling
 Ferrocene toolchain.</p>
 <p>For each test, <code class="docutils literal notranslate"><span class="pre">merger.py</span></code> merges raw LLVM profiles (<code class="docutils literal notranslate"><span class="pre">.profraw</span></code>) with
-<code class="docutils literal notranslate"><span class="pre">llvm-profdata</span></code> and records the instrumented objects in a zip. The final
-<code class="docutils literal notranslate"><span class="pre">reporter.py</span></code> merges the profiles from all tests and invokes <code class="docutils literal notranslate"><span class="pre">llvm-cov</span></code>
-for HTML, LCOV and text output.</p>
+<code class="docutils literal notranslate"><span class="pre">llvm-profdata</span></code> and records the instrumented objects in a zip. It finds
+<code class="docutils literal notranslate"><span class="pre">llvm-profdata</span></code> through <code class="docutils literal notranslate"><span class="pre">LLVM_PROFDATA</span></code> or <code class="docutils literal notranslate"><span class="pre">RUST_LLVM_PROFDATA</span></code> and
+fails the test’s collection when the tool is missing or fails. A test without
+instrumented objects or raw profiles produces no output and does not fail.
+The final <code class="docutils literal notranslate"><span class="pre">reporter.py</span></code> merges the profiles from all tests and invokes
+<code class="docutils literal notranslate"><span class="pre">llvm-cov</span></code> for HTML, LCOV and text output.</p>
 <p>The LLVM baseline uses <code class="docutils literal notranslate"><span class="pre">llvm-cov</span> <span class="pre">--empty-profile</span></code> on compiled scope objects.
 Archives with members lacking coverage maps are expanded, and only members
 with maps are passed on. This handles Rust’s <code class="docutils literal notranslate"><span class="pre">lib.rmeta</span></code> member as well as
@@ -827,6 +831,9 @@ runtime counters supplies the baseline. On QNX, the runner sets
 host’s <code class="docutils literal notranslate"><span class="pre">COVERAGE_DIR</span></code>. Bazel’s existing collector then handles the per-test
 conversion to LCOV. <code class="docutils literal notranslate"><span class="pre">gcov_reporter.py</span></code> merges these per-test LCOV records,
 adds baseline-only files and uses gcovr to render HTML and the text summary.
+Baseline data is never added to a file that has test data. A <code class="docutils literal notranslate"><span class="pre">.gcno</span></code> file
+that the scope lists but that is missing is an error; a <code class="docutils literal notranslate"><span class="pre">gcov</span></code> failure on
+one notes file is reported and does not abort the run.
 The QNX transport is provided by <code class="docutils literal notranslate"><span class="pre">score_qnx_unit_tests</span></code>.</p>
 </section>
 <section id="bazel-integration-and-the-report-interface">
@@ -847,8 +854,10 @@ bazelrc; the integration workspace provides configuration examples.</p>
 Despite the <code class="docutils literal notranslate"><span class="pre">.dat</span></code> extension, this is an archive containing <code class="docutils literal notranslate"><span class="pre">html_report/</span></code>,
 <code class="docutils literal notranslate"><span class="pre">lcov_report/lcov.dat</span></code>, <code class="docutils literal notranslate"><span class="pre">cobertura_report/cobertura.xml</span></code> (converted from
 the LCOV data by <code class="docutils literal notranslate"><span class="pre">score_coverage/cobertura.py</span></code>) and <code class="docutils literal notranslate"><span class="pre">text_report/</span></code>. The
-latter includes the text summary and <code class="docutils literal notranslate"><span class="pre">unmapped_files.txt</span></code>. This shared interface allows both backends
-to use the same evaluation and archive code.</p>
+latter includes the text summary and <code class="docutils literal notranslate"><span class="pre">unmapped_files.txt</span></code>. This shared
+interface allows both backends to use the same evaluation and archive code.
+When there is no per-test output to report, the zip is empty. The LLVM reporter
+skips unusable per-test outputs first.</p>
 </section>
 <section id="evaluation-modules">
 <h3>Evaluation modules<a class="headerlink" href="#evaluation-modules" title="Link to this heading">#</a></h3>

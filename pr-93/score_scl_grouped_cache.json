@@ -2731,7 +2731,7 @@
         {
           "name": "ParseTest__test_function_start_and_hits",
           "file": "tests/unit/score_coverage/cobertura_test.py",
-          "line": 55,
+          "line": 54,
           "need": "tool_req__coverage_report_outputs",
           "verify_type": "partially",
           "result": "passed",
@@ -2743,7 +2743,7 @@
         {
           "name": "ParseTest__test_negative_counts_are_clamped_and_stray_lines_ignored",
           "file": "tests/unit/score_coverage/cobertura_test.py",
-          "line": 58,
+          "line": 57,
           "need": "tool_req__coverage_report_outputs",
           "verify_type": "partially",
           "result": "passed",
@@ -2755,7 +2755,7 @@
         {
           "name": "ParseTest__test_never_evaluated_branch_counts_as_zero",
           "file": "tests/unit/score_coverage/cobertura_test.py",
-          "line": 52,
+          "line": 51,
           "need": "tool_req__coverage_report_outputs",
           "verify_type": "partially",
           "result": "passed",
@@ -2767,7 +2767,7 @@
         {
           "name": "ParseTest__test_records_of_the_same_file_are_summed",
           "file": "tests/unit/score_coverage/cobertura_test.py",
-          "line": 47,
+          "line": 46,
           "need": "tool_req__coverage_report_outputs",
           "verify_type": "partially",
           "result": "passed",
@@ -2779,7 +2779,7 @@
         {
           "name": "ConvertTest__test_branch_line_has_condition_coverage",
           "file": "tests/unit/score_coverage/cobertura_test.py",
-          "line": 82,
+          "line": 81,
           "need": "tool_req__coverage_report_outputs",
           "verify_type": "partially",
           "result": "passed",
@@ -2789,9 +2789,9 @@
           "url": ""
         },
         {
-          "name": "ConvertTest__test_branch_without_line_record_is_kept",
+          "name": "ConvertTest__test_branch_without_line_record_counts_as_executed_line",
           "file": "tests/unit/score_coverage/cobertura_test.py",
-          "line": 94,
+          "line": 120,
           "need": "tool_req__coverage_report_outputs",
           "verify_type": "partially",
           "result": "passed",
@@ -2803,7 +2803,7 @@
         {
           "name": "ConvertTest__test_empty_input_gives_empty_report",
           "file": "tests/unit/score_coverage/cobertura_test.py",
-          "line": 99,
+          "line": 130,
           "need": "tool_req__coverage_report_outputs",
           "verify_type": "partially",
           "result": "passed",
@@ -2815,7 +2815,7 @@
         {
           "name": "ConvertTest__test_methods",
           "file": "tests/unit/score_coverage/cobertura_test.py",
-          "line": 88,
+          "line": 87,
           "need": "tool_req__coverage_report_outputs",
           "verify_type": "partially",
           "result": "passed",
@@ -2827,7 +2827,7 @@
         {
           "name": "ConvertTest__test_one_package_per_directory_one_class_per_file",
           "file": "tests/unit/score_coverage/cobertura_test.py",
-          "line": 74,
+          "line": 73,
           "need": "tool_req__coverage_report_outputs",
           "verify_type": "partially",
           "result": "passed",
@@ -2839,7 +2839,19 @@
         {
           "name": "ConvertTest__test_output_is_reproducible",
           "file": "tests/unit/score_coverage/cobertura_test.py",
-          "line": 104,
+          "line": 135,
+          "need": "tool_req__coverage_report_outputs",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "ConvertTest__test_required_attributes_of_the_dtd_are_present",
+          "file": "tests/unit/score_coverage/cobertura_test.py",
+          "line": 93,
           "need": "tool_req__coverage_report_outputs",
           "verify_type": "partially",
           "result": "passed",
@@ -2851,19 +2863,7 @@
         {
           "name": "ConvertTest__test_totals",
           "file": "tests/unit/score_coverage/cobertura_test.py",
-          "line": 65,
-          "need": "tool_req__coverage_report_outputs",
-          "verify_type": "partially",
-          "result": "passed",
-          "result_text": "",
-          "repo_name": "local_repo",
-          "hash": "",
-          "url": ""
-        },
-        {
-          "name": "WriteTest__test_main_ok_and_missing_input",
-          "file": "tests/unit/score_coverage/cobertura_test.py",
-          "line": 122,
+          "line": 64,
           "need": "tool_req__coverage_report_outputs",
           "verify_type": "partially",
           "result": "passed",
@@ -2875,7 +2875,7 @@
         {
           "name": "WriteTest__test_write_creates_parent_directory",
           "file": "tests/unit/score_coverage/cobertura_test.py",
-          "line": 115,
+          "line": 146,
           "need": "tool_req__coverage_report_outputs",
           "verify_type": "partially",
           "result": "passed",
