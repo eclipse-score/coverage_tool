@@ -54,7 +54,8 @@ flowchart LR
   resolution, the effective metric and the gate are checked against figures
   derived from the LCOV data rather than from the tool's own output. Known
   problems of the gate are kept as strict expected failures with their issue
-  links; fixing them turns the expected failure into a failing test to update.
+  links; fixing them turns the expected failure into a strict XPASS, a failing
+  test to update.
 - [`test_framework/`](test_framework) reads CHECK comments and validates LCOV
   counters. Its **unit tests** check these helpers without running the tool.
 

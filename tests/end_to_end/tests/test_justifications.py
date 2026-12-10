@@ -21,6 +21,7 @@ totals, independently of how the tool derives them.
 """
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from textwrap import dedent
@@ -35,6 +36,7 @@ from _blackbox_support import (
     lcov_totals,
     line_hits,
     lines_with_uncovered_branches,
+    require_symptom,
     run_cli,
     summary_metric,
     verifies,
@@ -279,7 +281,7 @@ def test_justified_paths_match_report_pages_at_path_component_boundaries(
 def test_justified_line_is_marked_in_the_html_report(
     consumer: Path, example_project_with_llvm_coverage: Path, lines: ScenarioLines, llvm_lcov: dict[str, list[str]]
 ) -> None:
-    """The index shows effective figures, the file row its adjusted count, and the source page the J marker."""
+    """The index shows effective figures, the file row its adjusted count, and the justified line the J marker."""
     _write_source(
         consumer, _annotated_source(example_project_with_llvm_coverage, {lines.uncovered: f"COV_JUSTIFIED {_ID}"})
     )
@@ -292,8 +294,11 @@ def test_justified_line_is_marked_in_the_html_report(
     covered = sum(1 for count in file_hits.values() if count > 0)
     assert f"({covered + 1}/{len(file_hits)})" in index, "file row does not show the justified line as covered"
     page = (consumer / "coverage/coverage" / f"{_SOURCE}.html").read_text(encoding="utf-8")
-    assert f"Justified [{_ID}]: end-to-end scenario" in page
-    assert "<pre>J</pre>" in page
+    row = re.search(rf"<a name='L{lines.uncovered}'.*?</tr>", page, re.DOTALL)
+    assert row, f"no row for line {lines.uncovered} on the source page"
+    assert f"title='Justified [{_ID}]: end-to-end scenario'" in row.group(0)
+    assert "<pre>J</pre>" in row.group(0)
+    assert page.count("<pre>J</pre>") == 1, "the J marker appears on lines without a justification"
 
 
 @verifies("tool_req__coverage_just_yaml", "tool_req__coverage_gate_no_verdict", "tool_req__coverage_gate_exit_codes")
@@ -355,7 +360,7 @@ def test_unparseable_yaml_yields_no_verdict(consumer: Path) -> None:
     """A YAML syntax error must end with exit 2 like every other broken input."""
     (consumer / _YAML).write_text("version: [1\njustifications: ]\n", encoding="utf-8")
     result = run_cli(consumer, "--yaml", _YAML)
-    # Documented symptom: the parser's exception escapes as a traceback with exit 1.
-    if result.returncode != 1 or "Traceback" not in result.stderr:
-        pytest.fail(f"expected the known problem's symptom (exit 1 with a traceback), got exit {result.returncode}")
+    if result.returncode != 2:
+        # Documented symptom: the YAML parser's exception escapes as a traceback with exit 1.
+        require_symptom(result, 1, "yaml.parser.ParserError: while parsing a flow sequence")
     assert result.returncode == 2, result.stderr

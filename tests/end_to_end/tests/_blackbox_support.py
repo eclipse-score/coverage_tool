@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Any
 from zipfile import ZIP_DEFLATED, ZipFile
 
+import pytest
 from attribute_plugin import Decorator, DerivationTechnique, add_test_properties
 
 # Where `bazel coverage` leaves the reporter's zip inside a consumer workspace.
@@ -161,6 +162,19 @@ def run_cli(
     return subprocess.run(
         [executable, *args], cwd=workspace, env=process_env, capture_output=True, text=True, check=False
     )
+
+
+def require_symptom(result: subprocess.CompletedProcess[str], exit_code: int, diagnostic: str) -> None:
+    """Accept only the documented symptom of a known problem; anything else is not that problem.
+
+    Call it only once the intended outcome is missed, so that a fixed problem
+    still reaches the intended assertion and strict mode reports XPASS.
+    """
+    if result.returncode != exit_code or diagnostic not in result.stderr:
+        pytest.fail(
+            f"expected the known problem's symptom (exit {exit_code}, {diagnostic!r}), "
+            f"got exit {result.returncode}:\n{result.stderr}"
+        )
 
 
 def consumer_workspace(root: Path, report: Path, *, test_logs: bool = True) -> Path:

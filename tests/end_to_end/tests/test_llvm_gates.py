@@ -16,17 +16,17 @@ The threshold cases run the packaged CLI on isolated copies of the shared
 report so that each case controls the threshold, the justification YAML and,
 for the known-problem cases, the report's own consistency.
 
-Each expected failure first checks the symptom its issue documents and
-reports any other outcome with ``pytest.fail``: an assertion would be taken
-for the known problem by ``raises=AssertionError`` and hide an unrelated
-error or a broken fixture.
+Each expected failure passes as soon as the intended outcome occurs, which
+strict mode reports as XPASS once the issue is fixed. Otherwise it first
+checks the symptom its issue documents and reports any other outcome with
+``pytest.fail``: an assertion would be taken for the known problem by
+``raises=AssertionError`` and hide an unrelated error or a broken fixture.
 """
 
 import re
 from collections.abc import Callable
 from pathlib import Path
 from shutil import copyfile
-from subprocess import CompletedProcess
 
 import pytest
 from _blackbox_support import (
@@ -35,6 +35,7 @@ from _blackbox_support import (
     REPORT_PATH,
     floored_percent,
     lcov_totals,
+    require_symptom,
     rewrite_report,
     run_bazel,
     run_cli,
@@ -77,15 +78,6 @@ def _line_totals(llvm_lcov: dict[str, list[str]]) -> tuple[int, int]:
     return lcov_totals(llvm_lcov)["lines"]
 
 
-def _symptom(result: CompletedProcess[str], exit_code: int, diagnostic: str) -> None:
-    """Accept only the documented symptom of a known problem; anything else is not that problem."""
-    if result.returncode != exit_code or diagnostic not in result.stderr:
-        pytest.fail(
-            f"expected the known problem's symptom (exit {exit_code}, {diagnostic!r}), "
-            f"got exit {result.returncode}:\n{result.stderr}"
-        )
-
-
 @verifies("tool_req__coverage_gate_unrounded", "tool_req__coverage_gate_metric", "tool_req__coverage_gate_exit_codes")
 def test_raw_gate_compares_the_unrounded_lcov_percentage(raw_consumer: Path, line_totals: tuple[int, int]) -> None:
     """A threshold just below the exact raw percentage passes, one just above it fails."""
@@ -117,7 +109,8 @@ def test_effective_gate_compares_the_unrounded_percentage(
     if not floored < exact - _FLOAT_MARGIN:
         pytest.fail("the fixture's effective coverage must lie clearly above its two-decimal floor")
     result = run_cli(justified_consumer, "--yaml", EXAMPLE_JUSTIFICATIONS, threshold=repr(exact - _FLOAT_MARGIN))
-    _symptom(result, 1, f"Effective coverage {floored:.2f}% is below threshold")
+    if result.returncode != 0:
+        require_symptom(result, 1, f"Effective coverage {floored:.2f}% is below threshold")
     assert result.returncode == 0, result.stderr
 
 
@@ -224,8 +217,10 @@ def test_effective_gate_does_not_pass_on_html_totals_that_omit_baseline_files(
     threshold = f"{(with_baseline + without_baseline) / 2:.2f}"
 
     result = run_cli(justified_consumer, "--yaml", EXAMPLE_JUSTIFICATIONS, threshold=threshold)
-    _symptom(result, 0, f"Effective line coverage: {without_baseline}%")
-    assert result.returncode == 1, f"effective coverage {with_baseline}% passed the threshold {threshold}%"
+    gate_failed = result.returncode == 1 and "is below threshold" in result.stderr
+    if not gate_failed:
+        require_symptom(result, 0, f"Effective line coverage: {without_baseline}%")
+    assert gate_failed, f"effective coverage {with_baseline}% passed the threshold {threshold}%"
 
 
 @verifies("tool_req__coverage_gate_no_verdict", "tool_req__coverage_gate_exit_codes")
@@ -241,5 +236,6 @@ def test_effective_gate_without_html_totals_yields_no_verdict(
     """A report whose index page carries no totals cannot be evaluated, not even at a zero threshold."""
     rewrite_report(example_project_with_llvm_coverage / REPORT_PATH, justified_consumer / REPORT_PATH, _strip_totals)
     result = run_cli(justified_consumer, "--yaml", EXAMPLE_JUSTIFICATIONS, threshold="0")
-    _symptom(result, 0, "Could not parse coverage totals from index.html")
+    if result.returncode != 2:
+        require_symptom(result, 0, "Could not parse coverage totals from index.html")
     assert result.returncode == 2, result.stderr
