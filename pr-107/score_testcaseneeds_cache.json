@@ -4034,7 +4034,7 @@
   {
     "name": "test_yaml_location_justifies_the_uncovered_line[line]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "144",
+    "line": "146",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4048,7 +4048,7 @@
   {
     "name": "test_yaml_location_justifies_the_uncovered_line[lines]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "144",
+    "line": "146",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4062,7 +4062,7 @@
   {
     "name": "test_yaml_location_justifies_the_uncovered_line[range]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "144",
+    "line": "146",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4076,7 +4076,7 @@
   {
     "name": "test_start_stop_markers_justify_the_lines_strictly_between",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "162",
+    "line": "164",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4090,7 +4090,7 @@
   {
     "name": "test_start_without_stop_justifies_nothing",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "180",
+    "line": "182",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4104,7 +4104,7 @@
   {
     "name": "test_marker_on_a_covered_line_is_stale_and_not_counted",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "193",
+    "line": "195",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4118,7 +4118,7 @@
   {
     "name": "test_marker_on_a_covered_line_with_an_uncovered_branch_justifies_the_branch_only",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "215",
+    "line": "217",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4132,7 +4132,7 @@
   {
     "name": "test_platform_filter_applies_only_the_selected_platforms_justifications",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "240",
+    "line": "242",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4146,7 +4146,7 @@
   {
     "name": "test_justified_paths_match_report_pages_at_path_component_boundaries[component]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "263",
+    "line": "265",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4160,7 +4160,7 @@
   {
     "name": "test_justified_paths_match_report_pages_at_path_component_boundaries[suffix-only]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "263",
+    "line": "265",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4174,7 +4174,7 @@
   {
     "name": "test_justified_line_is_marked_in_the_html_report",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "278",
+    "line": "280",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4188,7 +4188,7 @@
   {
     "name": "test_invalid_yaml_yields_no_verdict[no-platforms]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "299",
+    "line": "304",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4202,7 +4202,7 @@
   {
     "name": "test_invalid_yaml_yields_no_verdict[bad-category]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "299",
+    "line": "304",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4216,7 +4216,7 @@
   {
     "name": "test_invalid_yaml_yields_no_verdict[empty-platforms]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "299",
+    "line": "304",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4230,7 +4230,7 @@
   {
     "name": "test_invalid_yaml_yields_no_verdict[bad-id]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "299",
+    "line": "304",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4244,7 +4244,7 @@
   {
     "name": "test_invalid_yaml_yields_no_verdict[duplicate-id]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "299",
+    "line": "304",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4258,7 +4258,7 @@
   {
     "name": "test_invalid_yaml_yields_no_verdict[bad-locations]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "299",
+    "line": "304",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4272,7 +4272,7 @@
   {
     "name": "test_location_in_a_missing_file_yields_no_verdict",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "329",
+    "line": "334",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4286,7 +4286,7 @@
   {
     "name": "test_missing_yaml_file_yields_no_verdict",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "339",
+    "line": "344",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4300,7 +4300,7 @@
   {
     "name": "test_unparseable_yaml_yields_no_verdict",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "347",
+    "line": "352",
     "result": "skipped",
     "repo_name": "local_repo",
     "hash": "",
@@ -4412,7 +4412,7 @@
   {
     "name": "test_raw_llvm_gate_rejects_high_threshold",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "52",
+    "line": "53",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4426,7 +4426,7 @@
   {
     "name": "test_raw_gate_compares_the_unrounded_lcov_percentage",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "89",
+    "line": "81",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4440,7 +4440,7 @@
   {
     "name": "test_effective_gate_compares_the_unrounded_percentage",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "103",
+    "line": "95",
     "result": "skipped",
     "repo_name": "local_repo",
     "hash": "",
@@ -4454,7 +4454,7 @@
   {
     "name": "test_threshold_outside_the_percent_range_yields_no_verdict[negative]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "124",
+    "line": "117",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4468,7 +4468,7 @@
   {
     "name": "test_threshold_outside_the_percent_range_yields_no_verdict[above-100]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "124",
+    "line": "117",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4482,7 +4482,7 @@
   {
     "name": "test_threshold_outside_the_percent_range_yields_no_verdict[nan]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "124",
+    "line": "117",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4496,7 +4496,7 @@
   {
     "name": "test_threshold_outside_the_percent_range_yields_no_verdict[inf]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "124",
+    "line": "117",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4510,7 +4510,7 @@
   {
     "name": "test_missing_threshold_defaults_to_100_percent[unset]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "134",
+    "line": "127",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4524,7 +4524,7 @@
   {
     "name": "test_missing_threshold_defaults_to_100_percent[empty]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "134",
+    "line": "127",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4538,7 +4538,7 @@
   {
     "name": "test_effective_gate_does_not_pass_on_html_totals_that_omit_baseline_files",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "200",
+    "line": "193",
     "result": "skipped",
     "repo_name": "local_repo",
     "hash": "",
@@ -4552,7 +4552,7 @@
   {
     "name": "test_effective_gate_without_html_totals_yields_no_verdict",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "231",
+    "line": "226",
     "result": "skipped",
     "repo_name": "local_repo",
     "hash": "",
