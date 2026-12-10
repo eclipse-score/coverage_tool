@@ -858,7 +858,7 @@ evidence.</p>
 <p>The draft uses the existing security classification provisionally. The
 evaluation will confirm security relevance and record the exact tool release
 or source revision.</p>
-<div class="need_container docutils container" id="SNCB-8fd9d0c0">
+<div class="need_container docutils container" id="SNCB-ad715ae5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_doc_tool table" id="doc_tool__score_coverage">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -933,7 +933,7 @@ detailed evaluation is shown in the sections below.</p>
 malfunctions affect safety → <code class="docutils literal notranslate"><span class="pre">safety_affected:</span> <span class="pre">YES</span></code>.</p></li>
 <li><p><strong>Detection:</strong> <code class="docutils literal notranslate"><span class="pre">7/7</span></code> safety-
 relevant malfunctions have insufficient detection → <code class="docutils literal notranslate"><span class="pre">tcl:</span> <span class="pre">LOW</span></code>.</p></li>
-<li><p><strong>Qualification:</strong> → qualification of <code class="docutils literal notranslate"><span class="pre">33</span></code> tool
+<li><p><strong>Qualification:</strong> → qualification of <code class="docutils literal notranslate"><span class="pre">34</span></code> tool
 requirements is <strong>required</strong>.</p></li>
 <li><p><strong>Testcase coverage:</strong> <code class="docutils literal notranslate"><span class="pre">0/7</span></code>
 qualification-relevant malfunctions are fully covered by passed,
@@ -1405,6 +1405,7 @@ verification link.</p>
 <div class="line"><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_report_relative_paths" title="tool_req__coverage_report_relative_paths"><em class="xref need">tool_req__coverage_report_relative_paths</em></a>,</div>
 <div class="line"><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_gcov_merge" title="tool_req__coverage_gcov_merge"><em class="xref need">tool_req__coverage_gcov_merge</em></a>,</div>
 <div class="line"><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_gcov_baseline" title="tool_req__coverage_gcov_baseline"><em class="xref need">tool_req__coverage_gcov_baseline</em></a>,</div>
+<div class="line"><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_gcov_throw_branches" title="tool_req__coverage_gcov_throw_branches"><em class="xref need">tool_req__coverage_gcov_throw_branches</em></a>,</div>
 <div class="line"><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_validation_ground_truth" title="tool_req__coverage_validation_ground_truth"><em class="xref need">tool_req__coverage_validation_ground_truth</em></a></div>
 </div>
 </td>
@@ -1558,7 +1559,7 @@ has to reject is. A run that ends without a verdict is not listed, because its
 output is not used.</p>
 <p>Detection credits only measures outside the tool; the tool’s own checks are
 tool requirements. Uncertain detection counts as insufficient.</p>
-<div class="need_container docutils container" id="SNCB-52660752">
+<div class="need_container docutils container" id="SNCB-e26f34d9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__score_coverage__coverage_review">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1593,7 +1594,7 @@ where to add tests or justify remaining gaps.</p>
 <p>Both usually inspect the HTML report, with justification
 annotations when enabled. An IDE can also import the tool’s LCOV
 report and display the raw coverage data.</p>
-<div class="need_container docutils container" id="SNCB-e99da711">
+<div class="need_container docutils container" id="SNCB-87eb2782">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__hidden">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1649,7 +1650,7 @@ affected.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f3f81fc7">
+<div class="need_container docutils container" id="SNCB-423a8c40">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__phantom">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1717,7 +1718,7 @@ Safety is not affected.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-cd604e11">
+<div class="need_container docutils container" id="SNCB-39db61c7">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__score_coverage__ci_gate">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1752,7 +1753,7 @@ justifications. The check fails if coverage is below the threshold or
 the run produces no verdict.</p>
 <p>For example, the <a class="reference external" href="https://github.com/eclipse-score/lifecycle/blob/7d7f67d364e5999ca8665bf35fe98098f12a0208/.github/workflows/code_coverage.yml#L49-L53">Lifecycle coverage workflow</a>
 sets <code class="docutils literal notranslate"><span class="pre">COVERAGE_THRESHOLD</span></code> when it runs coverage in CI.</p>
-<div class="need_container docutils container" id="SNCB-401b7150">
+<div class="need_container docutils container" id="SNCB-3f3289a4">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__passes">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1804,7 +1805,7 @@ gate. Safety is not affected.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-16c7a18b">
+<div class="need_container docutils container" id="SNCB-95e4b9c8">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__fails">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1871,7 +1872,7 @@ Safety is not affected.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-dce1ea30">
+<div class="need_container docutils container" id="SNCB-0bcfe7af">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__score_coverage__module_evidence">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1917,7 +1918,7 @@ the revision is suitable for safety-related use.</p>
 <p>Line coverage is not statement coverage: a line counts as executed
 when any code on it ran. Branch coverage shows the untaken path of a
 condition on such a line.</p>
-<div class="need_container docutils container" id="SNCB-14b26487">
+<div class="need_container docutils container" id="SNCB-daa0b709">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__hits">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1972,7 +1973,7 @@ what the tests executed. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-48c8d720">
+<div class="need_container docutils container" id="SNCB-3ef4e6c4">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__missing">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1996,7 +1997,7 @@ what the tests executed. Detection is insufficient.</p>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="parent_needs"><span><a class="reference internal" href="#tool_usecase__score_coverage__module_evidence" title="potential_tool_malfunction__coverage__missing">tool_usecase__score_coverage__module_evidence</a></span></span></div>
-<div class="line">violates: <span class="violates"><span><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_gcov_baseline" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_gcov_baseline</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_gcov_merge" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_gcov_merge</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_report_allowlist" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_report_allowlist</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_report_baseline_zero" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_report_baseline_zero</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_report_missing_baseline" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_report_missing_baseline</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_report_relative_paths" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_report_relative_paths</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_report_rlib_expansion" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_report_rlib_expansion</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_report_unmapped" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_report_unmapped</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_scope_baseline_objects" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_scope_baseline_objects</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_scope_gcno" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_scope_gcno</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_scope_platform" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_scope_platform</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_scope_transitive" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_scope_transitive</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_validation_ground_truth" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_validation_ground_truth</a></span></span></div>
+<div class="line">violates: <span class="violates"><span><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_gcov_baseline" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_gcov_baseline</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_gcov_merge" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_gcov_merge</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_gcov_throw_branches" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_gcov_throw_branches</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_report_allowlist" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_report_allowlist</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_report_baseline_zero" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_report_baseline_zero</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_report_missing_baseline" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_report_missing_baseline</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_report_relative_paths" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_report_relative_paths</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_report_rlib_expansion" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_report_rlib_expansion</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_report_unmapped" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_report_unmapped</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_scope_baseline_objects" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_scope_baseline_objects</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_scope_gcno" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_scope_gcno</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_scope_platform" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_scope_platform</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_scope_transitive" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_scope_transitive</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_validation_ground_truth" title="potential_tool_malfunction__coverage__missing">tool_req__coverage_validation_ground_truth</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -2007,8 +2008,9 @@ instead of showing zero hits. Either a whole file is absent, and the
 list of files without coverage data omits it or puts it in a harmless
 category, or lines or branch directions of a reported file are absent.</p>
 <p><strong>Possible causes:</strong> The scope misses a dependency or a
-platform-specific source, an untested library is dropped, or two files
-merge into one record.</p>
+platform-specific source, an untested library is dropped, two files
+merge into one record, or the gcov reporter removes a branch direction
+of a source-level decision as an exception edge.</p>
 <p><strong>Effect:</strong> The absent code shows no gap and counts in no figure. A
 missing test or unintended functionality there stays undetected.</p>
 <p><strong>Detection:</strong> The inspection sees the files the list names. It has no
@@ -2030,7 +2032,7 @@ line or branch direction. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-590e7281">
+<div class="need_container docutils container" id="SNCB-42a63e53">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__justify">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2085,7 +2087,7 @@ the tool applies it. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-6f9a5cdf">
+<div class="need_container docutils container" id="SNCB-f56d7eac">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__figures">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2142,7 +2144,7 @@ not how they were computed. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-041ed9dd">
+<div class="need_container docutils container" id="SNCB-97823413">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__origin">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2201,7 +2203,7 @@ insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-89019a55">
+<div class="need_container docutils container" id="SNCB-ef91ffa4">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__archive">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2258,7 +2260,7 @@ insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-84beccfd">
+<div class="need_container docutils container" id="SNCB-54bcf7ad">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__invalid">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2314,7 +2316,7 @@ evidence from invalid. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d4bc1874">
+<div class="need_container docutils container" id="SNCB-5af0f2ef">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__under">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">

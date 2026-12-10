@@ -659,6 +659,60 @@ output.</p></td>
 <td><p>Set <code class="docutils literal notranslate"><span class="pre">--instrumentation_filter=^//&lt;root&gt;[/:]</span></code> in every coverage
 config (user manual, step 4).</p></td>
 </tr>
+<tr class="row-even"><td><p><strong>Effective coverage can use function totals as line totals.</strong> When
+the LLVM report holds no branch data, the totals of the HTML index page are
+read one column off.</p></td>
+<td><p>The index page shows <code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(0/0)</span></code> as branch total, and the effective line
+coverage equals the function coverage.</p></td>
+<td><p>Without justification YAML the raw gate uses LCOV and is not affected.
+Compare the effective figures with the HTML index page.
+Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/95">issue #95</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>A rejected nested region closes the enclosing region.</strong> A
+<code class="docutils literal notranslate"><span class="pre">COV_JUSTIFIED_START</span></code> with an unknown id, or an id of another platform,
+inside another region lets its <code class="docutils literal notranslate"><span class="pre">STOP</span></code> end the outer region.</p></td>
+<td><p>Warnings <code class="docutils literal notranslate"><span class="pre">references</span> <span class="pre">unknown</span> <span class="pre">ID</span></code> together with <code class="docutils literal notranslate"><span class="pre">COV_JUSTIFIED_STOP</span>
+<span class="pre">without</span> <span class="pre">matching</span> <span class="pre">START</span></code> for the same file.</p></td>
+<td><p>Do not nest regions; resolve unknown-id warnings before relying on the
+effective figures.
+Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/96">issue #96</a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>The gcov backend counts justified branches differently.</strong> An executed
+justified line adds one justified branch whatever the number of unexecuted
+directions; an unexecuted justified line adds none.</p></td>
+<td><p>Effective branch coverage of a gcov report is lower than the
+justifications suggest.</p></td>
+<td><p>The error is towards under-reporting. Compare effective branch coverage
+between the backends with that in mind.
+Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/97">issue #97</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Percentages can be one hundredth too low.</strong> Rounding down to two
+decimals works on a binary fraction.</p></td>
+<td><p>For example 29 of 10,000 lines prints as 0.28 % instead of 0.29 %.</p></td>
+<td><p>The error is towards under-reporting.
+Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/98">issue #98</a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Some malformed justification locations are accepted.</strong> A location
+without a line selector, or with only <code class="docutils literal notranslate"><span class="pre">line_start</span></code> or only <code class="docutils literal notranslate"><span class="pre">line_end</span></code>,
+passes the validation and justifies nothing. A boolean is accepted
+where an integer is required; as a line selector it ends the run with
+a traceback.</p></td>
+<td><p>A justification with <code class="docutils literal notranslate"><span class="pre">locations</span></code> does not appear among the applied
+justifications of the justification report.</p></td>
+<td><p>Give <code class="docutils literal notranslate"><span class="pre">lines</span></code>, <code class="docutils literal notranslate"><span class="pre">line</span></code>, or both <code class="docutils literal notranslate"><span class="pre">line_start</span></code> and <code class="docutils literal notranslate"><span class="pre">line_end</span></code>, with
+integer values.
+Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/99">issue #99</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>A file that lost its coverage data can be listed in a harmless
+category.</strong> A header is listed as <code class="docutils literal notranslate"><span class="pre">declaration-only</span></code> when any file with
+the same path apart from the extension has data. On the gcov backend a
+source whose <code class="docutils literal notranslate"><span class="pre">gcov</span></code> call failed is listed as <code class="docutils literal notranslate"><span class="pre">compiled-without-code</span></code>.</p></td>
+<td><p>A <code class="docutils literal notranslate"><span class="pre">gcov</span> <span class="pre">failed</span></code> warning in the reporter log; two headers that differ only
+in their extension.</p></td>
+<td><p>Review the <code class="docutils literal notranslate"><span class="pre">gcov</span> <span class="pre">failed</span></code> warnings, and review <code class="docutils literal notranslate"><span class="pre">declaration-only</span></code>
+entries that have no source file of the same name.
+Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/100">issue #100</a>.</p></td>
+</tr>
 <tr class="row-even"><td><p><strong>Effective coverage can pass despite missing untested files.</strong> If LLVM
 cannot render HTML with the baseline archives, the reporter retries
 using only test binaries. LCOV still includes baseline-only files, but
@@ -676,7 +730,8 @@ unparseable HTML totals do not reliably produce an error.</p></td>
 <td><p>The command returns exit 1 instead of exit 2, or even exit 0 when the
 threshold is 0, despite having no usable effective-coverage totals.</p></td>
 <td><p>Check that the HTML contains usable totals. The raw LCOV path rejects
-zero measurable lines.
+zero measurable lines and more executed than instrumented lines; the
+effective path checks neither.
 Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/15">issue #15</a>.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Malformed YAML can bypass the error-code handling.</strong> A syntax error

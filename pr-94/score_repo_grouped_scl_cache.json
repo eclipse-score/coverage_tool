@@ -2075,7 +2075,7 @@
             {
               "name": "GcovrRenderingTest__test_render_html_with_real_gcovr",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 388,
+              "line": 415,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2084,7 +2084,7 @@
             {
               "name": "GcovrRenderingTest__test_tracefile_shape",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 375,
+              "line": 402,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2505,7 +2505,7 @@
             {
               "name": "GcovReporterMainTest__test_empty_allowlist_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 553,
+              "line": 580,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2514,7 +2514,7 @@
             {
               "name": "GcovReporterMainTest__test_full_report",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 506,
+              "line": 533,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2523,7 +2523,7 @@
             {
               "name": "GcovReporterMainTest__test_missing_gcov_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 548,
+              "line": 575,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2532,7 +2532,7 @@
             {
               "name": "GcovReporterMainTest__test_no_reports_writes_empty_zip",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 541,
+              "line": 568,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2835,7 +2835,7 @@
             {
               "name": "GcovReporterMainTest__test_empty_allowlist_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 553,
+              "line": 580,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2844,7 +2844,7 @@
             {
               "name": "GcovReporterMainTest__test_full_report",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 506,
+              "line": 533,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2853,7 +2853,7 @@
             {
               "name": "GcovReporterMainTest__test_missing_gcov_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 548,
+              "line": 575,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2862,7 +2862,7 @@
             {
               "name": "GcovReporterMainTest__test_no_reports_writes_empty_zip",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 541,
+              "line": 568,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2933,7 +2933,7 @@
             {
               "name": "GcovReporterMainTest__test_empty_allowlist_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 553,
+              "line": 580,
               "need": "tool_req__coverage_gcov_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -2942,7 +2942,7 @@
             {
               "name": "GcovReporterMainTest__test_full_report",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 506,
+              "line": 533,
               "need": "tool_req__coverage_gcov_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -2951,7 +2951,7 @@
             {
               "name": "GcovReporterMainTest__test_missing_gcov_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 548,
+              "line": 575,
               "need": "tool_req__coverage_gcov_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -2960,7 +2960,7 @@
             {
               "name": "GcovReporterMainTest__test_no_reports_writes_empty_zip",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 541,
+              "line": 568,
               "need": "tool_req__coverage_gcov_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -3004,7 +3004,7 @@
             {
               "name": "ThrowBranchesTest__test_exclude_throw_branches_is_opt_in",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 367,
+              "line": 394,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
               "result": "passed",
@@ -3013,6 +3013,33 @@
             {
               "name": "ThrowBranchesTest__test_files_without_baseline_or_without_the_branch_are_tolerated",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
+              "line": 387,
+              "need": "tool_req__coverage_gcov_throw_branches",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ThrowBranchesTest__test_layouts_that_agree_on_every_shared_index_are_filtered",
+              "file": "tests/unit/score_coverage/gcov_reporter_test.py",
+              "line": 366,
+              "need": "tool_req__coverage_gcov_throw_branches",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ThrowBranchesTest__test_lines_with_branches_unknown_to_the_baseline_are_left_unchanged",
+              "file": "tests/unit/score_coverage/gcov_reporter_test.py",
+              "line": 374,
+              "need": "tool_req__coverage_gcov_throw_branches",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ThrowBranchesTest__test_lines_with_conflicting_layouts_are_left_unchanged",
+              "file": "tests/unit/score_coverage/gcov_reporter_test.py",
               "line": 360,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
@@ -3020,9 +3047,9 @@
               "result_text": ""
             },
             {
-              "name": "ThrowBranchesTest__test_lines_with_differing_layouts_are_left_unchanged",
+              "name": "ThrowBranchesTest__test_lines_without_exception_edges_are_not_counted",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 354,
+              "line": 382,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
               "result": "passed",
@@ -3032,6 +3059,24 @@
               "name": "ThrowBranchesTest__test_records_from_gcov_json_keeps_the_throw_layout_per_line",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
               "line": 329,
+              "need": "tool_req__coverage_gcov_throw_branches",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ThrowBranchesTest__test_unreached_exception_edges_are_dropped_and_counted",
+              "file": "tests/unit/score_coverage/gcov_reporter_test.py",
+              "line": 354,
+              "need": "tool_req__coverage_gcov_throw_branches",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "test_gcov_exclude_throw_branches_drops_only_exception_edges[gcc_linux]",
+              "file": "tests/end_to_end/tests/test_cpp_semantics.py",
+              "line": 260,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
               "result": "passed",
@@ -3048,7 +3093,7 @@
             {
               "name": "GcovrRenderingTest__test_render_html_with_real_gcovr",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 388,
+              "line": 415,
               "need": "tool_req__coverage_gcov_html",
               "verify_type": "partially",
               "result": "passed",
@@ -3057,7 +3102,7 @@
             {
               "name": "GcovrRenderingTest__test_tracefile_shape",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 375,
+              "line": 402,
               "need": "tool_req__coverage_gcov_html",
               "verify_type": "partially",
               "result": "passed",
@@ -3083,7 +3128,7 @@
             {
               "name": "GcovReporterMainTest__test_empty_allowlist_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 553,
+              "line": 580,
               "need": "tool_req__coverage_report_unmapped",
               "verify_type": "partially",
               "result": "passed",
@@ -3092,7 +3137,7 @@
             {
               "name": "GcovReporterMainTest__test_full_report",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 506,
+              "line": 533,
               "need": "tool_req__coverage_report_unmapped",
               "verify_type": "partially",
               "result": "passed",
@@ -3101,7 +3146,7 @@
             {
               "name": "GcovReporterMainTest__test_missing_gcov_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 548,
+              "line": 575,
               "need": "tool_req__coverage_report_unmapped",
               "verify_type": "partially",
               "result": "passed",
@@ -3110,7 +3155,7 @@
             {
               "name": "GcovReporterMainTest__test_no_reports_writes_empty_zip",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 541,
+              "line": 568,
               "need": "tool_req__coverage_report_unmapped",
               "verify_type": "partially",
               "result": "passed",
