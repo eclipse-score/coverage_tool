@@ -90,6 +90,33 @@ class ConvertTest(unittest.TestCase):
         self.assertEqual(methods["_Z1fv"].get("line-rate"), "1")
         self.assertEqual(methods["_Z1gv"].get("line-rate"), "0")
 
+    def test_required_attributes_of_the_dtd_are_present(self):
+        # #REQUIRED attributes of cobertura.coverage-04.dtd, the format named in #88.
+        required = {
+            "coverage": {
+                "line-rate",
+                "branch-rate",
+                "lines-covered",
+                "lines-valid",
+                "branches-covered",
+                "branches-valid",
+                "complexity",
+                "version",
+                "timestamp",
+            },
+            "package": {"name", "line-rate", "branch-rate", "complexity"},
+            "class": {"name", "filename", "line-rate", "branch-rate", "complexity"},
+            "method": {"name", "signature", "line-rate", "branch-rate", "complexity"},
+            "line": {"number", "hits"},
+            "condition": {"number", "type", "coverage"},
+        }
+        root = _convert()
+        for tag, attributes in required.items():
+            elements = list(root.iter(tag))
+            self.assertTrue(elements, tag)
+            for element in elements:
+                self.assertLessEqual(attributes, set(element.keys()), tag)
+
     def test_branch_without_line_record_counts_as_executed_line(self):
         root = _convert("SF:a.c\nFN:5,f\nFNDA:3,f\nBRDA:5,0,0,1\nBRDA:5,0,1,3\nBRDA:7,0,0,-\nend_of_record\n")
         # Only the class lines; <method> carries a <line> of its own.

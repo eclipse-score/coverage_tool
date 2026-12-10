@@ -110,6 +110,7 @@ def _class_element(name: str, file: _File) -> tuple[ET.Element, int, int, int, i
             name=fname,
             signature="",
             **{"line-rate": "1" if hits > 0 else "0", "branch-rate": "0"},
+            complexity="0",
         )
         lines = ET.SubElement(method, "lines")
         ET.SubElement(lines, "line", number=str(start), hits=str(hits), branch="false")
