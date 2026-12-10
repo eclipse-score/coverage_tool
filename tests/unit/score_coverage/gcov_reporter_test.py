@@ -351,11 +351,38 @@ class ThrowBranchesTest(unittest.TestCase):
         self.assertIn("BRF:3\n", lcov)
         self.assertIn("BRH:3\n", lcov)
 
-    def test_lines_with_differing_layouts_are_left_unchanged(self):
+    def test_unreached_exception_edges_are_dropped_and_counted(self):
+        baseline = gcov_reporter.records_from_gcov_json(GCOV_JSON_THROW)
+        merged = {"src/call.cpp": FileRecord(branches={(17, "0", "0"): None, (17, "0", "1"): None})}
+        self.assertEqual(gcov_reporter.drop_throw_branches(merged, baseline), (1, 0))
+        self.assertEqual(merged["src/call.cpp"].branches, {(17, "0", "0"): None})
+
+    def test_lines_with_conflicting_layouts_are_left_unchanged(self):
         baseline = {"inc/h.h": FileRecord(layouts={17: {(False, True), (False, False)}, 18: {(False, False), (True,)}})}
         merged = {"inc/h.h": FileRecord(branches={(17, "0", "0"): 1, (17, "0", "1"): 0, (18, "0", "0"): 1})}
         self.assertEqual(gcov_reporter.drop_throw_branches(merged, baseline), (0, 2))
         self.assertEqual(merged["inc/h.h"].branches, {(17, "0", "0"): 1, (17, "0", "1"): 0, (18, "0", "0"): 1})
+
+    def test_layouts_that_agree_on_every_shared_index_are_filtered(self):
+        # A unit with fewer (or no) branches on the line writes no BRDA at the higher indices,
+        # so index 1 can only be the exception edge of the first layout.
+        baseline = {"inc/h.h": FileRecord(layouts={17: {(False, True), (False,)}})}
+        merged = {"inc/h.h": FileRecord(branches={(17, "0", "0"): 2, (17, "0", "1"): 0})}
+        self.assertEqual(gcov_reporter.drop_throw_branches(merged, baseline), (1, 0))
+        self.assertEqual(merged["inc/h.h"].branches, {(17, "0", "0"): 2})
+
+    def test_lines_with_branches_unknown_to_the_baseline_are_left_unchanged(self):
+        # A translation unit outside the scope compiled the line with a third branch.
+        baseline = {"inc/h.h": FileRecord(layouts={17: {(False, True)}})}
+        branches = {(17, "0", "0"): 1, (17, "0", "1"): 0, (17, "0", "2"): 1}
+        merged = {"inc/h.h": FileRecord(branches=dict(branches))}
+        self.assertEqual(gcov_reporter.drop_throw_branches(merged, baseline), (0, 1))
+        self.assertEqual(merged["inc/h.h"].branches, branches)
+
+    def test_lines_without_exception_edges_are_not_counted(self):
+        baseline = {"inc/h.h": FileRecord(layouts={17: {(False, False), (False,)}})}
+        merged = {"inc/h.h": FileRecord(branches={(17, "0", "0"): 1, (17, "0", "1"): 0, (17, "0", "2"): 1})}
+        self.assertEqual(gcov_reporter.drop_throw_branches(merged, baseline), (0, 0))
 
     def test_files_without_baseline_or_without_the_branch_are_tolerated(self):
         merged = {"src/other.cpp": FileRecord(branches={(5, "0", "0"): 1})}

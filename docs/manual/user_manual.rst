@@ -370,6 +370,10 @@ Run and report as on Linux, with the platform filter for justifications:
 Known differences to the LLVM backend: gcov has no lines for unused inline
 functions and for closing braces; the report lists the toolchain's line
 semantics, not LLVM's, so the two reports are compared per file, not merged.
+Headers a workspace target vendors from an external repository are measured
+as long as the vendoring target is inside the instrumentation filter (Bazel's
+collector keeps the sources of instrumented targets, external headers
+included).
 
 gcov counts every conditional jump the compiler emits as a branch, including
 the exception edge GCC adds to each call that may throw (marked ``throw`` in
@@ -377,11 +381,12 @@ gcov's output), so branch percentages are structurally lower than LLVM's.
 Those edges are no decisions in the source and make lines without any
 conditional partially covered. With ``exclude_throw_branches = True`` on
 ``score_coverage_reporter`` the reporter removes them and reports the
-remaining branches; a line whose branch layout differs between translation
-units (a header inlined under different conditions) is left as reported. Headers a workspace target vendors from an external
-repository are measured as long as the vendoring target is inside the
-instrumentation filter (Bazel's collector keeps the sources of instrumented
-targets, external headers included).
+remaining branches. A line with an exception edge is left as reported when
+its branch layout is ambiguous: translation units of the scope disagree on
+which branch is the exception edge (a header inlined under different
+conditions), or the data holds a branch no translation unit of the scope
+reports. The reporter logs how many branches it removed and how many lines
+it left as reported.
 
 Step 5 (optional): justifications
 ---------------------------------

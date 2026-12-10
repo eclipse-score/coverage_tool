@@ -246,3 +246,65 @@ def test_llvm_merged_profile_preserves_counter_sums(coverage_reports: ReportsByT
 def test_gcov_merged_records_preserve_counter_sums(coverage_reports: ReportsByTestRun) -> None:
     """Merged gcov records sum measured counts and preserve branches unknown in both tests."""
     _assert_counter_summation(coverage_reports)
+
+
+_NO_THROW_REPORTERS = {"gcc_linux": "reporter_gcov_no_throw", "qcc_qnx": "reporter_qnx_no_throw"}
+# Lines whose only branches are the normal return and the exception edge of a call that may throw.
+_THROWING_CALLS = ("throw_if_negative(value);", "return throw_if_negative(value);")
+
+
+def _entries(records: list[str], prefix: str) -> set[str]:
+    return {entry for entry in records if entry.startswith(prefix)}
+
+
+@verifies("tool_req__coverage_gcov_throw_branches")
+@pytest.mark.parametrize(
+    "configuration",
+    [name for name, config in _CONFIGURATIONS.items() if config.backend == "gcov"],
+    indirect=True,
+)
+def test_gcov_exclude_throw_branches_drops_only_exception_edges(
+    example_project: Path, configuration: str, coverage_reports: ReportsByTestRun
+) -> None:
+    """The opt-in filter removes the exception edges of throwing calls and leaves every decision as reported."""
+    config = _CONFIGURATIONS[configuration]
+    report_path = example_project / "bazel-out/_coverage/_coverage_report.dat"
+    report_path.unlink(missing_ok=True)
+    result = run_bazel(
+        example_project,
+        [
+            "coverage",
+            f"--config={config.bazel_config}",
+            f"--coverage_report_generator=//cpp_semantics:{_NO_THROW_REPORTERS[configuration]}",
+            "--instrumentation_filter=^//cpp_semantics[/:]",
+            *_TEST_RUNS["combined_tests"],
+        ],
+    )
+    with ZipFile(report_path) as archive:
+        filtered = lcov_records(archive.read("lcov_report/lcov.dat").decode("utf-8"))
+    reported = coverage_reports["combined_tests"]
+    assert filtered.keys() == reported.keys()
+
+    removed: dict[str, set[str]] = {}
+    for source, records in reported.items():
+        assert _entries(filtered[source], "DA:") == _entries(records, "DA:"), f"{source}: line data changed"
+        kept = _entries(filtered[source], "BRDA:")
+        assert kept <= _entries(records, "BRDA:"), f"{source}: branch data changed beyond removal"
+        if removed_here := _entries(records, "BRDA:") - kept:
+            removed[source] = removed_here
+
+    # Source-level decisions keep every branch direction.
+    for source, line in _BRANCH_LOCATIONS:
+        prefix = f"BRDA:{line},"
+        assert _entries(filtered[source], prefix) == _entries(reported[source], prefix), f"{source}:{line}"
+
+    # Each throwing call loses its exception edge.
+    source = "cpp_semantics/exception_paths.cpp"
+    text = (example_project / source).read_text(encoding="utf-8").splitlines()
+    call_lines = [number for number, code in enumerate(text, 1) if code.strip() in _THROWING_CALLS]
+    assert len(call_lines) == len(_THROWING_CALLS)
+    for line in call_lines:
+        assert any(entry.startswith(f"BRDA:{line},") for entry in removed.get(source, set())), f"{source}:{line}"
+
+    dropped = sum(len(entries) for entries in removed.values())
+    assert f"INFO: Dropped {dropped} exception branches" in result.stderr, result.stderr

@@ -348,10 +348,14 @@ Report
    baseline of the line (the exception edge GCC adds to a call that may
    throw), identified by the same per-line branch index as Bazel's collector
    writes to ``BRDA``, and shall recompute ``BRF`` and ``BRH`` from the
-   remaining branches. A line for which the translation units of the scope
-   report differing branch layouts shall be left unchanged. The number of
-   removed branches and of lines left unchanged shall be logged. Without the
-   option the exception edges shall be reported as branches.
+   remaining branches. A line with an exception edge shall be left unchanged
+   when two translation units of the scope mark the same branch index
+   differently, or when the merged data holds a branch index of the line that
+   no translation unit of the scope reports. The number of removed branches,
+   unreached ones included, and of lines with an exception edge left
+   unchanged shall be logged. ``exclude_throw_branches`` shall be rejected for
+   the LLVM backend. Without the option the exception edges shall be reported
+   as branches.
 
 .. tool_req:: gcov backend HTML and summary through gcovr
    :id: tool_req__coverage_gcov_html

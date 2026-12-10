@@ -169,10 +169,10 @@ def main(argv: list[str] | None = None) -> None:
 
     merged = merge_records(tested, baseline, selection)
     if args.exclude_throw_branches:
-        dropped, ambiguous = drop_throw_branches(merged, baseline)
+        dropped, kept = drop_throw_branches(merged, baseline)
         print(
             f"INFO: Dropped {dropped} exception branches (gcov 'throw' edges); "
-            f"{ambiguous} lines with differing branch layouts kept as reported.",
+            f"{kept} lines with exception edges kept as reported (ambiguous branch layout).",
             file=sys.stderr,
         )
 
@@ -446,7 +446,7 @@ def records_from_gcov_json(data: dict) -> dict[str, FileRecord]:
 
 
 def drop_throw_branches(merged: dict[str, FileRecord], baseline: dict[str, FileRecord]) -> tuple[int, int]:
-    """Remove the exception edges from ``merged`` in place; returns (branches dropped, lines left as is).
+    """Remove the exception edges from ``merged`` in place; returns (branches dropped, lines kept as is).
 
     GCC adds a branch for the exception edge of every call that may throw and
     gcov marks it ``throw`` in its JSON output. Bazel's collector drops the mark
@@ -455,22 +455,45 @@ def drop_throw_branches(merged: dict[str, FileRecord], baseline: dict[str, FileR
     whose branch numbering is the same sequential index per line as the
     collector's, so the baseline tells which ``BRDA`` entries are exception edges.
 
-    A line that several translation units report with differing branch layouts
-    (a header inlined under different conditions) cannot be mapped reliably and
-    is left unchanged.
+    Several translation units that compile a line (a header inlined under
+    different conditions) write their branches under the same indices. A line
+    with an exception edge is therefore left unchanged when the layouts
+    conflict (an index is ``throw`` in one layout and not in another) or when
+    the data holds a branch no baseline layout knows (a translation unit
+    outside the scope wrote it).
     """
-    dropped = ambiguous = 0
+    dropped = kept = 0
     for name, rec in merged.items():
         layouts = baseline[name].layouts if name in baseline else {}
+        present: dict[int, set[tuple[str, str]]] = defaultdict(set)
+        for line, block, branch in rec.branches:
+            present[line].add((block, branch))
         for line, variants in layouts.items():
-            if len(variants) > 1:
-                ambiguous += any(True in layout for layout in variants)
+            if not any(True in layout for layout in variants):
                 continue
-            (layout,) = variants
-            for index, is_throw in enumerate(layout):
-                if is_throw and rec.branches.pop((line, "0", str(index)), None) is not None:
+            throws = _throw_indices(variants)
+            known = {("0", str(index)) for index in range(max(map(len, variants)))}
+            if throws is None or not present.get(line, set()) <= known:
+                kept += 1
+                continue
+            for index in throws:
+                key = (line, "0", str(index))
+                # A branch of a block that was never reached is stored as None ('-'): test membership, not the value.
+                if key in rec.branches:
+                    del rec.branches[key]
                     dropped += 1
-    return dropped, ambiguous
+    return dropped, kept
+
+
+def _throw_indices(variants: set[tuple[bool, ...]]) -> set[int] | None:
+    """Branch indices the layouts mark ``throw``; None when two layouts disagree on an index."""
+    flags: dict[int, set[bool]] = defaultdict(set)
+    for layout in variants:
+        for index, is_throw in enumerate(layout):
+            flags[index].add(is_throw)
+    if any(len(seen) > 1 for seen in flags.values()):
+        return None
+    return {index for index, seen in flags.items() if True in seen}
 
 
 # -----------------------------------------------------------------------------

@@ -117,6 +117,8 @@ def score_coverage_reporter(
         fail("score_coverage_reporter(%s): backend \"llvm\" needs llvm_cov and llvm_profdata" % name)
     if backend == "gcov" and not gcov:
         fail("score_coverage_reporter(%s): backend \"gcov\" needs gcov" % name)
+    if exclude_throw_branches and backend != "gcov":
+        fail("score_coverage_reporter(%s): exclude_throw_branches needs backend \"gcov\"" % name)
     _reporter_wrapper(
         name = name,
         backend = backend,
