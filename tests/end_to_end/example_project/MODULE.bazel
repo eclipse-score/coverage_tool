@@ -79,7 +79,7 @@ use_repo(
 # guest's gcov counters back to Bazel. The image toolchain uses the QNX 8 ABI
 # identifier for its platform constraints, while sdp_to_import picks 8.0.5.
 bazel_dep(name = "score_qnx_unit_tests", version = "0.3.0", dev_dependency = True)
-bazel_dep(name = "score_rules_imagefs", version = "0.2.0", dev_dependency = True)
+bazel_dep(name = "score_rules_imagefs", version = "0.2.1", dev_dependency = True)
 
 imagefs = use_extension("@score_rules_imagefs//extensions:imagefs.bzl", "imagefs", dev_dependency = True)
 imagefs.toolchain(
