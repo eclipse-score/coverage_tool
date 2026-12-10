@@ -88,6 +88,18 @@ score_coverage_reporter(
     tags = ["manual"],
 )
 
+# The same reporter without GCC's exception edges: the E2E suite compares its
+# report with reporter_gcov's to show that only those edges disappear.
+score_coverage_reporter(
+    name = "reporter_gcov_no_throw",
+    testonly = True,
+    backend = "gcov",
+    coverage_scope = ":scope_gcov",
+    exclude_throw_branches = True,
+    gcov = "@score_gcc_x86_64_toolchain_pkg//:gcov",
+    tags = ["manual"],
+)
+
 # The scope uses the same subject as the Linux runs and compiles it for QNX.
 # The reporter runs on Linux and reads the QNX counters with the SDK's gcov.
 # Keep both targets manual so wildcard builds do not require the SDK.
@@ -104,6 +116,16 @@ score_coverage_reporter(
     testonly = True,
     backend = "gcov",
     coverage_scope = ":scope_qnx",
+    gcov = "@qnx_sdp_8_0_5_pkg//:gcov_x86_64",
+    tags = ["manual"],
+)
+
+score_coverage_reporter(
+    name = "reporter_qnx_no_throw",
+    testonly = True,
+    backend = "gcov",
+    coverage_scope = ":scope_qnx",
+    exclude_throw_branches = True,
     gcov = "@qnx_sdp_8_0_5_pkg//:gcov_x86_64",
     tags = ["manual"],
 )
