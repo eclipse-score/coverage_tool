@@ -116,7 +116,7 @@ def _fake_gcov(path: Path, payload: dict) -> Path:
     return path
 
 
-@verifies("tool_req__coverage_gcov_merge")
+@verifies("tool_req__coverage_hit_counts")
 class ParseAndRenderLcovTest(unittest.TestCase):
     def test_parse_records_lines_branches_functions(self):
         rec = parse_lcov(LCOV_A)["src/a.cpp"]
@@ -159,7 +159,7 @@ class ParseAndRenderLcovTest(unittest.TestCase):
         self.assertEqual(rec.branches, {(1, "0", "0"): 0})
 
 
-@verifies("tool_req__coverage_report_relative_paths", "tool_req__coverage_gcov_merge")
+@verifies("tool_req__coverage_completeness", "tool_req__coverage_hit_counts")
 class PathsTest(unittest.TestCase):
     def test_normalize_raw(self):
         for raw in ("/ws/src/a.cpp", "/proc/self/cwd/src/a.cpp", "./src/a.cpp", "src/a.cpp"):
@@ -205,7 +205,7 @@ class PathsTest(unittest.TestCase):
         self.assertEqual(sel.unmapped, {"src/a.h"})
 
 
-@verifies("tool_req__coverage_gcov_baseline", "tool_req__coverage_report_baseline_zero")
+@verifies("tool_req__coverage_completeness")
 class BaselineTest(unittest.TestCase):
     def test_records_from_gcov_json(self):
         records = gcov_reporter.records_from_gcov_json(GCOV_JSON)
@@ -274,7 +274,7 @@ class BaselineTest(unittest.TestCase):
         self.assertEqual(merged["src/uncovered.cpp"].functions, {"_Z1fv": (16, 0)})
 
 
-@verifies("tool_req__coverage_gcov_html", "tool_req__coverage_report_outputs")
+@verifies("tool_req__coverage_reports")
 class GcovrRenderingTest(unittest.TestCase):
     def test_tracefile_shape(self):
         rec = parse_lcov(LCOV_A)["src/a.cpp"]
@@ -315,12 +315,7 @@ class GcovrRenderingTest(unittest.TestCase):
             self.assertIn("TOTAL", summary)
 
 
-@verifies(
-    "tool_req__coverage_gcov_merge",
-    "tool_req__coverage_gcov_baseline",
-    "tool_req__coverage_report_allowlist",
-    "tool_req__coverage_report_unmapped",
-)
+@verifies("tool_req__coverage_hit_counts", "tool_req__coverage_completeness")
 class GcovReporterMainTest(unittest.TestCase):
     """main() end to end with two per-test LCOV files, a fake gcov and a scope."""
 

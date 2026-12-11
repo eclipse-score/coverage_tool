@@ -32,7 +32,7 @@ def _run_cli(workspace: Path, *args: str, threshold: str = "0") -> subprocess.Co
     return subprocess.run([executable, *args], cwd=workspace, env=env, capture_output=True, text=True, check=False)
 
 
-@verifies("tool_req__coverage_gate_no_verdict")
+@verifies("tool_req__coverage_no_verdict")
 def test_missing_report_returns_no_verdict(tmp_path: Path) -> None:
     """An empty workspace gets exit 2 and instructions for collecting coverage."""
     result = _run_cli(tmp_path)
@@ -41,7 +41,7 @@ def test_missing_report_returns_no_verdict(tmp_path: Path) -> None:
     assert "Run 'bazel coverage" in result.stderr
 
 
-@verifies("tool_req__coverage_gate_no_verdict", "tool_req__coverage_gate_exit_codes")
+@verifies("tool_req__coverage_no_verdict", "tool_req__coverage_gate")
 def test_corrupt_report_returns_no_verdict(tmp_path: Path) -> None:
     """A corrupt report cannot yield a passing verdict even at a zero threshold."""
     report = tmp_path / _REPORT_PATH
@@ -53,7 +53,7 @@ def test_corrupt_report_returns_no_verdict(tmp_path: Path) -> None:
     assert "not a score_coverage report zip" in result.stderr
 
 
-@verifies("tool_req__coverage_gate_threshold", "tool_req__coverage_gate_exit_codes")
+@verifies("tool_req__coverage_gate")
 def test_invalid_threshold_returns_no_verdict(tmp_path: Path) -> None:
     """A nonnumeric threshold is diagnosed before the CLI looks for coverage data."""
     result = _run_cli(tmp_path, threshold="lenient")
@@ -61,7 +61,7 @@ def test_invalid_threshold_returns_no_verdict(tmp_path: Path) -> None:
     assert "COVERAGE_THRESHOLD must be a number" in result.stderr
 
 
-@verifies("tool_req__coverage_just_unknown_id")
+@verifies("tool_req__coverage_justifications", "tool_req__coverage_warnings")
 def test_unknown_marker_warns_without_increasing_coverage(
     tmp_path: Path, example_project_with_llvm_coverage: Path
 ) -> None:

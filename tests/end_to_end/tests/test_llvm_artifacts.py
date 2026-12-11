@@ -19,7 +19,7 @@ import pytest
 from _blackbox_support import EXPECTED_CPP_UNMAPPED, lcov_records, verifies
 
 
-@verifies("tool_req__coverage_artifacts", "tool_req__coverage_gate_threshold", "tool_req__coverage_gate_exit_codes")
+@verifies("tool_req__coverage_archive", "tool_req__coverage_gate")
 def test_archive_directory_contains_coverage_reports(llvm_artifacts: Path) -> None:
     """The effective gate passes at 10% and archives HTML, LCOV and the justification summary."""
     archive = llvm_artifacts / "artifacts"
@@ -27,7 +27,7 @@ def test_archive_directory_contains_coverage_reports(llvm_artifacts: Path) -> No
         assert (archive / relative_path).is_file(), f"Missing archived report: {relative_path}"
 
 
-@verifies("tool_req__coverage_artifacts")
+@verifies("tool_req__coverage_archive")
 def test_zip_archive_contains_coverage_reports(llvm_artifacts: Path) -> None:
     """The zip includes the reports below its portable artifacts/ root."""
     with ZipFile(llvm_artifacts / "coverage_artifacts.zip") as archive:
@@ -35,7 +35,7 @@ def test_zip_archive_contains_coverage_reports(llvm_artifacts: Path) -> None:
             assert f"artifacts/{relative_path}" in archive.namelist()
 
 
-@verifies("tool_req__coverage_artifacts")
+@verifies("tool_req__coverage_archive")
 @pytest.mark.parametrize("archive_format", ["directory", "zip"])
 def test_archived_lcov_preserves_collected_coverage(
     llvm_artifacts: Path, llvm_lcov: dict[str, list[str]], archive_format: str
@@ -49,7 +49,7 @@ def test_archived_lcov_preserves_collected_coverage(
     assert lcov_records(content) == llvm_lcov
 
 
-@verifies("tool_req__coverage_report_unmapped", "tool_req__coverage_artifacts")
+@verifies("tool_req__coverage_completeness", "tool_req__coverage_archive")
 def test_archived_unmapped_sources_have_expected_categories(llvm_artifacts: Path) -> None:
     """The LLVM archive lists each unmapped finding once with its category."""
     records = (llvm_artifacts / "artifacts/unmapped_files.txt").read_text(encoding="utf-8").splitlines()

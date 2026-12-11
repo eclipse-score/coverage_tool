@@ -449,7 +449,9 @@ Give either ``lines``, ``line``, or both ``line_start`` and ``line_end``
 (inclusive). A location whose file does not exist is an error if its entry
 applies to the platform. A justified path and the source path of a report
 page match when they are equal or when one ends the other at a directory
-boundary: ``bar.cpp`` does not apply to ``foobar.cpp``.
+boundary: ``bar.cpp`` does not apply to ``foobar.cpp``. A justification can
+therefore apply to another file of the same name (`issue #113
+<https://github.com/eclipse-score/coverage_tool/issues/113>`_).
 
 How justifications count:
 

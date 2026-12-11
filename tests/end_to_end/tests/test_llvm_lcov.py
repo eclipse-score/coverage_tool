@@ -18,28 +18,28 @@ import pytest
 from _blackbox_support import lcov_records, verifies
 
 
-@verifies("tool_req__coverage_validation_ground_truth")
+@verifies("tool_req__coverage_hit_counts", "tool_req__coverage_completeness")
 def test_llvm_lcov_matches_hand_derived_ground_truth(llvm_lcov: dict[str, list[str]]) -> None:
     """All line and branch entries match the fixture's hand-derived reference."""
     reference = Path(__file__).parent / "expected/expected_lcov.dat"
     assert llvm_lcov == lcov_records(reference.read_text(encoding="utf-8"))
 
 
-@verifies("tool_req__coverage_report_baseline_zero")
+@verifies("tool_req__coverage_completeness")
 @pytest.mark.parametrize("source", ["src/uncovered.cpp", "src/main.cpp", "rust/main.rs"])
 def test_untested_sources_have_zero_line_hits(llvm_lcov: dict[str, list[str]], source: str) -> None:
     """Unlinked C++ library code and untested C++/Rust binaries still contribute zero-hit records."""
     assert "LH:0" in llvm_lcov[source]
 
 
-@verifies("tool_req__coverage_report_merged_profile")
+@verifies("tool_req__coverage_hit_counts")
 @pytest.mark.parametrize("source", ["src/coverable.cpp", "rust/lib.rs", "lib/cross_pkg.cpp"])
 def test_tested_sources_have_line_hits(llvm_lcov: dict[str, list[str]], source: str) -> None:
     """Both languages and the library exercised from a test/ subpackage have measured hits."""
     assert any(line.startswith("DA:") and int(line.split(",")[1]) > 0 for line in llvm_lcov[source])
 
 
-@verifies("tool_req__coverage_scope_platform")
+@verifies("tool_req__coverage_scope")
 @pytest.mark.parametrize(
     "selected, excluded",
     [
@@ -54,7 +54,7 @@ def test_llvm_scope_uses_host_platform(llvm_lcov: dict[str, list[str]], selected
     assert excluded not in llvm_lcov
 
 
-@verifies("tool_req__coverage_report_relative_paths")
+@verifies("tool_req__coverage_completeness")
 @pytest.mark.parametrize(
     "source",
     [
@@ -68,7 +68,7 @@ def test_vendored_headers_use_declared_paths(llvm_lcov: dict[str, list[str]], so
     assert source in llvm_lcov
 
 
-@verifies("tool_req__coverage_report_allowlist")
+@verifies("tool_req__coverage_completeness")
 @pytest.mark.parametrize(
     "source", ["external/itest_external+/extlib.cpp", "external/itest_external+/include/extlib/extlib.h"]
 )
@@ -77,7 +77,7 @@ def test_forwarded_third_party_sources_are_excluded(llvm_lcov: dict[str, list[st
     assert source not in llvm_lcov
 
 
-@verifies("tool_req__coverage_report_unmapped")
+@verifies("tool_req__coverage_completeness")
 def test_uncompiled_header_has_no_invented_lcov_record(llvm_lcov: dict[str, list[str]]) -> None:
     """An unused template-only header has no measured or baseline coverage to report."""
     assert "src/unused_api.h" not in llvm_lcov

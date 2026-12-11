@@ -35,7 +35,7 @@ from score_coverage.merger import find_llvm_profdata, get_object_files_from_mani
 from tests.unit.score_coverage.traceability import verifies
 
 
-@verifies("tool_req__coverage_merge_profraw")
+@verifies("tool_req__coverage_hit_counts")
 class IsElfTest(unittest.TestCase):
     def test_elf_magic_is_detected(self):
         with tempfile.NamedTemporaryFile(suffix=".bin") as f:
@@ -53,7 +53,7 @@ class IsElfTest(unittest.TestCase):
         self.assertFalse(is_elf(Path("/nonexistent/path/binary")))
 
 
-@verifies("tool_req__coverage_merge_tool_error")
+@verifies("tool_req__coverage_no_verdict")
 class FindLlvmProfdataTest(unittest.TestCase):
     def test_llvm_profdata_env_wins(self):
         with tempfile.NamedTemporaryFile() as f, mock.patch.dict(os.environ, {"LLVM_PROFDATA": f.name}, clear=True):
@@ -74,7 +74,7 @@ class FindLlvmProfdataTest(unittest.TestCase):
             self.assertEqual(find_llvm_profdata(), "")
 
 
-@verifies("tool_req__coverage_merge_profraw")
+@verifies("tool_req__coverage_hit_counts")
 class GetObjectFilesFromManifestTest(unittest.TestCase):
     def test_missing_root_env_is_a_hard_error(self):
         """Without ROOT the merger cannot resolve manifest paths — must exit."""
@@ -152,7 +152,7 @@ def _fake_profdata(path: Path, fail: bool = False) -> Path:
     return path
 
 
-@verifies("tool_req__coverage_merge_profraw")
+@verifies("tool_req__coverage_hit_counts")
 class CleanupDanglingSymlinksTest(unittest.TestCase):
     def test_gcov_and_sandbox_links_removed_others_kept(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -168,7 +168,7 @@ class CleanupDanglingSymlinksTest(unittest.TestCase):
             self.assertTrue((root / "keep.txt").is_file())
 
 
-@verifies("tool_req__coverage_merge_profraw")
+@verifies("tool_req__coverage_hit_counts")
 class CreateZipTest(unittest.TestCase):
     def test_only_listed_directories_relative_to_root(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -185,7 +185,7 @@ class CreateZipTest(unittest.TestCase):
                 self.assertEqual(sorted(zf.namelist()), ["a/sub/f.txt", "b/g.txt"])
 
 
-@verifies("tool_req__coverage_merge_tool_error", test_type="fault-injection", derivation="error-guessing")
+@verifies("tool_req__coverage_no_verdict", test_type="fault-injection", derivation="error-guessing")
 class RunCommandTest(unittest.TestCase):
     def test_failure_exits_with_1(self):
         with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as ctx:
@@ -197,8 +197,7 @@ class RunCommandTest(unittest.TestCase):
         self.assertEqual(result.stdout.strip(), "ok")
 
 
-@verifies("tool_req__coverage_merge_profraw", "tool_req__coverage_merge_no_data", "tool_req__coverage_merge_tool_error")
-class MergerMainTest(unittest.TestCase):
+class _MergerFixture(unittest.TestCase):
     """main() against a fake Bazel coverage directory and a fake llvm-profdata."""
 
     def setUp(self):
@@ -250,6 +249,9 @@ class MergerMainTest(unittest.TestCase):
                 return exc.code, err.getvalue()
         return None, err.getvalue()
 
+
+@verifies("tool_req__coverage_hit_counts", "tool_req__coverage_no_verdict")
+class MergerMainTest(_MergerFixture):
     def test_merges_profraw_and_packages_meta(self):
         (self.coverage_dir / "b.profraw").write_bytes(b"BBBB")
         (self.coverage_dir / "a.profraw").write_bytes(b"AAAA")
@@ -264,19 +266,6 @@ class MergerMainTest(unittest.TestCase):
             meta = json.loads(zf.read("meta/meta.json"))
         self.assertEqual(meta, {"object_files": [os.path.realpath(self.obj)]})
         self.assertFalse((self.coverage_dir / "gcov").is_symlink())
-
-    def test_no_profraw_skips_quietly_with_exit_0(self):
-        code, err = self._run()
-        self.assertEqual(code, 0)
-        self.assertIn("No *.profraw files found", err)
-        self.assertFalse(self.output.exists())
-
-    def test_no_objects_skips_quietly_with_exit_0(self):
-        self.manifest.write_text("", encoding="utf-8")
-        (self.coverage_dir / "a.profraw").write_bytes(b"A")
-        code, err = self._run()
-        self.assertEqual(code, 0)
-        self.assertIn("No instrumented object files found", err)
 
     def test_missing_llvm_profdata_is_an_error(self):
         (self.coverage_dir / "a.profraw").write_bytes(b"A")
@@ -300,6 +289,24 @@ class MergerMainTest(unittest.TestCase):
         code, _ = self._run()
         self.assertIsNone(code)
         self.assertTrue(self.output.exists())
+
+
+@verifies("tool_req__coverage_hit_counts")
+class MergerWithoutDataTest(_MergerFixture):
+    """A test that executed no instrumented code produces no coverage output, and no error."""
+
+    def test_no_profraw_skips_quietly_with_exit_0(self):
+        code, err = self._run()
+        self.assertEqual(code, 0)
+        self.assertIn("No *.profraw files found", err)
+        self.assertFalse(self.output.exists())
+
+    def test_no_objects_skips_quietly_with_exit_0(self):
+        self.manifest.write_text("", encoding="utf-8")
+        (self.coverage_dir / "a.profraw").write_bytes(b"A")
+        code, err = self._run()
+        self.assertEqual(code, 0)
+        self.assertIn("No instrumented object files found", err)
 
 
 if __name__ == "__main__":

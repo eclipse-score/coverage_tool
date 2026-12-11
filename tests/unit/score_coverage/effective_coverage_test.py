@@ -70,7 +70,7 @@ def _index_page(files, totals) -> str:
     return "<html><body><h2>Coverage Report</h2><table>" + "".join(rows) + "</table></body></html>"
 
 
-@verifies("tool_req__coverage_eff_metric", derivation="boundary-values")
+@verifies("tool_req__coverage_totals", derivation="boundary-values")
 class FloorTwoDecimalsTest(unittest.TestCase):
     def test_never_rounds_up(self):
         self.assertEqual(ec.floor_two_decimals(61.7647), 61.76)
@@ -79,7 +79,7 @@ class FloorTwoDecimalsTest(unittest.TestCase):
         self.assertEqual(ec.floor_two_decimals(0.0), 0.0)
 
 
-@verifies("tool_req__coverage_eff_metric")
+@verifies("tool_req__coverage_totals")
 class ParseIndexPageTotalsTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -110,7 +110,7 @@ class ParseIndexPageTotalsTest(unittest.TestCase):
         self.assertEqual(totals["lines"], (0, 0))
 
 
-@verifies("tool_req__coverage_eff_path_match")
+@verifies("tool_req__coverage_justifications")
 class PathHelpersTest(unittest.TestCase):
     def test_extract_source_path(self):
         html_dir = Path("/r/html")
@@ -140,7 +140,7 @@ class PathHelpersTest(unittest.TestCase):
         self.assertEqual(found, ["coverage/rust/lib.rs.html", "coverage/src/a.cpp.html"])
 
 
-@verifies("tool_req__coverage_eff_path_match", derivation="equivalence-classes")
+@verifies("tool_req__coverage_justifications", derivation="equivalence-classes")
 class FindMatchingJustificationsTest(unittest.TestCase):
     JUSTIFIED = {
         "src/bar.cpp": {"5": {"id": "bar-five"}},
@@ -168,7 +168,7 @@ class FindMatchingJustificationsTest(unittest.TestCase):
         self.assertEqual(list(result), [5])
 
 
-@verifies("tool_req__coverage_eff_stale", "tool_req__coverage_eff_branch_only", "tool_req__coverage_eff_html")
+@verifies("tool_req__coverage_justifications", "tool_req__coverage_reports")
 class ProcessHtmlFileTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -257,7 +257,7 @@ class ProcessHtmlFileTest(unittest.TestCase):
         self.assertIn("class='red branch'>False</span>", after)
 
 
-@verifies("tool_req__coverage_eff_html")
+@verifies("tool_req__coverage_reports")
 class UpdateIndexPageTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -315,7 +315,7 @@ class UpdateIndexPageTest(unittest.TestCase):
         self.assertEqual(ec._get_coverage_color(79.99), "red")
 
 
-@verifies("tool_req__coverage_eff_metric", "tool_req__coverage_eff_stale", "tool_req__coverage_eff_html")
+@verifies("tool_req__coverage_totals", "tool_req__coverage_justifications", "tool_req__coverage_reports")
 class MainLlvmCovTest(unittest.TestCase):
     """End-to-end on a synthetic llvm-cov report: report.json, summary.txt and HTML edits."""
 
@@ -427,7 +427,7 @@ class MainLlvmCovTest(unittest.TestCase):
             )
 
 
-@verifies("tool_req__coverage_eff_gcovr")
+@verifies("tool_req__coverage_justifications")
 class FormatDetectionAndLcovTest(unittest.TestCase):
     def test_detect_html_format(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -568,7 +568,7 @@ class GcovrFixtureMixin:
         )
 
 
-@verifies("tool_req__coverage_eff_gcovr")
+@verifies("tool_req__coverage_justifications")
 class GcovrDetectionAndParsingTest(GcovrFixtureMixin, unittest.TestCase):
     def setUp(self):
         self._make_gcovr_report()
@@ -614,7 +614,7 @@ class GcovrDetectionAndParsingTest(GcovrFixtureMixin, unittest.TestCase):
         self.assertEqual(list(result), [24])
 
 
-@verifies("tool_req__coverage_eff_gcovr", "tool_req__coverage_eff_stale", "tool_req__coverage_eff_branch_only")
+@verifies("tool_req__coverage_justifications")
 class ProcessGcovrFileTest(GcovrFixtureMixin, unittest.TestCase):
     def setUp(self):
         self._make_gcovr_report()
@@ -709,7 +709,7 @@ class ProcessGcovrFileTest(GcovrFixtureMixin, unittest.TestCase):
         self.assertIn("justifiedLine", row18)
 
 
-@verifies("tool_req__coverage_eff_gcovr", "tool_req__coverage_eff_html")
+@verifies("tool_req__coverage_justifications", "tool_req__coverage_reports")
 class GcovrIndexAndCssTest(GcovrFixtureMixin, unittest.TestCase):
     def setUp(self):
         self._make_gcovr_report()
@@ -744,7 +744,7 @@ class GcovrIndexAndCssTest(GcovrFixtureMixin, unittest.TestCase):
         ec._update_gcovr_index_page(self.html, stats)  # missing index: no-op
 
 
-@verifies("tool_req__coverage_eff_gcovr", "tool_req__coverage_eff_metric")
+@verifies("tool_req__coverage_justifications", "tool_req__coverage_totals")
 class MainGcovrTest(GcovrFixtureMixin, unittest.TestCase):
     """End-to-end through main(): the gcovr backend must produce the same two output files."""
 

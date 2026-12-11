@@ -42,6 +42,8 @@ to the Linux host.
 Test inventory
 --------------
 
+Cases are the results in the JUnit XML of a target, subtests included.
+
 .. list-table::
    :header-rows: 1
    :widths: 45 15 40
@@ -51,59 +53,47 @@ Test inventory
      - Verifies
    * - ``//tests/unit/score_coverage:merger_test``
      - 20
-     - merge_profraw, merge_no_data, merge_tool_error
+     - hit_counts, no_verdict
    * - ``//tests/unit/score_coverage:reporter_test``
-     - 74
-     - report_merged_profile, report_allowlist, report_baseline_zero,
-       report_rlib_expansion, report_missing_baseline, report_relative_paths,
-       report_outputs, report_unmapped, scope_transitive,
-       instrumentation_hint
+     - 75
+     - scope, completeness, hit_counts, no_verdict, reports, warnings
    * - ``//tests/unit/score_coverage:gcov_reporter_test``
      - 21
-     - gcov_merge, gcov_baseline, gcov_html, report_relative_paths,
-       report_baseline_zero, report_allowlist, report_unmapped, report_outputs
+     - completeness, hit_counts, reports
    * - ``//tests/unit/score_coverage:justify_test``
      - 55
-     - just_yaml, just_markers, just_unknown_id, just_platform,
-       just_missing_file
+     - justifications, no_verdict
    * - ``//tests/unit/score_coverage:effective_coverage_test``
      - 53
-     - eff_metric, eff_stale, eff_branch_only, eff_path_match, eff_html,
-       eff_gcovr
+     - justifications, totals, reports
    * - ``//tests/unit/score_coverage:generate_coverage_html_test``
      - 63
-     - gate_threshold, gate_metric, gate_unrounded, gate_exit_codes,
-       gate_no_verdict, summary_first, artifacts
+     - gate, no_verdict, archive
    * - ``//tests/unit/score_coverage:coverage_summary_test``
      - 19
-     - summary_first
+     - totals, completeness
    * - ``//tests/unit/starlark:coverage_scope_tests`` (18 analysis tests)
      - 18
-     - scope_transitive, scope_excludes, scope_baseline_objects, scope_gcno,
-       scope_platform
+     - scope, completeness
    * - ``//tests/end_to_end/tests:blackbox_test``
      - 38
-     - gate_no_verdict, gate_threshold, gate_exit_codes, summary_first,
-       validation_ground_truth, report_baseline_zero, report_merged_profile,
-       scope_platform, report_relative_paths, report_allowlist, report_unmapped,
-       report_outputs, artifacts, eff_metric, just_unknown_id
+     - scope, completeness, hit_counts, justifications, totals, no_verdict,
+       archive, gate, reports, warnings
    * - ``//tests/end_to_end/tests:gcov_test``
      - 9
-     - validation_ground_truth, instrumentation_hint, scope_platform,
-       report_unmapped, gcov_baseline, gcov_html, eff_gcovr, gate_exit_codes,
-       artifacts, summary_first
+     - scope, completeness, hit_counts, justifications, archive, gate,
+       reports, warnings
    * - ``//tests/end_to_end/tests:cpp_semantics_test``
      - 88 (85 passed, three strict expected failures: two for LLVM
        exception unwinding and one for LLVM scope filtering,
        `issue #70 <https://github.com/eclipse-score/coverage_tool/issues/70>`_)
-     - validation_ground_truth, report_allowlist, report_merged_profile,
-       gcov_merge: shared inline/template code across translation
+     - hit_counts, completeness: shared inline/template code across translation
        units and template instances, exception paths, uncalled code and
        counter summation across tests, with both LLVM and gcov
    * - ``//tests/end_to_end/tests:cpp_semantics_qnx_test``
      - 44
-     - validation_ground_truth, report_allowlist and gcov_merge. Runs the
-       Linux GCC test cases with QCC in QEMU.
+     - hit_counts, completeness. Runs the Linux GCC test cases with QCC in
+       QEMU.
 
 The test support code is checked separately by
 ``//tests/end_to_end/test_framework:coverage_checks_test`` (25 cases). These unit tests
@@ -114,8 +104,8 @@ of product requirements.
 Requirement coverage
 --------------------
 
-The links from test cases to requirements are generated: every unit test class
-carries ``@verifies(<tool_req ids>)``, which writes ``PartiallyVerifies``,
+The links from test cases to requirements are generated: unit test classes
+carry ``@verifies(<tool_req ids>)``, which writes ``PartiallyVerifies``,
 ``TestType`` and ``DerivationTechnique`` into the JUnit XML of the test run, and
 docs-as-code turns the results into ``testcase`` needs with back-links on the
 requirements (``testlink`` column below, with the execution result of each
@@ -128,17 +118,15 @@ documentation build.
    :columns: id;title;testlink
    :style: table
 
-Three requirements are verified outside the pytest suites and therefore carry no
-generated link:
+The Starlark analysis tests in ``tests/unit/starlark`` also verify
+:need:`tool_req__coverage_scope` and :need:`tool_req__coverage_completeness`
+but carry no generated link, because rules_testing produces no test
+properties.
 
-- :need:`tool_req__coverage_scope_transitive`,
-  :need:`tool_req__coverage_scope_excludes` and
-  :need:`tool_req__coverage_scope_baseline_objects` are verified by the seventeen
-  Starlark analysis tests in ``tests/unit/starlark`` (rules_testing
-  produces no test properties).
-
-The LLVM and gcov ground-truth comparisons both link to
-:need:`tool_req__coverage_validation_ground_truth` through pytest.
+The LLVM and gcov ground-truth comparisons link to
+:need:`tool_req__coverage_hit_counts` and
+:need:`tool_req__coverage_completeness`. They compare the coverage data with
+line and branch counts derived by hand for C++ and Rust fixture sources.
 
 .. needpie:: Test results of the linked test cases
    :labels: passed, failed, skipped
@@ -238,5 +226,5 @@ Deviations
   the integration test where they are reachable and will be closed or justified
   before the first qualified release.
 - Starlark (``coverage_scope.bzl``, ``reporter_wrapper.bzl``) has no structural
-  coverage tooling. The rule and aspect are verified by eight analysis tests
+  coverage tooling. The rule and aspect are verified by 18 analysis tests
   and by the end-to-end run.

@@ -51,7 +51,7 @@ def _validate(data):
     return None
 
 
-@verifies("tool_req__coverage_just_yaml", derivation="equivalence-classes")
+@verifies("tool_req__coverage_no_verdict", derivation="equivalence-classes")
 class ValidateYamlTest(unittest.TestCase):
     def test_valid_document(self):
         self.assertIsNone(_validate(_valid_yaml()))
@@ -145,7 +145,7 @@ class ValidateYamlTest(unittest.TestCase):
             self.assertIn(fragment, text)
 
 
-@verifies("tool_req__coverage_just_markers")
+@verifies("tool_req__coverage_justifications")
 class ResolveLocationLinesTest(unittest.TestCase):
     def test_explicit_lines(self):
         self.assertEqual(justify.resolve_location_lines({"lines": [3, 1, 2]}), [3, 1, 2])
@@ -163,7 +163,7 @@ class ResolveLocationLinesTest(unittest.TestCase):
         self.assertEqual(justify.resolve_location_lines({"lines": [1], "line": 5}), [1])
 
 
-@verifies("tool_req__coverage_just_platform")
+@verifies("tool_req__coverage_justifications")
 class MatchesPlatformTest(unittest.TestCase):
     def test_platform_membership(self):
         entry = {"platforms": ["linux"]}
@@ -172,7 +172,7 @@ class MatchesPlatformTest(unittest.TestCase):
         self.assertFalse(justify._matches_platform({}, "linux"))
 
 
-@verifies("tool_req__coverage_just_markers", "tool_req__coverage_just_unknown_id")
+@verifies("tool_req__coverage_justifications")
 class ScanFileForMarkersTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -257,7 +257,7 @@ class ScanFileForMarkersTest(unittest.TestCase):
         self.assertEqual(sorted(lines), [2])
 
 
-@verifies("tool_req__coverage_just_markers")
+@verifies("tool_req__coverage_justifications")
 class CollectSourceFilesTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -287,7 +287,7 @@ class CollectSourceFilesTest(unittest.TestCase):
         self.assertNotIn("src/d.py", self._rel(files))
 
 
-@verifies("tool_req__coverage_just_yaml")
+@verifies("tool_req__coverage_no_verdict")
 class LoadYamlTest(unittest.TestCase):
     def test_missing_file_exits(self):
         with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
@@ -300,12 +300,7 @@ class LoadYamlTest(unittest.TestCase):
             self.assertEqual(justify.load_yaml(path), {"version": 1, "justifications": []})
 
 
-@verifies(
-    "tool_req__coverage_just_markers",
-    "tool_req__coverage_just_platform",
-    "tool_req__coverage_just_missing_file",
-    "tool_req__coverage_just_yaml",
-)
+@verifies("tool_req__coverage_justifications", "tool_req__coverage_no_verdict")
 class MainTest(unittest.TestCase):
     """End-to-end: YAML locations + in-code markers -> manifest."""
 

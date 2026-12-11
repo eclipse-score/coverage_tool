@@ -39,9 +39,7 @@ def _index(html_directory: Path) -> HtmlPage:
     return HtmlPage((html_directory / "index.html").read_text(encoding="utf-8"))
 
 
-@verifies(
-    "tool_req__coverage_report_outputs", "tool_req__coverage_gate_threshold", "tool_req__coverage_gate_exit_codes"
-)
+@verifies("tool_req__coverage_reports", "tool_req__coverage_gate")
 def test_html_is_produced_without_justifications(example_project_with_llvm_coverage: Path, tmp_path: Path) -> None:
     """The raw gate passes at 10% and writes HTML without a YAML file."""
     output = tmp_path / "coverage"
@@ -53,7 +51,7 @@ def test_html_is_produced_without_justifications(example_project_with_llvm_cover
     assert (output / "index.html").is_file()
 
 
-@verifies("tool_req__coverage_report_baseline_zero")
+@verifies("tool_req__coverage_completeness")
 @pytest.mark.parametrize("source", ["src/uncovered.cpp", "src/main.cpp", "rust/main.rs"])
 def test_untested_sources_show_zero_line_coverage(
     index: HtmlPage, llvm_lcov: dict[str, list[str]], source: str
@@ -66,7 +64,7 @@ def test_untested_sources_show_zero_line_coverage(
     assert re.fullmatch(rf"0(?:\.0+)?%\s*\(0/{line_total}\)", rows[0][line_column])
 
 
-@verifies("tool_req__coverage_report_relative_paths", "tool_req__coverage_artifacts")
+@verifies("tool_req__coverage_completeness", "tool_req__coverage_archive")
 def test_index_source_links_resolve_in_archived_report(index: HtmlPage, html_directory: Path) -> None:
     """Every source link opens a generated page within the portable report tree."""
     links = [link for link in index.links if link.startswith("coverage/")]
@@ -75,7 +73,7 @@ def test_index_source_links_resolve_in_archived_report(index: HtmlPage, html_dir
         assert (html_directory / link).is_file(), f"Missing source page: {link}"
 
 
-@verifies("tool_req__coverage_report_relative_paths")
+@verifies("tool_req__coverage_completeness")
 def test_index_source_links_use_canonical_lcov_paths(index: HtmlPage, llvm_lcov: dict[str, list[str]]) -> None:
     """Each source name links to its own canonical page in the archive."""
     source_links = [(label, href) for label, href in index.anchors if href.startswith("coverage/")]
@@ -83,7 +81,7 @@ def test_index_source_links_use_canonical_lcov_paths(index: HtmlPage, llvm_lcov:
     assert sorted(source_links) == expected
 
 
-@verifies("tool_req__coverage_report_relative_paths", "tool_req__coverage_artifacts")
+@verifies("tool_req__coverage_completeness", "tool_req__coverage_archive")
 def test_source_page_stylesheets_resolve_in_archived_report(index: HtmlPage, html_directory: Path) -> None:
     """Moving the HTML tree into the archive preserves each source page's stylesheet links."""
     links = [link for link in index.links if link.startswith("coverage/")]
@@ -98,7 +96,7 @@ def test_source_page_stylesheets_resolve_in_archived_report(index: HtmlPage, htm
             assert target.is_file(), f"Broken stylesheet in {link}: {stylesheet}"
 
 
-@verifies("tool_req__coverage_report_relative_paths")
+@verifies("tool_req__coverage_completeness")
 @pytest.mark.parametrize(
     "source",
     ["src/vendored/include/vendored/inline_math.h", "external/itest_external+/include/vext/vext.h"],
@@ -109,7 +107,7 @@ def test_vendored_headers_are_linked(index: HtmlPage, source: str) -> None:
     assert f"coverage/{source}.html" in index.links
 
 
-@verifies("tool_req__coverage_report_allowlist")
+@verifies("tool_req__coverage_completeness")
 @pytest.mark.parametrize("source", ["itest_external+/extlib.cpp", "itest_external+/include/extlib/extlib.h"])
 def test_index_excludes_forwarded_third_party_sources(index: HtmlPage, source: str) -> None:
     """The index excludes linked third-party code that is outside the coverage scope."""

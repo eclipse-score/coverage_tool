@@ -39,7 +39,11 @@ The documentation is docs-as-code under [`docs/`](docs/) and published at
   validation, deviations.
 
 Build it locally with `bazel run //docs:docs` (output in `docs/_build/`) or
-`bazel run //docs:live_preview`.
+`bazel run //docs:live_preview`. The build reads the test results from
+`tests-report/` if it exists, else from `bazel-testlogs/`, which also keeps
+results of earlier runs and removed targets. To build from the current
+results only, copy the `test.xml` files of the targets you just ran into
+`tests-report/`, keeping their paths below `bazel-testlogs/`.
 
 ## Quick start
 
