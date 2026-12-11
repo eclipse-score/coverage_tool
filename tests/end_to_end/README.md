@@ -97,6 +97,7 @@ test:qnx --test_timeout=300
 ```
 
 In GitHub Actions, the QNX workflow uploads its own JUnit results and test
-logs. Internal PRs test the merge revision through `pull_request`. Fork PRs
-test the head revision through `pull_request_target` after a committer
-approves that revision. [Shared Bazel workflow for QNX](https://github.com/eclipse-score/cicd-workflows/blob/main/.github/workflows/bazel-qnx.md)
+logs. Internal PRs run the QNX tests directly. Fork and Dependabot PRs run them
+in the merge queue, without a separate approval. To test a fork PR earlier, add
+the label `test-qnx`; a committer must then approve each run, also for every new
+revision while the label is set. [Shared Bazel workflow for QNX](https://github.com/eclipse-score/cicd-workflows/blob/main/.github/workflows/bazel-qnx.md)

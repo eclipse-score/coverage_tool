@@ -1,0 +1,67 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+
+name: QNX end-to-end tests on request
+
+# Runs the QNX tests of a fork PR before the merge queue while it has the label
+# test-qnx: when the label is added and for every new revision. A committer must
+# approve each run, because it gives code from the fork access to the QNX
+# credentials. The result is informational; the merge queue still runs
+# tests-qnx.yml. Removing the label stops these runs.
+on:
+  pull_request_target:
+    types: [labeled, unlabeled, synchronize, reopened, closed]
+
+# Each event of a PR cancels its previous run, including a pending approval, so
+# that an approval never applies to an outdated revision. Removing the label or
+# closing the PR thus stops a run. Changes of other labels get their own group,
+# so they cancel nothing.
+concurrency:
+  group: >-
+    qnx-on-request-${{ github.event.pull_request.number }}${{ github.event.label && github.event.label.name != 'test-qnx' && format('-{0}', github.run_id) || '' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  qnx:
+    # Runs for open fork PRs with the label, when it is added and for each new
+    # revision. Internal PRs already run the QNX tests in tests-qnx.yml.
+    # Dependabot PRs are left to the merge queue, because their runs here would
+    # need no approval.
+    if: >-
+      github.event.pull_request.state == 'open' && github.event.pull_request.head.repo.full_name != github.repository && contains(github.event.pull_request.labels.*.name, 'test-qnx') && (github.event.action == 'synchronize' || github.event.action == 'reopened' ||
+       (github.event.action == 'labeled' && github.event.label.name == 'test-qnx'))
+    # Keep the settings in sync with tests-qnx.yml.
+    name: QNX early run
+    permissions:
+      contents: read
+    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@f4b422435b639f87739f2b867ea80353c5711ae2 # bazel/dev
+    with:
+      test-targets: //tests/end_to_end/tests:cpp_semantics_qnx_test
+      # The outer pytest runs on Linux. Its nested Bazel invocation selects
+      # QNX and inherits GH_TOKEN to fetch the private SDK release.
+      test-args: --test_env=GH_TOKEN
+      setup-qnx-sdp: true
+      setup-qemu: true
+      qnx-credential-helper: ""
+      cache-key: qnx_end_to_end_tests
+      artifact-name: qnx-end-to-end-tests-report
+      retention-days: 3
+    secrets:
+      qnx-license: ${{ secrets.SCORE_QNX_LICENSE }}
+      qnx-user: ${{ secrets.SCORE_QNX_USER }}
+      qnx-password: ${{ secrets.SCORE_QNX_PASSWORD }}
+      # For SDP release downloads from eclipse-score/qnx_sdp_pkg.
+      github-token: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
