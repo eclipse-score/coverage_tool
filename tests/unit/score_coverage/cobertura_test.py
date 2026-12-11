@@ -51,9 +51,6 @@ class ParseTest(unittest.TestCase):
     def test_never_evaluated_branch_counts_as_zero(self):
         self.assertEqual(parse_lcov(LCOV)["src/foo/a.cpp"].branches[9], {("0", "0"): 0})
 
-    def test_function_start_and_hits(self):
-        self.assertEqual(parse_lcov(LCOV)["src/foo/a.cpp"].functions, {"_Z1fv": (3, 2), "_Z1gv": (9, 0)})
-
     def test_negative_counts_are_clamped_and_stray_lines_ignored(self):
         files = parse_lcov("DA:1,1\nSF:x\nDA:1,-1\nend_of_record\nDA:2,2\n")
         self.assertEqual(files["x"].lines, {1: 0})
@@ -84,11 +81,10 @@ class ConvertTest(unittest.TestCase):
         self.assertEqual(line.get("condition-coverage"), "50% (1/2)")
         self.assertEqual([c.get("coverage") for c in line.iter("condition")], ["100%", "0%"])
 
-    def test_methods(self):
+    def test_functions_give_no_methods(self):
+        # FNDA counts function entries, not lines; a method line-rate derived from it would be invented.
         root = _convert()
-        methods = {m.get("name"): m for m in root.iter("method")}
-        self.assertEqual(methods["_Z1fv"].get("line-rate"), "1")
-        self.assertEqual(methods["_Z1gv"].get("line-rate"), "0")
+        self.assertEqual([len(methods) for methods in root.iter("methods")], [0, 0])
 
     def test_required_attributes_of_the_dtd_are_present(self):
         # #REQUIRED attributes of cobertura.coverage-04.dtd, the format named in #88.
@@ -106,7 +102,6 @@ class ConvertTest(unittest.TestCase):
             },
             "package": {"name", "line-rate", "branch-rate", "complexity"},
             "class": {"name", "filename", "line-rate", "branch-rate", "complexity"},
-            "method": {"name", "signature", "line-rate", "branch-rate", "complexity"},
             "line": {"number", "hits"},
             "condition": {"number", "type", "coverage"},
         }
@@ -119,7 +114,6 @@ class ConvertTest(unittest.TestCase):
 
     def test_branch_without_line_record_counts_as_executed_line(self):
         root = _convert("SF:a.c\nFN:5,f\nFNDA:3,f\nBRDA:5,0,0,1\nBRDA:5,0,1,3\nBRDA:7,0,0,-\nend_of_record\n")
-        # Only the class lines; <method> carries a <line> of its own.
         lines = root.findall("packages/package/classes/class/lines/line")
         self.assertEqual(
             [(el.get("number"), el.get("hits"), el.get("branch")) for el in lines],

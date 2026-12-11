@@ -18,7 +18,8 @@ need not care which backend produced it. Stdlib only.
 
 Mapping: one ``<package>`` per source directory, one ``<class>`` per source
 file. ``DA`` becomes ``<line>``, ``BRDA`` the branches of that line
-(``condition-coverage``), ``FN``/``FNDA`` a ``<method>`` (its start line).
+(``condition-coverage``). ``<methods>`` stays empty: ``FNDA`` counts function
+entries, not lines, so LCOV carries no line coverage per function.
 A line with ``BRDA`` but no ``DA`` still counts as executable, with the highest
 branch count as its hits, so that the ``<line>`` elements and the totals agree.
 Records of the same ``SF`` path are summed. The ``timestamp`` is fixed at 0 so
@@ -40,8 +41,6 @@ class _File:
     """line -> execution count."""
     branches: dict[int, dict[tuple[str, str], int]] = field(default_factory=dict)
     """line -> {(block, branch): taken count}; never-evaluated ('-') counts as 0."""
-    functions: dict[str, tuple[int, int]] = field(default_factory=dict)
-    """function name -> (start line, execution count)."""
 
 
 def parse_lcov(content: str) -> dict[str, _File]:
@@ -63,14 +62,6 @@ def parse_lcov(content: str) -> dict[str, _File]:
             number, block, branch, taken = line[5:].split(",", 3)
             per_line = current.branches.setdefault(int(number), {})
             per_line[(block, branch)] = per_line.get((block, branch), 0) + (0 if taken == "-" else max(0, int(taken)))
-        elif line.startswith("FN:"):
-            start, name = line[3:].split(",", 1)
-            _, hits = current.functions.get(name, (0, 0))
-            current.functions[name] = (int(start), hits)
-        elif line.startswith("FNDA:"):
-            hits, name = line[5:].split(",", 1)
-            start, total = current.functions.get(name, (0, 0))
-            current.functions[name] = (start, total + int(hits))
     return files
 
 
@@ -102,18 +93,7 @@ def _class_element(name: str, file: _File) -> tuple[ET.Element, int, int, int, i
         },
         complexity="0",
     )
-    methods = ET.SubElement(cls, "methods")
-    for fname, (start, hits) in sorted(file.functions.items(), key=lambda item: (item[1][0], item[0])):
-        method = ET.SubElement(
-            methods,
-            "method",
-            name=fname,
-            signature="",
-            **{"line-rate": "1" if hits > 0 else "0", "branch-rate": "0"},
-            complexity="0",
-        )
-        lines = ET.SubElement(method, "lines")
-        ET.SubElement(lines, "line", number=str(start), hits=str(hits), branch="false")
+    ET.SubElement(cls, "methods")
     lines_el = ET.SubElement(cls, "lines")
     for number in sorted(line_hits):
         attrs = {"number": str(number), "hits": str(line_hits[number]), "branch": "false"}

@@ -17,7 +17,7 @@ import zipfile
 
 
 def cobertura_line_hits(report: zipfile.ZipFile) -> dict[str, dict[int, int]]:
-    """Line hits per file of the zip's ``cobertura_report/cobertura.xml`` (class lines, not method lines)."""
+    """Line hits per file of the zip's ``cobertura_report/cobertura.xml``."""
     root = ET.fromstring(report.read("cobertura_report/cobertura.xml"))
     return {
         cls.attrib["filename"]: {
