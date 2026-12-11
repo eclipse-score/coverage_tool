@@ -22,9 +22,9 @@
     }
   },
   "tests": {
-    "total": 453,
-    "linked_to_requirements": 453,
-    "linked_to_requirements_pct": 100.0,
+    "total": 452,
+    "linked_to_requirements": 449,
+    "linked_to_requirements_pct": 99.33628318584071,
     "broken_references": []
   },
   "verification_metrics": {}

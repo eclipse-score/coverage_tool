@@ -6552,45 +6552,9 @@
     "url": ""
   },
   {
-    "name": "test_html_output_directory_defaults_to_the_platform_name[default]",
-    "file": "tests/end_to_end/tests/test_cli.py",
-    "line": 104,
-    "need": "tool_req__coverage_report_outputs",
-    "verify_type": "partially",
-    "result": "passed",
-    "result_text": "",
-    "repo_name": "local_repo",
-    "hash": "",
-    "url": ""
-  },
-  {
-    "name": "test_html_output_directory_defaults_to_the_platform_name[qnx]",
-    "file": "tests/end_to_end/tests/test_cli.py",
-    "line": 104,
-    "need": "tool_req__coverage_report_outputs",
-    "verify_type": "partially",
-    "result": "passed",
-    "result_text": "",
-    "repo_name": "local_repo",
-    "hash": "",
-    "url": ""
-  },
-  {
-    "name": "test_existing_html_output_directory_is_replaced",
-    "file": "tests/end_to_end/tests/test_cli.py",
-    "line": 118,
-    "need": "tool_req__coverage_report_outputs",
-    "verify_type": "partially",
-    "result": "passed",
-    "result_text": "",
-    "repo_name": "local_repo",
-    "hash": "",
-    "url": ""
-  },
-  {
     "name": "test_in_scope_files_without_data_are_reported_on_stderr",
     "file": "tests/end_to_end/tests/test_cli.py",
-    "line": 130,
+    "line": 128,
     "need": "tool_req__coverage_report_unmapped",
     "verify_type": "partially",
     "result": "passed",
@@ -6602,7 +6566,7 @@
   {
     "name": "test_archive_copies_junit_results_with_their_tree",
     "file": "tests/end_to_end/tests/test_cli.py",
-    "line": 149,
+    "line": 147,
     "need": "tool_req__coverage_artifacts",
     "verify_type": "partially",
     "result": "passed",
@@ -6614,7 +6578,7 @@
   {
     "name": "test_testlogs_subdirectory_limits_the_archived_junit_results",
     "file": "tests/end_to_end/tests/test_cli.py",
-    "line": 160,
+    "line": 158,
     "need": "tool_req__coverage_artifacts",
     "verify_type": "partially",
     "result": "passed",
@@ -6626,7 +6590,7 @@
   {
     "name": "test_archive_without_test_logs_yields_no_verdict",
     "file": "tests/end_to_end/tests/test_cli.py",
-    "line": 171,
+    "line": 169,
     "need": "tool_req__coverage_artifacts",
     "verify_type": "partially",
     "result": "passed",
@@ -6638,7 +6602,7 @@
   {
     "name": "test_archive_without_test_logs_yields_no_verdict",
     "file": "tests/end_to_end/tests/test_cli.py",
-    "line": 171,
+    "line": 169,
     "need": "tool_req__coverage_gate_no_verdict",
     "verify_type": "partially",
     "result": "passed",
@@ -6650,7 +6614,7 @@
   {
     "name": "test_unknown_marker_warns_without_increasing_coverage",
     "file": "tests/end_to_end/tests/test_cli.py",
-    "line": 180,
+    "line": 178,
     "need": "tool_req__coverage_just_unknown_id",
     "verify_type": "partially",
     "result": "passed",
@@ -7464,19 +7428,7 @@
     "url": ""
   },
   {
-    "name": "test_missing_threshold_defaults_to_100_percent[unset]",
-    "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": 127,
-    "need": "tool_req__coverage_gate_threshold",
-    "verify_type": "partially",
-    "result": "passed",
-    "result_text": "",
-    "repo_name": "local_repo",
-    "hash": "",
-    "url": ""
-  },
-  {
-    "name": "test_missing_threshold_defaults_to_100_percent[empty]",
+    "name": "test_missing_threshold_defaults_to_100_percent",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
     "line": 127,
     "need": "tool_req__coverage_gate_threshold",
@@ -7490,7 +7442,7 @@
   {
     "name": "test_effective_gate_does_not_pass_on_html_totals_that_omit_baseline_files",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": 193,
+    "line": 192,
     "need": "tool_req__coverage_gate_metric",
     "verify_type": "partially",
     "result": "skipped",
@@ -7502,7 +7454,7 @@
   {
     "name": "test_effective_gate_does_not_pass_on_html_totals_that_omit_baseline_files",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": 193,
+    "line": 192,
     "need": "tool_req__coverage_gate_exit_codes",
     "verify_type": "partially",
     "result": "skipped",
@@ -7514,7 +7466,7 @@
   {
     "name": "test_effective_gate_without_html_totals_yields_no_verdict",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": 226,
+    "line": 225,
     "need": "tool_req__coverage_gate_no_verdict",
     "verify_type": "partially",
     "result": "skipped",
@@ -7526,7 +7478,7 @@
   {
     "name": "test_effective_gate_without_html_totals_yields_no_verdict",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": 226,
+    "line": 225,
     "need": "tool_req__coverage_gate_exit_codes",
     "verify_type": "partially",
     "result": "skipped",
