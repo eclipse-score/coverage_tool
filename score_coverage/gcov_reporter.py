@@ -20,7 +20,8 @@ the ``--coverage_report_generator`` that follows: it merges the per-test LCOV
 files, restricts them to the coverage scope, adds a zero-coverage baseline for
 in-scope translation units no test executed (``gcov`` over their ``.gcno``
 notes without counters), and writes the same report zip as the LLVM reporter:
-``html_report/`` (rendered by gcovr), ``lcov_report/lcov.dat`` and
+``html_report/`` (rendered by gcovr), ``lcov_report/lcov.dat``,
+``cobertura_report/cobertura.xml`` and
 ``text_report/`` (summary and ``unmapped_files.txt``).
 
 Expected Bazel interface:
@@ -40,6 +41,7 @@ from pathlib import Path
 
 from python.runfiles import Runfiles
 
+from score_coverage.cobertura import write_cobertura
 from score_coverage.reporter import (
     FileSelection,
     RunfilesLike,
@@ -173,6 +175,9 @@ def main(argv: list[str] | None = None) -> None:
     lcov_report_dir.mkdir(exist_ok=True)
     (lcov_report_dir / "lcov.dat").write_text(render_lcov(merged), encoding="utf-8")
 
+    cobertura_report_dir = Path.cwd() / "cobertura_report"
+    write_cobertura(lcov_report_dir / "lcov.dat", cobertura_report_dir / "cobertura.xml")
+
     html_report_dir = Path.cwd() / "html_report"
     text_report_dir = Path.cwd() / "text_report"
     html_report_dir.mkdir(exist_ok=True)
@@ -186,7 +191,9 @@ def main(argv: list[str] | None = None) -> None:
     )
 
     create_zip(
-        root=Path.cwd(), directories=[html_report_dir, lcov_report_dir, text_report_dir], output_file=args.output_file
+        root=Path.cwd(),
+        directories=[html_report_dir, lcov_report_dir, cobertura_report_dir, text_report_dir],
+        output_file=args.output_file,
     )
     print(f"INFO: gcov coverage reporter completed. Output: {args.output_file}", file=sys.stderr)
 

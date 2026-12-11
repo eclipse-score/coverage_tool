@@ -40,6 +40,7 @@ from score_coverage.reporter import (
     expand_rlib_archives,
     write_empty_output,
 )
+from tests.unit.score_coverage.report_zip import assert_cobertura_matches_lcov
 from tests.unit.score_coverage.traceability import verifies
 
 
@@ -828,6 +829,7 @@ class ReporterMainTest(unittest.TestCase):
             summary = zf.read("text_report/summary.txt").decode()
             page = zf.read("html_report/coverage/src/a.cpp.html").decode()
             index = zf.read("html_report/index.html").decode()
+            assert_cobertura_matches_lcov(zf)
         self.assertIn("html_report/index.html", names)
         self.assertIn("html_report/style.css", names)
         # Every in-scope file has data here, so the unmapped list exists and is empty.

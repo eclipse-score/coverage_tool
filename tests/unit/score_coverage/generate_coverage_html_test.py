@@ -47,12 +47,16 @@ def _write(path: Path, content: str) -> Path:
     return path
 
 
+COBERTURA_STUB = "<coverage/>"
+
+
 def _make_workspace(
     root: Path,
     lcov: str = LCOV_25_PERCENT,
     with_html: bool = True,
     with_testlogs: bool = True,
     unmapped: str | None = "",
+    with_cobertura: bool = True,
 ) -> Path:
     """Create a fake consumer workspace with a reporter zip and test logs."""
     report = root / gch.COVERAGE_REPORT_REL
@@ -62,6 +66,8 @@ def _make_workspace(
             zf.writestr("html_report/index.html", "<html>report</html>")
             zf.writestr("html_report/style.css", "body {}")
         zf.writestr("lcov_report/lcov.dat", lcov)
+        if with_cobertura:
+            zf.writestr("cobertura_report/cobertura.xml", COBERTURA_STUB)
         zf.writestr("text_report/summary.txt", "TOTAL 50%")
         if unmapped is not None:
             zf.writestr("text_report/unmapped_files.txt", unmapped)
@@ -336,12 +342,27 @@ class RunWithoutYamlTest(unittest.TestCase):
         )
         self.assertEqual(rc, gch.EXIT_OK)
         base = self.root / "artifacts_dir"
-        for rel in ["coverage_linux/index.html", "coverage_report.dat", "bazel-testlogs/pkg/some_test/test.xml"]:
+        for rel in [
+            "coverage_linux/index.html",
+            "coverage_report.dat",
+            "coverage_report.xml",
+            "bazel-testlogs/pkg/some_test/test.xml",
+        ]:
             with self.subTest(rel=rel):
                 self.assertTrue((base / rel).is_file())
         self.assertFalse((base / "bazel-testlogs/pkg/some_test/test.log").exists())
         self.assertEqual((base / "coverage_report.dat").read_text(encoding="utf-8"), LCOV_25_PERCENT)
+        self.assertEqual((base / "coverage_report.xml").read_text(encoding="utf-8"), COBERTURA_STUB)
         self.assertIn("Coverage artifacts written to: artifacts_dir/", out)
+
+    def test_archive_without_cobertura_from_an_older_reporter(self):
+        # Reports produced by an older reporter carry no Cobertura XML: archived without it.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_workspace(Path(tmp), with_cobertura=False)
+            rc, _, _ = _run(root, ["--archive-dir", "artifacts_dir"], {"COVERAGE_THRESHOLD": "0"})
+            self.assertEqual(rc, gch.EXIT_OK)
+            self.assertTrue((root / "artifacts_dir/coverage_report.dat").is_file())
+            self.assertFalse((root / "artifacts_dir/coverage_report.xml").exists())
 
     def test_archive_zip_layout(self):
         rc, _, _ = _run(self.root, ["--archive", "coverage_artifacts"], {"COVERAGE_THRESHOLD": "0"})
@@ -349,6 +370,7 @@ class RunWithoutYamlTest(unittest.TestCase):
         with zipfile.ZipFile(self.root / "coverage_artifacts.zip") as zf:
             names = set(zf.namelist())
         self.assertIn("artifacts/coverage_report.dat", names)
+        self.assertIn("artifacts/coverage_report.xml", names)
         self.assertIn("artifacts/coverage_linux/index.html", names)
         self.assertIn("artifacts/bazel-testlogs/pkg/some_test/test.xml", names)
         self.assertFalse((self.root / "artifacts").exists())
