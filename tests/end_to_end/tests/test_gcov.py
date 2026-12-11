@@ -18,10 +18,24 @@ from typing import NamedTuple
 from zipfile import ZipFile
 
 import pytest
-from _blackbox_support import EXPECTED_CPP_UNMAPPED, HtmlPage, lcov_records, run_bazel, summary_metric, verifies
+from _blackbox_support import (
+    EXAMPLE_JUSTIFICATION_ID,
+    EXAMPLE_JUSTIFICATIONS,
+    EXAMPLE_SOURCE,
+    EXPECTED_CPP_UNMAPPED,
+    HtmlPage,
+    effective_report,
+    floored_percent,
+    lcov_records,
+    lcov_totals,
+    line_hits,
+    run_bazel,
+    summary_metric,
+    verifies,
+)
 
 _COVERAGE_ARGS = ["coverage", "--config=gcov", "//src/...", "//lib/...", "--build_tests_only"]
-_JUSTIFICATIONS = "tools/coverage/coverage_justifications.yaml"
+_JUSTIFICATIONS = EXAMPLE_JUSTIFICATIONS
 
 
 class GcovOutputs(NamedTuple):
@@ -155,3 +169,26 @@ def test_gcov_warns_when_instrumentation_misses_library(example_project: Path) -
     with ZipFile(example_project / "bazel-out/_coverage/_coverage_report.dat") as report:
         records = lcov_records(report.read("lcov_report/lcov.dat").decode("utf-8"))
     assert "LH:0" in records["lib/cross_pkg.cpp"]
+
+
+@verifies("tool_req__coverage_eff_gcovr", "tool_req__coverage_eff_metric", "tool_req__coverage_artifacts")
+def test_archived_gcov_justification_report_agrees_with_the_lcov_totals(
+    gcov_outputs: GcovOutputs, gcov_lcov: dict[str, list[str]]
+) -> None:
+    """On the gcov backend, too, the effective metric is the LCOV totals plus the one justified line."""
+    report = effective_report(gcov_outputs.directory / "artifacts")
+    summary = report["summary"]
+    totals = lcov_totals(gcov_lcov)
+    hit, found = totals["lines"]
+    branch_hit, branch_found = totals["branches"]
+    assert (summary["covered_lines"], summary["total_instrumented_lines"]) == (hit, found)
+    assert (summary["covered_branches"], summary["total_branches"]) == (branch_hit, branch_found)
+    assert summary["justified_lines"] == 1
+    assert summary["stale_justifications"] == 0
+    assert summary["raw_line_coverage_pct"] == floored_percent(hit, found)
+    assert summary["effective_line_coverage_pct"] == floored_percent(hit + 1, found)
+    assert [(entry["line"], entry["id"]) for entry in report["applied_justifications"]] == [
+        (line, EXAMPLE_JUSTIFICATION_ID)
+        for line, count in sorted(line_hits(gcov_lcov[str(EXAMPLE_SOURCE)]).items())
+        if count == 0
+    ]

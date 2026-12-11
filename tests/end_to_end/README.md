@@ -49,6 +49,13 @@ flowchart LR
   using this checkout. Its C++ and Rust tests produce the measurements.
 - [`tests/`](tests) contains the Python E2E tests. They run the example project
   and check coverage counts, included files, HTML, archives and CLI exit codes.
+  The CLI cases place the collected report into isolated consumer workspaces
+  with their own sources and justification YAML, so that justification
+  resolution, the effective metric and the gate are checked against figures
+  derived from the LCOV data rather than from the tool's own output. Known
+  problems of the gate are kept as strict expected failures with their issue
+  links; fixing them turns the expected failure into a strict XPASS, a failing
+  test to update.
 - [`test_framework/`](test_framework) reads CHECK comments and validates LCOV
   counters. Its **unit tests** check these helpers without running the tool.
 
