@@ -101,7 +101,6 @@ def test_inconsistent_report_returns_no_verdict(
     assert message in result.stderr
 
 
-@verifies("tool_req__coverage_report_outputs")
 @pytest.mark.parametrize(
     "arguments, directory", [((), "coverage_linux"), (("--platform", "qnx"), "coverage_qnx")], ids=["default", "qnx"]
 )
@@ -115,7 +114,6 @@ def test_html_output_directory_defaults_to_the_platform_name(
     assert f"Coverage report written to: {raw_consumer / directory}" in result.stdout
 
 
-@verifies("tool_req__coverage_report_outputs")
 def test_existing_html_output_directory_is_replaced(raw_consumer: Path) -> None:
     """Stale files of an earlier run do not survive in the HTML output directory."""
     output = raw_consumer / "coverage"

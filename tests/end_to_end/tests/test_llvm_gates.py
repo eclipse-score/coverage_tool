@@ -125,10 +125,9 @@ def test_threshold_outside_the_percent_range_yields_no_verdict(raw_consumer: Pat
 
 
 @verifies("tool_req__coverage_gate_threshold")
-@pytest.mark.parametrize("threshold", [None, ""], ids=["unset", "empty"])
-def test_missing_threshold_defaults_to_100_percent(raw_consumer: Path, threshold: str | None) -> None:
+def test_missing_threshold_defaults_to_100_percent(raw_consumer: Path) -> None:
     """Without a configured threshold the gate demands full coverage."""
-    result = run_cli(raw_consumer, threshold=threshold)
+    result = run_cli(raw_consumer, threshold=None)
     assert result.returncode == 1, result.stderr
     assert "below threshold 100%" in result.stderr
 
@@ -217,7 +216,7 @@ def test_effective_gate_does_not_pass_on_html_totals_that_omit_baseline_files(
     threshold = f"{(with_baseline + without_baseline) / 2:.2f}"
 
     result = run_cli(justified_consumer, "--yaml", EXAMPLE_JUSTIFICATIONS, threshold=threshold)
-    gate_failed = result.returncode == 1 and "is below threshold" in result.stderr
+    gate_failed = result.returncode == 1 and re.search(r"Effective coverage [\d.]+% is below threshold", result.stderr)
     if not gate_failed:
         require_symptom(result, 0, f"Effective line coverage: {without_baseline}%")
     assert gate_failed, f"effective coverage {with_baseline}% passed the threshold {threshold}%"

@@ -82,7 +82,7 @@ Test inventory
      - scope_transitive, scope_excludes, scope_baseline_objects, scope_gcno,
        scope_platform
    * - ``//tests/end_to_end/tests:blackbox_test``
-     - 81 (77 passed, four strict expected failures for the known gate
+     - 80 (76 passed, four strict expected failures for the known gate
        problems `#14 <https://github.com/eclipse-score/coverage_tool/issues/14>`_,
        `#15 <https://github.com/eclipse-score/coverage_tool/issues/15>`_,
        `#16 <https://github.com/eclipse-score/coverage_tool/issues/16>`_ and
