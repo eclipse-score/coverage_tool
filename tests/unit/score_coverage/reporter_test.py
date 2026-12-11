@@ -116,7 +116,7 @@ COVMAP_OBJ = _make_elf([".text", "__llvm_covmap", "__llvm_covfun"])
 PLAIN_OBJ = _make_elf([".text", "__llvm_covfun"])
 
 
-@verifies("tool_req__coverage_report_rlib_expansion")
+@verifies("tool_req__coverage_completeness")
 class ReadArMembersTest(unittest.TestCase):
     def test_non_archive_returns_empty(self):
         with tempfile.NamedTemporaryFile(suffix=".a") as f:
@@ -143,7 +143,7 @@ class ReadArMembersTest(unittest.TestCase):
         self.assertEqual([m[0] for m in members], ["a_very_long_object_file_name.o"])
 
 
-@verifies("tool_req__coverage_report_rlib_expansion")
+@verifies("tool_req__coverage_completeness")
 class ObjectHasCovmapTest(unittest.TestCase):
     def test_detects_the_section_by_name(self):
         self.assertTrue(reporter.object_has_covmap(COVMAP_OBJ))
@@ -157,7 +157,7 @@ class ObjectHasCovmapTest(unittest.TestCase):
         self.assertFalse(reporter.object_has_covmap(COVMAP_OBJ[:100]))  # section table cut off
 
 
-@verifies("tool_req__coverage_report_rlib_expansion", "tool_req__coverage_report_baseline_zero")
+@verifies("tool_req__coverage_completeness")
 class ExpandBaselineArchivesTest(unittest.TestCase):
     """llvm-cov gets only archive members that carry a coverage mapping."""
 
@@ -222,7 +222,7 @@ class ExpandBaselineArchivesTest(unittest.TestCase):
             self.assertEqual(expand_rlib_archives([str(binary)], Path(tmp) / "y"), [str(binary)])
 
 
-@verifies("tool_req__coverage_report_baseline_zero")
+@verifies("tool_req__coverage_completeness")
 class FilterLcovTest(unittest.TestCase):
     LCOV = "SF:src/foo.cpp\nDA:1,1\nLF:1\nLH:1\nend_of_record\nSF:src/bar.cpp\nDA:1,0\nLF:1\nLH:0\nend_of_record\n"
 
@@ -236,7 +236,7 @@ class FilterLcovTest(unittest.TestCase):
         self.assertIn("SF:/abs/prefix/src/foo.cpp", result)
 
 
-@verifies("tool_req__coverage_report_relative_paths")
+@verifies("tool_req__coverage_completeness")
 class MakeLcovPathsRelativeTest(unittest.TestCase):
     def test_workspace_paths_become_relative(self):
         lcov = "SF:/ws/root/src/foo.cpp\nDA:1,1\nend_of_record\n"
@@ -269,7 +269,7 @@ class MakeLcovPathsRelativeTest(unittest.TestCase):
         self.assertIn("DA:5,0\n", result)
 
 
-@verifies("tool_req__coverage_report_relative_paths")
+@verifies("tool_req__coverage_completeness")
 class MakeHtmlPathsRelativeTest(unittest.TestCase):
     def test_source_title_is_rewritten_and_hrefs_untouched(self):
         html = (
@@ -290,7 +290,7 @@ class MakeHtmlPathsRelativeTest(unittest.TestCase):
         _make_html_paths_relative(Path("/nonexistent/html_dir"), "/ws/root/")
 
 
-@verifies("tool_req__coverage_report_outputs")
+@verifies("tool_req__coverage_reports")
 class WriteEmptyOutputTest(unittest.TestCase):
     def test_produces_valid_empty_zip(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -401,7 +401,7 @@ def _fake_llvm_profdata(path: Path) -> Path:
     )
 
 
-@verifies("tool_req__coverage_report_merged_profile")
+@verifies("tool_req__coverage_hit_counts")
 class ReadReportsFileTest(unittest.TestCase):
     def test_blank_lines_dropped(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -410,7 +410,7 @@ class ReadReportsFileTest(unittest.TestCase):
             self.assertEqual(reporter.read_reports_file(f), ["a.zip", "b.zip"])
 
 
-@verifies("tool_req__coverage_report_merged_profile", derivation="error-guessing")
+@verifies("tool_req__coverage_hit_counts", derivation="error-guessing")
 class ExtractReportsTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -469,7 +469,7 @@ class ExtractReportsTest(unittest.TestCase):
         self.assertEqual(err.getvalue().count("WARNING: Skipping invalid report"), 3)
 
 
-@verifies("tool_req__coverage_report_merged_profile")
+@verifies("tool_req__coverage_hit_counts")
 class ResolveToolTest(unittest.TestCase):
     def test_preference_order(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -485,7 +485,7 @@ class ResolveToolTest(unittest.TestCase):
             self.assertIsNone(reporter.resolve_tool(None, "unknown", ""))
 
 
-@verifies("tool_req__coverage_report_outputs")
+@verifies("tool_req__coverage_reports")
 class FindCxxfiltTest(unittest.TestCase):
     def test_explicit_then_sibling_then_none(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -504,7 +504,7 @@ class FindCxxfiltTest(unittest.TestCase):
             self.assertEqual(reporter.find_cxxfilt(cov, rf, None), "")
 
 
-@verifies("tool_req__coverage_report_allowlist", "tool_req__coverage_report_missing_baseline")
+@verifies("tool_req__coverage_completeness", "tool_req__coverage_no_verdict")
 class LoadAllowlistAndBaselineTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -540,7 +540,7 @@ class LoadAllowlistAndBaselineTest(unittest.TestCase):
             reporter.load_baseline_objects(rf, "main/objects.txt")
 
 
-@verifies("tool_req__coverage_report_outputs", test_type="fault-injection", derivation="error-guessing")
+@verifies("tool_req__coverage_reports", test_type="fault-injection", derivation="error-guessing")
 class RunCommandTest(unittest.TestCase):
     def test_separate_stderr_keeps_stdout_clean(self):
         err = io.StringIO()
@@ -575,7 +575,7 @@ def _index(rows: list[tuple[str, str, str, str]], totals: tuple[str, str, str]) 
     return head + body + tot + "</table></body></html>"
 
 
-@verifies("tool_req__coverage_report_baseline_zero")
+@verifies("tool_req__coverage_completeness")
 class MergeBaselineHtmlTest(unittest.TestCase):
     """Baseline-only pages come from their own --empty-profile run and are spliced into the index."""
 
@@ -645,11 +645,7 @@ class MergeBaselineHtmlTest(unittest.TestCase):
         self.assertEqual(reporter._index_cell(0, 0), "<td class='column-entry-gray'><pre>- (0/0)</pre></td>")
 
 
-@verifies(
-    "tool_req__coverage_report_allowlist",
-    "tool_req__coverage_report_baseline_zero",
-    "tool_req__coverage_report_outputs",
-)
+@verifies("tool_req__coverage_completeness", "tool_req__coverage_reports")
 class LlvmCovInvocationsTest(unittest.TestCase):
     """The exact llvm-cov command lines, checked through the fake tool's log."""
 
@@ -758,12 +754,7 @@ class LlvmCovInvocationsTest(unittest.TestCase):
             self.assertIn(flag, argv)
 
 
-@verifies(
-    "tool_req__coverage_report_merged_profile",
-    "tool_req__coverage_report_allowlist",
-    "tool_req__coverage_report_relative_paths",
-    "tool_req__coverage_report_outputs",
-)
+@verifies("tool_req__coverage_hit_counts", "tool_req__coverage_completeness", "tool_req__coverage_reports")
 class ReporterMainTest(unittest.TestCase):
     """main() end to end with fake llvm tools and two per-test reports."""
 
@@ -946,7 +937,7 @@ class ReporterMainTest(unittest.TestCase):
             reporter.main(self._argv())
 
 
-@verifies("tool_req__coverage_scope_transitive", "tool_req__coverage_report_relative_paths")
+@verifies("tool_req__coverage_scope", "tool_req__coverage_completeness")
 class CanonicalPathTest(unittest.TestCase):
     """The reported name of a file: config prefix dropped, virtual path mapped to the declared header."""
 
@@ -962,6 +953,17 @@ class CanonicalPathTest(unittest.TestCase):
                 reporter.canonical_path(f"bazel-out/{cfg}/bin/src/_virtual_includes/v/api.h", self.MAP),
                 "src/v/include/api.h",
             )
+
+    def test_unmapped_virtual_path_keeps_its_config_free_form(self):
+        self.assertEqual(
+            reporter.canonical_path("bazel-out/k8-fastbuild/bin/src/_virtual_includes/u/y.h", self.MAP),
+            "src/_virtual_includes/u/y.h",
+        )
+
+
+@verifies("tool_req__coverage_warnings")
+class InstrumentationFilterWarningTest(unittest.TestCase):
+    """In-scope files without data whose directory is tested from a test/ subdirectory raise a warning."""
 
     def test_instrumentation_filter_suspects_flags_libraries_tested_from_a_test_subdirectory(self):
         # score/os tested from score/os/test (baselibs layout): no file of
@@ -993,14 +995,8 @@ class CanonicalPathTest(unittest.TestCase):
             self.assertEqual(reporter.warn_instrumentation_filter(selection, {"score/os/errno.cpp"}), [])
         self.assertEqual(err.getvalue(), "")
 
-    def test_unmapped_virtual_path_keeps_its_config_free_form(self):
-        self.assertEqual(
-            reporter.canonical_path("bazel-out/k8-fastbuild/bin/src/_virtual_includes/u/y.h", self.MAP),
-            "src/_virtual_includes/u/y.h",
-        )
 
-
-@verifies("tool_req__coverage_scope_transitive", "tool_req__coverage_report_relative_paths")
+@verifies("tool_req__coverage_scope", "tool_req__coverage_completeness")
 class ForeignVirtualIncludesTest(unittest.TestCase):
     """Virtual-include trees of targets outside the scope resolve to the declared in-scope file."""
 
@@ -1053,7 +1049,7 @@ class ForeignVirtualIncludesTest(unittest.TestCase):
         self.assertEqual((resolved, ambiguous), ({}, {}))
 
 
-@verifies("tool_req__coverage_report_allowlist")
+@verifies("tool_req__coverage_completeness")
 class ExclusionRegexTest(unittest.TestCase):
     """--ignore-filename-regex must hit exactly one compiled file."""
 
@@ -1078,7 +1074,7 @@ class ExclusionRegexTest(unittest.TestCase):
         self.assertFalse(self._matches(regex, "/proc/self/cwd/external/opensslX/crypto/x.h"))
 
 
-@verifies("tool_req__coverage_report_allowlist", "tool_req__coverage_report_baseline_zero")
+@verifies("tool_req__coverage_completeness")
 class SelectFilesTest(unittest.TestCase):
     """Which raw compiled files stay, which are suppressed, which come from the baseline only."""
 
@@ -1175,7 +1171,7 @@ class SelectFilesTest(unittest.TestCase):
         self.assertEqual(sel.unmapped, set())
 
 
-@verifies("tool_req__coverage_report_relative_paths", "tool_req__coverage_report_outputs")
+@verifies("tool_req__coverage_completeness", "tool_req__coverage_reports")
 class StageSourcesTest(unittest.TestCase):
     """In-scope sources are linked under their raw covmap path for llvm-cov to read."""
 
@@ -1236,7 +1232,7 @@ class StageSourcesTest(unittest.TestCase):
         self.assertEqual(reporter.stage_sources(stage, staged, self.runfiles, str(self.ws)), ["src/missing.cpp"])
 
 
-@verifies("tool_req__coverage_report_relative_paths", "tool_req__coverage_report_outputs")
+@verifies("tool_req__coverage_completeness", "tool_req__coverage_reports")
 class RelocateHtmlPagesTest(unittest.TestCase):
     """llvm-cov pages move from coverage/<abs source root>/<raw>.html to coverage/<canonical>.html."""
 
@@ -1320,7 +1316,7 @@ class RelocateHtmlPagesTest(unittest.TestCase):
             self.assertEqual(reporter.relocate_html_pages(Path(tmp), self.ROOT, {}), {})
 
 
-@verifies("tool_req__coverage_report_relative_paths")
+@verifies("tool_req__coverage_completeness")
 class PathMapAndSummaryTest(unittest.TestCase):
     """Loading the scope's path map and naming files consistently in the text summary."""
 
@@ -1357,7 +1353,7 @@ class PathMapAndSummaryTest(unittest.TestCase):
         self.assertEqual(lines[0], text.splitlines()[0])
 
 
-@verifies("tool_req__coverage_scope_transitive", "tool_req__coverage_report_relative_paths")
+@verifies("tool_req__coverage_scope", "tool_req__coverage_completeness")
 class ConfigPrefixTest(unittest.TestCase):
     """Generated virtual-includes headers carry a configuration-specific bazel-out prefix."""
 
@@ -1396,7 +1392,7 @@ class ConfigPrefixTest(unittest.TestCase):
             self.assertIn("<pre>src/_virtual_includes/v/x.h</pre>", page.read_text(encoding="utf-8"))
 
 
-@verifies("tool_req__coverage_report_baseline_zero", "tool_req__coverage_report_allowlist")
+@verifies("tool_req__coverage_completeness")
 class RedundantBaselineVariantsTest(unittest.TestCase):
     """A header covered by a test must not get a second 0 % row from the baseline archive."""
 

@@ -17,7 +17,7 @@ from pathlib import Path
 from _blackbox_support import run_bazel, verifies
 
 
-@verifies("tool_req__coverage_gate_threshold", "tool_req__coverage_gate_exit_codes")
+@verifies("tool_req__coverage_gate")
 def test_raw_llvm_gate_rejects_high_threshold(example_project_with_llvm_coverage: Path, tmp_path: Path) -> None:
     """The raw gate rejects the partly covered consumer at 100%."""
     result = run_bazel(

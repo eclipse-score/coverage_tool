@@ -126,7 +126,7 @@ def _branch_hit_counts(records: list[str], line: int, context: str) -> list[int]
     return [int(count) for count in counts]
 
 
-@verifies("tool_req__coverage_validation_ground_truth")
+@verifies("tool_req__coverage_hit_counts", "tool_req__coverage_completeness")
 @pytest.mark.parametrize("configuration", _CONFIGURATIONS, indirect=True)
 @pytest.mark.parametrize("check", _SCENARIO_CHECKS, ids=lambda check: check.test_id)
 def test_annotated_counter_matches_expected_hits(
@@ -158,7 +158,7 @@ def test_annotated_counter_matches_expected_hits(
     assert actual == check.expected_hits, f"{context}: expected {check.metric} == {check.expected_hits}, got {actual}"
 
 
-@verifies("tool_req__coverage_validation_ground_truth")
+@verifies("tool_req__coverage_hit_counts", "tool_req__coverage_completeness")
 @pytest.mark.parametrize("configuration", _CONFIGURATIONS, indirect=True)
 @pytest.mark.parametrize(
     "source,line", _BRANCH_LOCATIONS, ids=[f"{source}:{line}" for source, line in _BRANCH_LOCATIONS]
@@ -176,7 +176,7 @@ def test_complementary_tests_cover_both_branch_outcomes(
             assert 0 in counts, f"{context}: expected an uncovered branch in {counts}"
 
 
-@verifies("tool_req__coverage_report_allowlist")
+@verifies("tool_req__coverage_completeness")
 @pytest.mark.parametrize("configuration", _CONFIGURATIONS, indirect=True)
 def test_combined_report_contains_exactly_the_declared_scope(
     coverage_reports: ReportsByTestRun, configuration: str, request: pytest.FixtureRequest
@@ -226,7 +226,7 @@ def _assert_counter_summation(reports: ReportsByTestRun) -> None:
             assert actual == expected, f"{source} {counter}: expected merged hits {expected}, got {actual}"
 
 
-@verifies("tool_req__coverage_validation_ground_truth", "tool_req__coverage_report_merged_profile")
+@verifies("tool_req__coverage_hit_counts", "tool_req__coverage_completeness")
 @pytest.mark.parametrize(
     "configuration",
     [name for name, config in _CONFIGURATIONS.items() if config.backend == "llvm"],
@@ -237,7 +237,7 @@ def test_llvm_merged_profile_preserves_counter_sums(coverage_reports: ReportsByT
     _assert_counter_summation(coverage_reports)
 
 
-@verifies("tool_req__coverage_validation_ground_truth", "tool_req__coverage_gcov_merge")
+@verifies("tool_req__coverage_hit_counts", "tool_req__coverage_completeness")
 @pytest.mark.parametrize(
     "configuration",
     [name for name, config in _CONFIGURATIONS.items() if config.backend == "gcov"],

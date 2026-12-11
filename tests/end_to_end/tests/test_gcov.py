@@ -64,21 +64,21 @@ def _gcov_lcov(gcov_outputs: GcovOutputs) -> dict[str, list[str]]:
     return lcov_records((gcov_outputs.directory / "artifacts/coverage_report.dat").read_text(encoding="utf-8"))
 
 
-@verifies("tool_req__coverage_gate_exit_codes")
+@verifies("tool_req__coverage_gate")
 def test_gcov_gate_fails_at_high_threshold(gcov_outputs: GcovOutputs) -> None:
     """The high threshold yields an effective-coverage rejection."""
     assert "Effective coverage" in gcov_outputs.rejected_gate.stderr
     assert "below threshold 100%" in gcov_outputs.rejected_gate.stderr
 
 
-@verifies("tool_req__coverage_validation_ground_truth", "tool_req__coverage_artifacts")
+@verifies("tool_req__coverage_hit_counts", "tool_req__coverage_completeness", "tool_req__coverage_archive")
 def test_archived_gcov_matches_hand_derived_ground_truth(gcov_lcov: dict[str, list[str]]) -> None:
     """Compare all measured line and branch entries from the low-threshold run."""
     reference = Path(__file__).parent / "expected/expected_lcov_gcov.dat"
     assert gcov_lcov == lcov_records(reference.read_text(encoding="utf-8"))
 
 
-@verifies("tool_req__coverage_gcov_html", "tool_req__coverage_artifacts")
+@verifies("tool_req__coverage_reports", "tool_req__coverage_archive")
 def test_archived_gcov_index_links_to_source_pages(gcov_outputs: GcovOutputs) -> None:
     """The archived index opens source pages for tested and baseline sources."""
     html = gcov_outputs.directory / "artifacts/coverage_gcov"
@@ -97,14 +97,14 @@ def test_archived_gcov_index_links_to_source_pages(gcov_outputs: GcovOutputs) ->
         assert (html / link).is_file(), f"Broken source link: {link}"
 
 
-@verifies("tool_req__coverage_eff_gcovr")
+@verifies("tool_req__coverage_justifications")
 def test_gcov_justifications_raise_effective_coverage(gcov_outputs: GcovOutputs) -> None:
     """The marked uncovered line raises effective coverage for the gcovr report."""
     summary = (gcov_outputs.directory / "artifacts/justification_report/summary.txt").read_text(encoding="utf-8")
     assert summary_metric(summary, "Effective line coverage", "%") > summary_metric(summary, "Raw line coverage", "%")
 
 
-@verifies("tool_req__coverage_report_unmapped")
+@verifies("tool_req__coverage_completeness")
 def test_archived_gcov_unmapped_sources_are_classified(gcov_outputs: GcovOutputs) -> None:
     """The gcov archive lists all unmapped findings, including the Rust sources GCC cannot measure."""
     records = (gcov_outputs.directory / "artifacts/unmapped_files.txt").read_text(encoding="utf-8").splitlines()
@@ -112,7 +112,7 @@ def test_archived_gcov_unmapped_sources_are_classified(gcov_outputs: GcovOutputs
     assert sorted(records) == sorted(expected)
 
 
-@verifies("tool_req__coverage_summary_first")
+@verifies("tool_req__coverage_completeness")
 def test_gcov_summary_lists_sources_the_backend_cannot_measure(gcov_outputs: GcovOutputs) -> None:
     """Rust sources appear under the summary category for unsupported instrumentation."""
     summary = (gcov_outputs.directory / "summary.md").read_text(encoding="utf-8")
@@ -123,7 +123,7 @@ def test_gcov_summary_lists_sources_the_backend_cannot_measure(gcov_outputs: Gco
     assert "`rust/main.rs`" in section_body
 
 
-@verifies("tool_req__coverage_scope_platform")
+@verifies("tool_req__coverage_scope")
 @pytest.mark.parametrize(
     "selected, excluded",
     [("src/platform_target.cpp", "src/platform_host.cpp"), ("src/target_root.cpp", "src/host_root.cpp")],
@@ -135,7 +135,7 @@ def test_gcov_scope_uses_target_platform(gcov_lcov: dict[str, list[str]], select
     assert excluded not in gcov_lcov
 
 
-@verifies("tool_req__coverage_instrumentation_hint", "tool_req__coverage_gcov_baseline")
+@verifies("tool_req__coverage_warnings", "tool_req__coverage_completeness")
 def test_gcov_warns_when_instrumentation_misses_library(example_project: Path) -> None:
     """The guessed filter drops the cross-package library's counters and leaves its zero-hit baseline."""
     result = run_bazel(

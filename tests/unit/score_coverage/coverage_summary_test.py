@@ -56,7 +56,7 @@ def _write(tmp: str, name: str, content: str) -> Path:
     return p
 
 
-@verifies("tool_req__coverage_summary_first")
+@verifies("tool_req__coverage_totals")
 class ParseLcovTest(unittest.TestCase):
     def test_missing_file_returns_none(self):
         self.assertIsNone(parse_lcov(Path("/nonexistent/lcov.dat")))
@@ -104,7 +104,7 @@ class ParseLcovTest(unittest.TestCase):
         self.assertEqual(files[0].lines_found, 1)
 
 
-@verifies("tool_req__coverage_summary_first", derivation="boundary-values")
+@verifies("tool_req__coverage_totals", derivation="boundary-values")
 class MathHelpersTest(unittest.TestCase):
     def test_percent_zero_denominator_is_none(self):
         self.assertIsNone(percent(0, 0))
@@ -122,7 +122,7 @@ class MathHelpersTest(unittest.TestCase):
         self.assertEqual(directory_key("src/foo/bar/a.cpp"), "src/foo")
 
 
-@verifies("tool_req__coverage_summary_first")
+@verifies("tool_req__coverage_totals")
 class RollupTest(unittest.TestCase):
     def test_worst_directory_first(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -134,7 +134,7 @@ class RollupTest(unittest.TestCase):
         self.assertEqual(rows[1]["directory"], "src/foo")
 
 
-@verifies("tool_req__coverage_summary_first")
+@verifies("tool_req__coverage_totals", "tool_req__coverage_completeness")
 class RenderTest(unittest.TestCase):
     def _render(self, justification=None):
         with tempfile.TemporaryDirectory() as tmp:
@@ -223,7 +223,7 @@ class RenderTest(unittest.TestCase):
         self.assertIn("| Branches | — | — | — | — |", md)
 
 
-@verifies("tool_req__coverage_summary_first")
+@verifies("tool_req__coverage_totals")
 class JustificationReportTest(unittest.TestCase):
     def test_loads_summary_and_counts_applied(self):
         report = {
