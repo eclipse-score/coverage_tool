@@ -22,8 +22,8 @@
     }
   },
   "tests": {
-    "total": 423,
-    "linked_to_requirements": 423,
+    "total": 422,
+    "linked_to_requirements": 422,
     "linked_to_requirements_pct": 100.0,
     "broken_references": []
   },

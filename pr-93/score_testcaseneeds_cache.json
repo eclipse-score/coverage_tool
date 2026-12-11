@@ -1792,23 +1792,9 @@
     "FullyVerifies": null
   },
   {
-    "name": "ParseTest__test_function_start_and_hits",
-    "file": "tests/unit/score_coverage/cobertura_test.py",
-    "line": "54",
-    "result": "passed",
-    "repo_name": "local_repo",
-    "hash": "",
-    "url": "",
-    "TestType": "requirements-based",
-    "DerivationTechnique": "requirements-analysis",
-    "result_text": "",
-    "PartiallyVerifies": "tool_req__coverage_report_outputs",
-    "FullyVerifies": null
-  },
-  {
     "name": "ParseTest__test_negative_counts_are_clamped_and_stray_lines_ignored",
     "file": "tests/unit/score_coverage/cobertura_test.py",
-    "line": "57",
+    "line": "54",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -1850,7 +1836,7 @@
   {
     "name": "ConvertTest__test_branch_line_has_condition_coverage",
     "file": "tests/unit/score_coverage/cobertura_test.py",
-    "line": "81",
+    "line": "78",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -1864,7 +1850,7 @@
   {
     "name": "ConvertTest__test_branch_without_line_record_counts_as_executed_line",
     "file": "tests/unit/score_coverage/cobertura_test.py",
-    "line": "120",
+    "line": "115",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -1878,7 +1864,7 @@
   {
     "name": "ConvertTest__test_empty_input_gives_empty_report",
     "file": "tests/unit/score_coverage/cobertura_test.py",
-    "line": "130",
+    "line": "124",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -1890,9 +1876,9 @@
     "FullyVerifies": null
   },
   {
-    "name": "ConvertTest__test_methods",
+    "name": "ConvertTest__test_functions_give_no_methods",
     "file": "tests/unit/score_coverage/cobertura_test.py",
-    "line": "87",
+    "line": "84",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -1906,7 +1892,7 @@
   {
     "name": "ConvertTest__test_one_package_per_directory_one_class_per_file",
     "file": "tests/unit/score_coverage/cobertura_test.py",
-    "line": "73",
+    "line": "70",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -1920,7 +1906,7 @@
   {
     "name": "ConvertTest__test_output_is_reproducible",
     "file": "tests/unit/score_coverage/cobertura_test.py",
-    "line": "135",
+    "line": "129",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -1934,7 +1920,7 @@
   {
     "name": "ConvertTest__test_required_attributes_of_the_dtd_are_present",
     "file": "tests/unit/score_coverage/cobertura_test.py",
-    "line": "93",
+    "line": "89",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -1948,7 +1934,7 @@
   {
     "name": "ConvertTest__test_totals",
     "file": "tests/unit/score_coverage/cobertura_test.py",
-    "line": "64",
+    "line": "61",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -1962,7 +1948,7 @@
   {
     "name": "WriteTest__test_write_creates_parent_directory",
     "file": "tests/unit/score_coverage/cobertura_test.py",
-    "line": "146",
+    "line": "140",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
