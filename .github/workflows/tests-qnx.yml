@@ -25,31 +25,26 @@ on:
     types: [checks_requested]
   workflow_dispatch:
 
+# A new PR revision cancels pending approval or execution of the previous one.
+# Each PR event has its own group so the skipped event cannot cancel the other.
+# Other runs never cancel a running one; a newer run on the same branch
+# replaces a pending one, so cache warm-ups build on each other.
 concurrency:
-  # Group runs for each PR event separately so a skipped job cannot cancel
-  # the job testing the revision. Give each non-PR run its own group.
-  group: qnx-tests-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  group: qnx-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_target' }}
 
 permissions:
   contents: read
 
 jobs:
-  qnx_end_to_end_tests:
-    # The upstream repository supplies the QNX credentials and approval environment.
-    # Pushes, merge groups and manual runs test their event revision.
-    # For PRs, both events can fire. Use pull_request for the internal merge
-    # revision and pull_request_target for the fork head with approval.
-    # The shared workflow rejects a fork on pull_request with an error and
-    # would also run an internal PR on pull_request_target against its head.
-    if: |-
-      github.repository == 'eclipse-score/coverage_tool' && (
-        !github.event.pull_request ||
-        (github.event_name == 'pull_request' &&
-         github.event.pull_request.head.repo.full_name == github.repository) ||
-        (github.event_name == 'pull_request_target' &&
-         github.event.pull_request.head.repo.full_name != github.repository)
-      )
+  qnx:
+    name: QNX end-to-end tests
+    # Internal PRs run on pull_request. Fork PRs need approval and PRs opened by
+    # Dependabot receive no Actions secrets on pull_request, so both run on
+    # pull_request_target. The other PR event skips this job.
+    if: >-
+      !github.event.pull_request || (github.event_name == 'pull_request_target') == (github.event.pull_request.head.repo.full_name != github.repository ||
+       github.event.pull_request.user.login == 'dependabot[bot]')
     permissions:
       contents: read
       # Allows bazel.yml to prune replaced cache generations once it supports this.
@@ -70,4 +65,33 @@ jobs:
       qnx-license: ${{ secrets.SCORE_QNX_LICENSE }}
       qnx-user: ${{ secrets.SCORE_QNX_USER }}
       qnx-password: ${{ secrets.SCORE_QNX_PASSWORD }}
+      # For SDP release downloads from eclipse-score/qnx_sdp_pkg.
       github-token: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
+
+  qnx-mergeable:
+    name: QNX mergeable
+    needs: [qnx]
+    # Repeats the qnx condition, so the collector is skipped together with it.
+    # always() lets it report failures and cancellations.
+    if: >-
+      always() && ( !github.event.pull_request || (github.event_name == 'pull_request_target') == (github.event.pull_request.head.repo.full_name != github.repository ||
+       github.event.pull_request.user.login == 'dependabot[bot]'))
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 5
+    steps:
+      - name: Check job results
+        env:
+          # These jobs must succeed.
+          REQUIRED: >-
+            qnx=${{ needs.qnx.result }}
+        run: |
+          set -euo pipefail
+          status=0
+          for job in ${REQUIRED}; do
+            if [[ "${job#*=}" != "success" ]]; then
+              echo "::error::${job%%=*} must succeed, but its result is ${job#*=}."
+              status=1
+            fi
+          done
+          exit "${status}"
