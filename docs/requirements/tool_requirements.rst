@@ -23,6 +23,11 @@ supported backend: LLVM for C++ and Rust, gcov for C++. The
 :doc:`architecture <../architecture/index>` describes the implementation, the
 :doc:`user manual <../manual/user_manual>` the interface.
 
+Each requirement states a guarantee needed by an intended use, rather than a
+complete specification of the interface or the steps used to produce an
+output. The verification report links test cases to the guarantees they
+exercise; individual examples do not define additional requirements.
+
 .. needtable:: Tool requirements overview
    :types: tool_req
    :columns: id;title;implemented
@@ -65,26 +70,30 @@ workaround.
        `#97 <https://github.com/eclipse-score/coverage_tool/issues/97>`_
    * - :need:`tool_req__coverage_totals`
      - Effective totals can omit untested files or read function totals as
-       line totals. Rounding down can lose one hundredth. The LLVM HTML
-       report and the markdown summary round to the nearest hundredth. The
+       line totals. Floating-point arithmetic can lower a total by one
+       hundredth. The LLVM HTML report and the markdown summary can round
+       totals up. The
        raw totals sum llvm-cov's ``LF``/``LH`` records, which can disagree
-       with the file's line records.
+       with the file's line records. Template instantiations can therefore
+       lower the line total even when the source lines were executed.
      - `#14 <https://github.com/eclipse-score/coverage_tool/issues/14>`_,
        `#95 <https://github.com/eclipse-score/coverage_tool/issues/95>`_,
        `#98 <https://github.com/eclipse-score/coverage_tool/issues/98>`_,
-       `#112 <https://github.com/eclipse-score/coverage_tool/issues/112>`_
+       `#112 <https://github.com/eclipse-score/coverage_tool/issues/112>`_,
+       `#8 <https://github.com/eclipse-score/coverage_tool/issues/8>`_
    * - :need:`tool_req__coverage_no_verdict`
      - Missing or unparseable effective totals, malformed justification YAML
        and a boolean line selector do not reliably end without a verdict. A
        failing ``gcov`` call only drops the file with a warning; LLVM skips
        an invalid per-test report. The raw path does not check the LCOV
        totals against the line records; the effective path does not require
-       the LCOV data.
+       the LCOV data. A scope analysed for the host can be used in a run
+       targeting another platform without rejecting the mismatch.
      - `#15 <https://github.com/eclipse-score/coverage_tool/issues/15>`_,
        `#16 <https://github.com/eclipse-score/coverage_tool/issues/16>`_,
        `#99 <https://github.com/eclipse-score/coverage_tool/issues/99>`_,
        `#100 <https://github.com/eclipse-score/coverage_tool/issues/100>`_,
-       `#112 <https://github.com/eclipse-score/coverage_tool/issues/112>`_
+       `#112 <https://github.com/eclipse-score/coverage_tool/issues/112>`_; known problem
    * - :need:`tool_req__coverage_archive`
      - The archive takes every ``test.xml`` below the test-logs directory,
        including results of earlier runs that Bazel kept. A test-logs
@@ -107,6 +116,12 @@ workaround.
        without a warning.
      - `#114 <https://github.com/eclipse-score/coverage_tool/issues/114>`_
 
+The gcov backend also counts compiler-generated exception edges as branch
+directions (`#91 <https://github.com/eclipse-score/coverage_tool/issues/91>`_).
+The requirements above do not specify whether branch directions include
+these edges. Whether to exclude them from the metric is an open question;
+their inclusion alone does not establish a violation of the current wording.
+
 .. tool_req:: Coverage scope
    :id: tool_req__coverage_scope
    :version: 1
@@ -114,12 +129,16 @@ workaround.
    :safety: ASIL_B
    :satisfies: gd_req__verification_reporting
 
-   The coverage scope shall consist of exactly the checked-in source files
-   that the declared targets and their transitive workspace dependencies
-   list, including files they list from another repository, following the
-   dependency and source attributes the user manual names, as built for the
-   platform declared for the scope, or for the host platform if the scope
-   declares none.
+   For the scope's platform, the coverage scope shall contain exactly the
+   checked-in sources declared by the scope targets and the in-workspace
+   targets transitively reached through ``deps``, ``implementation_deps``,
+   ``exported_deps``, ``components`` and ``implementation``. Sources are the
+   files in ``srcs`` and ``hdrs`` of targets providing C++ compilation
+   information and the crate sources of ``rust_binary`` targets, including
+   files these workspace targets explicitly declare from another repository.
+   Generated files and files belonging only to external targets shall be
+   excluded. If no platform is declared for the scope, the host platform
+   shall be used.
 
 .. tool_req:: Complete coverage data
    :id: tool_req__coverage_completeness
@@ -169,7 +188,8 @@ workaround.
    The raw line and branch coverage totals shall be the share of executed
    lines and branch directions among all lines and branch directions in the
    coverage data. The effective totals shall additionally count the justified
-   ones. Totals shall be stated with two decimals, rounded down.
+   ones. A displayed total shall not exceed the corresponding unrounded
+   coverage.
 
 .. tool_req:: No verdict without a valid run
    :id: tool_req__coverage_no_verdict
@@ -178,13 +198,15 @@ workaround.
    :safety: ASIL_B
    :satisfies: gd_req__verification_reporting
 
-   The tool shall reach a verdict only when every step of the run succeeded
-   and every input is valid. It shall end without a verdict when coverage
-   data is missing or inconsistent, a tool of the selected backend is missing
-   or fails, or the justification file is invalid or a justification for the
-   platform of the run names a file that does not exist. A failing collection
-   or report step shall fail the Bazel invocation; the gate command shall
-   exit with status 2.
+   The tool shall reach a verdict only when the inputs and results needed for
+   that verdict are valid and consistent and every required step succeeded.
+   Coverage data needed for the verdict shall be present and consistent; the
+   threshold shall be a number from 0 to 100; and applicable justifications
+   shall be valid and refer to existing files. The scope shall match the run's
+   target platform, and the tools producing and processing the coverage data
+   shall be compatible. A violation of these conditions shall prevent a verdict.
+   A failing collection or report step shall fail the Bazel invocation; the
+   gate command shall exit with status 2.
 
 .. tool_req:: Archive
    :id: tool_req__coverage_archive

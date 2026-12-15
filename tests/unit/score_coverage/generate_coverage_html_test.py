@@ -92,6 +92,9 @@ class ParseThresholdTest(unittest.TestCase):
         self.assertEqual(gch.parse_threshold("0"), 0.0)
         self.assertEqual(gch.parse_threshold("100"), 100.0)
 
+
+@verifies("tool_req__coverage_no_verdict", derivation="boundary-values")
+class InvalidThresholdTest(unittest.TestCase):
     def test_garbage_is_an_error_not_a_permissive_gate(self):
         for bad in ["abc", "85%", "1e999", "nan", "-1", "100.01", "inf"]:
             with self.subTest(bad=bad), self.assertRaises(gch.GenerateError):

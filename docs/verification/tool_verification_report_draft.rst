@@ -120,8 +120,7 @@ tool requirements. Uncertain detection counts as insufficient.
       :violates:
          tool_req__coverage_hit_counts,
          tool_req__coverage_justifications,
-         tool_req__coverage_reports,
-         tool_req__coverage_warnings
+         tool_req__coverage_reports
 
       The HTML or LCOV report shows a line or branch direction as unexecuted
       although a test executed it, or the HTML report does not mark it as
@@ -206,7 +205,11 @@ tool requirements. Uncertain detection counts as insufficient.
 
    Line coverage is not statement coverage: a line counts as executed
    when any code on it ran. Branch coverage shows the untaken path of a
-   condition on such a line.
+   condition on such a line. Whether the qualification also requires
+   compiler-generated exception edges to be counted as branches is not yet
+   decided; until then the branch metric and the treatment of
+   `issue #91 <https://github.com/eclipse-score/coverage_tool/issues/91>`_
+   remain open for the qualification.
 
    .. potential_tool_malfunction:: Unexecuted code is shown as executed
       :id: potential_tool_malfunction__coverage__hits
@@ -305,7 +308,7 @@ tool requirements. Uncertain detection counts as insufficient.
       :safety_affected: YES
       :detection_sufficient: NO
       :violates:
-         tool_req__coverage_scope,
+         tool_req__coverage_no_verdict,
          tool_req__coverage_archive
 
       Some or all of the archived coverage data, justification report and
@@ -377,8 +380,7 @@ tool requirements. Uncertain detection counts as insufficient.
       :violates:
          tool_req__coverage_hit_counts,
          tool_req__coverage_justifications,
-         tool_req__coverage_totals,
-         tool_req__coverage_warnings
+         tool_req__coverage_totals
 
       The archived reports show an executed or justified location as a gap,
       or state a coverage total lower than tests and applicable
