@@ -2284,49 +2284,49 @@
   {
     "name": "ParseArgsTest__test_all_flags",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "208",
+    "line": "209",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
     "url": "",
-    "TestType": "requirements-based",
-    "DerivationTechnique": "requirements-analysis",
+    "TestType": "interface-test",
+    "DerivationTechnique": "design-analysis",
     "result_text": "",
-    "PartiallyVerifies": "tool_req__coverage_archive",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
     "name": "ParseArgsTest__test_defaults",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "198",
+    "line": "197",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
     "url": "",
-    "TestType": "requirements-based",
-    "DerivationTechnique": "requirements-analysis",
+    "TestType": "interface-test",
+    "DerivationTechnique": "design-analysis",
     "result_text": "",
-    "PartiallyVerifies": "tool_req__coverage_archive",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
     "name": "ParseArgsTest__test_unknown_platform_rejected",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "231",
+    "line": "234",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
     "url": "",
-    "TestType": "requirements-based",
-    "DerivationTechnique": "requirements-analysis",
+    "TestType": "interface-test",
+    "DerivationTechnique": "design-analysis",
     "result_text": "",
-    "PartiallyVerifies": "tool_req__coverage_archive",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {
     "name": "RunWithoutYamlTest__test_archive_dir_layout",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "331",
+    "line": "336",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2340,7 +2340,7 @@
   {
     "name": "RunWithoutYamlTest__test_archive_is_still_produced_when_gate_fails",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "354",
+    "line": "359",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2354,7 +2354,7 @@
   {
     "name": "RunWithoutYamlTest__test_archive_zip_layout",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "344",
+    "line": "349",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2368,7 +2368,7 @@
   {
     "name": "RunWithoutYamlTest__test_custom_output_dir_and_platform_default",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "267",
+    "line": "272",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2382,7 +2382,7 @@
   {
     "name": "RunWithoutYamlTest__test_explicit_summary_md_wins_over_step_summary",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "296",
+    "line": "301",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2396,7 +2396,7 @@
   {
     "name": "RunWithoutYamlTest__test_gate_fails_at_default_threshold",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "251",
+    "line": "256",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2410,7 +2410,7 @@
   {
     "name": "RunWithoutYamlTest__test_gate_fails_exactly_below_threshold",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "256",
+    "line": "261",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2424,7 +2424,7 @@
   {
     "name": "RunWithoutYamlTest__test_gate_passes_at_low_threshold_and_writes_html",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "245",
+    "line": "250",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2438,7 +2438,7 @@
   {
     "name": "RunWithoutYamlTest__test_github_step_summary_is_appended_not_overwritten",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "287",
+    "line": "292",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2452,7 +2452,7 @@
   {
     "name": "RunWithoutYamlTest__test_invalid_threshold_is_an_error_before_any_output",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "262",
+    "line": "267",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2466,7 +2466,7 @@
   {
     "name": "RunWithoutYamlTest__test_missing_testlogs_when_archiving_is_an_error",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "359",
+    "line": "364",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2480,7 +2480,7 @@
   {
     "name": "RunWithoutYamlTest__test_missing_unmapped_list_is_tolerated",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "322",
+    "line": "327",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2494,7 +2494,7 @@
   {
     "name": "RunWithoutYamlTest__test_stale_output_dir_is_replaced",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "275",
+    "line": "280",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2508,7 +2508,7 @@
   {
     "name": "RunWithoutYamlTest__test_summary_md_is_written_even_when_gate_fails",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "280",
+    "line": "285",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2522,7 +2522,7 @@
   {
     "name": "RunWithoutYamlTest__test_unmapped_files_are_reported_summarised_and_archived",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "302",
+    "line": "307",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2536,7 +2536,7 @@
   {
     "name": "RunInputValidationTest__test_lcov_with_no_instrumented_lines_yields_no_verdict",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "389",
+    "line": "394",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2550,7 +2550,7 @@
   {
     "name": "RunInputValidationTest__test_missing_report",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "375",
+    "line": "380",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2564,7 +2564,7 @@
   {
     "name": "RunInputValidationTest__test_report_is_not_a_zip",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "379",
+    "line": "384",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2578,7 +2578,7 @@
   {
     "name": "RunInputValidationTest__test_zip_without_html_report",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "384",
+    "line": "389",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2592,7 +2592,7 @@
   {
     "name": "RunWithYamlTest__test_archive_includes_justification_report",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "486",
+    "line": "491",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2606,7 +2606,7 @@
   {
     "name": "RunWithYamlTest__test_gates_on_effective_coverage",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "441",
+    "line": "446",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2620,7 +2620,7 @@
   {
     "name": "RunWithYamlTest__test_justify_failure_is_an_error_not_a_verdict",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "466",
+    "line": "471",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2634,7 +2634,7 @@
   {
     "name": "RunWithYamlTest__test_missing_summary_is_an_error",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "473",
+    "line": "478",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2648,7 +2648,7 @@
   {
     "name": "RunWithYamlTest__test_missing_yaml_is_an_error",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "460",
+    "line": "465",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2662,7 +2662,7 @@
   {
     "name": "RunWithYamlTest__test_tools_receive_workspace_relative_inputs",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "449",
+    "line": "454",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2676,7 +2676,7 @@
   {
     "name": "MainTest__test_end_to_end_exit_codes",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "505",
+    "line": "510",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2690,7 +2690,7 @@
   {
     "name": "MainTest__test_generate_error_maps_to_exit_error",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "499",
+    "line": "504",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -2704,7 +2704,7 @@
   {
     "name": "MainTest__test_requires_build_workspace_directory",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "495",
+    "line": "500",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -3874,7 +3874,7 @@
     "TestType": "interface-test",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "tool_req__coverage_gate",
+    "PartiallyVerifies": "tool_req__coverage_no_verdict",
     "FullyVerifies": null
   },
   {
@@ -4336,7 +4336,7 @@
     "TestType": "interface-test",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "tool_req__coverage_totals, tool_req__coverage_completeness",
+    "PartiallyVerifies": "tool_req__coverage_completeness",
     "FullyVerifies": null
   },
   {
@@ -4362,9 +4362,9 @@
     "hash": "",
     "url": "",
     "TestType": "interface-test",
-    "DerivationTechnique": "requirements-analysis",
+    "DerivationTechnique": "design-analysis",
     "result_text": "",
-    "PartiallyVerifies": "tool_req__coverage_totals",
+    "PartiallyVerifies": null,
     "FullyVerifies": null
   },
   {

@@ -401,33 +401,9 @@
           "url": ""
         },
         {
-          "name": "test_markdown_summary_contains_coverage_and_source_categories",
-          "file": "tests/end_to_end/tests/test_summary.py",
-          "line": 25,
-          "need": "tool_req__coverage_totals",
-          "verify_type": "partially",
-          "result": "passed",
-          "result_text": "",
-          "repo_name": "local_repo",
-          "hash": "",
-          "url": ""
-        },
-        {
           "name": "test_markdown_summary_and_zip_are_written_when_gate_fails",
           "file": "tests/end_to_end/tests/test_summary.py",
           "line": 65,
-          "need": "tool_req__coverage_totals",
-          "verify_type": "partially",
-          "result": "passed",
-          "result_text": "",
-          "repo_name": "local_repo",
-          "hash": "",
-          "url": ""
-        },
-        {
-          "name": "test_github_step_summary_appends_without_explicit_flag",
-          "file": "tests/end_to_end/tests/test_summary.py",
-          "line": 89,
           "need": "tool_req__coverage_totals",
           "verify_type": "partially",
           "result": "passed",
@@ -6047,7 +6023,7 @@
         {
           "name": "RunInputValidationTest__test_lcov_with_no_instrumented_lines_yields_no_verdict",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 389,
+          "line": 394,
           "need": "tool_req__coverage_no_verdict",
           "verify_type": "partially",
           "result": "passed",
@@ -6059,7 +6035,7 @@
         {
           "name": "RunInputValidationTest__test_missing_report",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 375,
+          "line": 380,
           "need": "tool_req__coverage_no_verdict",
           "verify_type": "partially",
           "result": "passed",
@@ -6071,7 +6047,7 @@
         {
           "name": "RunInputValidationTest__test_report_is_not_a_zip",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 379,
+          "line": 384,
           "need": "tool_req__coverage_no_verdict",
           "verify_type": "partially",
           "result": "passed",
@@ -6083,7 +6059,7 @@
         {
           "name": "RunInputValidationTest__test_zip_without_html_report",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 384,
+          "line": 389,
           "need": "tool_req__coverage_no_verdict",
           "verify_type": "partially",
           "result": "passed",
@@ -6095,7 +6071,7 @@
         {
           "name": "RunWithYamlTest__test_archive_includes_justification_report",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 486,
+          "line": 491,
           "need": "tool_req__coverage_no_verdict",
           "verify_type": "partially",
           "result": "passed",
@@ -6107,7 +6083,7 @@
         {
           "name": "RunWithYamlTest__test_gates_on_effective_coverage",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 441,
+          "line": 446,
           "need": "tool_req__coverage_no_verdict",
           "verify_type": "partially",
           "result": "passed",
@@ -6119,7 +6095,7 @@
         {
           "name": "RunWithYamlTest__test_justify_failure_is_an_error_not_a_verdict",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 466,
+          "line": 471,
           "need": "tool_req__coverage_no_verdict",
           "verify_type": "partially",
           "result": "passed",
@@ -6131,7 +6107,7 @@
         {
           "name": "RunWithYamlTest__test_missing_summary_is_an_error",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 473,
+          "line": 478,
           "need": "tool_req__coverage_no_verdict",
           "verify_type": "partially",
           "result": "passed",
@@ -6143,7 +6119,7 @@
         {
           "name": "RunWithYamlTest__test_missing_yaml_is_an_error",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 460,
+          "line": 465,
           "need": "tool_req__coverage_no_verdict",
           "verify_type": "partially",
           "result": "passed",
@@ -6155,7 +6131,7 @@
         {
           "name": "RunWithYamlTest__test_tools_receive_workspace_relative_inputs",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 449,
+          "line": 454,
           "need": "tool_req__coverage_no_verdict",
           "verify_type": "partially",
           "result": "passed",
@@ -6559,6 +6535,18 @@
           "repo_name": "local_repo",
           "hash": "",
           "url": ""
+        },
+        {
+          "name": "test_invalid_threshold_returns_no_verdict",
+          "file": "tests/end_to_end/tests/test_cli.py",
+          "line": 56,
+          "need": "tool_req__coverage_no_verdict",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
         }
       ]
     }
@@ -6947,7 +6935,7 @@
         {
           "name": "RunWithoutYamlTest__test_archive_dir_layout",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 331,
+          "line": 336,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -6959,7 +6947,7 @@
         {
           "name": "RunWithoutYamlTest__test_archive_is_still_produced_when_gate_fails",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 354,
+          "line": 359,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -6971,7 +6959,7 @@
         {
           "name": "RunWithoutYamlTest__test_archive_zip_layout",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 344,
+          "line": 349,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -6983,7 +6971,7 @@
         {
           "name": "RunWithoutYamlTest__test_custom_output_dir_and_platform_default",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 267,
+          "line": 272,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -6995,7 +6983,7 @@
         {
           "name": "RunWithoutYamlTest__test_explicit_summary_md_wins_over_step_summary",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 296,
+          "line": 301,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7007,7 +6995,7 @@
         {
           "name": "RunWithoutYamlTest__test_gate_fails_at_default_threshold",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 251,
+          "line": 256,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7019,7 +7007,7 @@
         {
           "name": "RunWithoutYamlTest__test_gate_fails_exactly_below_threshold",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 256,
+          "line": 261,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7031,7 +7019,7 @@
         {
           "name": "RunWithoutYamlTest__test_gate_passes_at_low_threshold_and_writes_html",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 245,
+          "line": 250,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7043,7 +7031,7 @@
         {
           "name": "RunWithoutYamlTest__test_github_step_summary_is_appended_not_overwritten",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 287,
+          "line": 292,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7055,7 +7043,7 @@
         {
           "name": "RunWithoutYamlTest__test_invalid_threshold_is_an_error_before_any_output",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 262,
+          "line": 267,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7067,7 +7055,7 @@
         {
           "name": "RunWithoutYamlTest__test_missing_testlogs_when_archiving_is_an_error",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 359,
+          "line": 364,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7079,7 +7067,7 @@
         {
           "name": "RunWithoutYamlTest__test_missing_unmapped_list_is_tolerated",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 322,
+          "line": 327,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7091,7 +7079,7 @@
         {
           "name": "RunWithoutYamlTest__test_stale_output_dir_is_replaced",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 275,
+          "line": 280,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7103,7 +7091,7 @@
         {
           "name": "RunWithoutYamlTest__test_summary_md_is_written_even_when_gate_fails",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 280,
+          "line": 285,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7115,7 +7103,7 @@
         {
           "name": "RunWithoutYamlTest__test_unmapped_files_are_reported_summarised_and_archived",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 302,
+          "line": 307,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7127,7 +7115,7 @@
         {
           "name": "RunWithYamlTest__test_archive_includes_justification_report",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 486,
+          "line": 491,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7139,7 +7127,7 @@
         {
           "name": "RunWithYamlTest__test_gates_on_effective_coverage",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 441,
+          "line": 446,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7151,7 +7139,7 @@
         {
           "name": "RunWithYamlTest__test_justify_failure_is_an_error_not_a_verdict",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 466,
+          "line": 471,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7163,7 +7151,7 @@
         {
           "name": "RunWithYamlTest__test_missing_summary_is_an_error",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 473,
+          "line": 478,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7175,7 +7163,7 @@
         {
           "name": "RunWithYamlTest__test_missing_yaml_is_an_error",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 460,
+          "line": 465,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7187,7 +7175,7 @@
         {
           "name": "RunWithYamlTest__test_tools_receive_workspace_relative_inputs",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 449,
+          "line": 454,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7199,7 +7187,7 @@
         {
           "name": "MainTest__test_end_to_end_exit_codes",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 505,
+          "line": 510,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7211,7 +7199,7 @@
         {
           "name": "MainTest__test_generate_error_maps_to_exit_error",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 499,
+          "line": 504,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7223,7 +7211,7 @@
         {
           "name": "MainTest__test_requires_build_workspace_directory",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 495,
+          "line": 500,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7236,18 +7224,6 @@
           "name": "test_corrupt_report_returns_no_verdict",
           "file": "tests/end_to_end/tests/test_cli.py",
           "line": 44,
-          "need": "tool_req__coverage_gate",
-          "verify_type": "partially",
-          "result": "passed",
-          "result_text": "",
-          "repo_name": "local_repo",
-          "hash": "",
-          "url": ""
-        },
-        {
-          "name": "test_invalid_threshold_returns_no_verdict",
-          "file": "tests/end_to_end/tests/test_cli.py",
-          "line": 56,
           "need": "tool_req__coverage_gate",
           "verify_type": "partially",
           "result": "passed",
@@ -7325,45 +7301,9 @@
       "CodeLinks": [],
       "TestLinks": [
         {
-          "name": "ParseArgsTest__test_all_flags",
-          "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 208,
-          "need": "tool_req__coverage_archive",
-          "verify_type": "partially",
-          "result": "passed",
-          "result_text": "",
-          "repo_name": "local_repo",
-          "hash": "",
-          "url": ""
-        },
-        {
-          "name": "ParseArgsTest__test_defaults",
-          "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 198,
-          "need": "tool_req__coverage_archive",
-          "verify_type": "partially",
-          "result": "passed",
-          "result_text": "",
-          "repo_name": "local_repo",
-          "hash": "",
-          "url": ""
-        },
-        {
-          "name": "ParseArgsTest__test_unknown_platform_rejected",
-          "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 231,
-          "need": "tool_req__coverage_archive",
-          "verify_type": "partially",
-          "result": "passed",
-          "result_text": "",
-          "repo_name": "local_repo",
-          "hash": "",
-          "url": ""
-        },
-        {
           "name": "RunWithoutYamlTest__test_archive_dir_layout",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 331,
+          "line": 336,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7375,7 +7315,7 @@
         {
           "name": "RunWithoutYamlTest__test_archive_is_still_produced_when_gate_fails",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 354,
+          "line": 359,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7387,7 +7327,7 @@
         {
           "name": "RunWithoutYamlTest__test_archive_zip_layout",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 344,
+          "line": 349,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7399,7 +7339,7 @@
         {
           "name": "RunWithoutYamlTest__test_custom_output_dir_and_platform_default",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 267,
+          "line": 272,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7411,7 +7351,7 @@
         {
           "name": "RunWithoutYamlTest__test_explicit_summary_md_wins_over_step_summary",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 296,
+          "line": 301,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7423,7 +7363,7 @@
         {
           "name": "RunWithoutYamlTest__test_gate_fails_at_default_threshold",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 251,
+          "line": 256,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7435,7 +7375,7 @@
         {
           "name": "RunWithoutYamlTest__test_gate_fails_exactly_below_threshold",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 256,
+          "line": 261,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7447,7 +7387,7 @@
         {
           "name": "RunWithoutYamlTest__test_gate_passes_at_low_threshold_and_writes_html",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 245,
+          "line": 250,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7459,7 +7399,7 @@
         {
           "name": "RunWithoutYamlTest__test_github_step_summary_is_appended_not_overwritten",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 287,
+          "line": 292,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7471,7 +7411,7 @@
         {
           "name": "RunWithoutYamlTest__test_invalid_threshold_is_an_error_before_any_output",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 262,
+          "line": 267,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7483,7 +7423,7 @@
         {
           "name": "RunWithoutYamlTest__test_missing_testlogs_when_archiving_is_an_error",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 359,
+          "line": 364,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7495,7 +7435,7 @@
         {
           "name": "RunWithoutYamlTest__test_missing_unmapped_list_is_tolerated",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 322,
+          "line": 327,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7507,7 +7447,7 @@
         {
           "name": "RunWithoutYamlTest__test_stale_output_dir_is_replaced",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 275,
+          "line": 280,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7519,7 +7459,7 @@
         {
           "name": "RunWithoutYamlTest__test_summary_md_is_written_even_when_gate_fails",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 280,
+          "line": 285,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7531,7 +7471,7 @@
         {
           "name": "RunWithoutYamlTest__test_unmapped_files_are_reported_summarised_and_archived",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 302,
+          "line": 307,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7543,7 +7483,7 @@
         {
           "name": "RunWithYamlTest__test_archive_includes_justification_report",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 486,
+          "line": 491,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7555,7 +7495,7 @@
         {
           "name": "RunWithYamlTest__test_gates_on_effective_coverage",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 441,
+          "line": 446,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7567,7 +7507,7 @@
         {
           "name": "RunWithYamlTest__test_justify_failure_is_an_error_not_a_verdict",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 466,
+          "line": 471,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7579,7 +7519,7 @@
         {
           "name": "RunWithYamlTest__test_missing_summary_is_an_error",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 473,
+          "line": 478,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7591,7 +7531,7 @@
         {
           "name": "RunWithYamlTest__test_missing_yaml_is_an_error",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 460,
+          "line": 465,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
@@ -7603,7 +7543,7 @@
         {
           "name": "RunWithYamlTest__test_tools_receive_workspace_relative_inputs",
           "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-          "line": 449,
+          "line": 454,
           "need": "tool_req__coverage_archive",
           "verify_type": "partially",
           "result": "passed",
