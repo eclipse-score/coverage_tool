@@ -386,7 +386,8 @@ its branch layout is ambiguous: translation units of the scope disagree on
 which branch is the exception edge (a header inlined under different
 conditions), or the data holds a branch no translation unit of the scope
 reports. The reporter logs how many branches it removed and how many lines
-it left as reported.
+it left as reported. It does not recognise every ambiguous header line, see
+:doc:`known_problems`.
 
 Step 5 (optional): justifications
 ---------------------------------
