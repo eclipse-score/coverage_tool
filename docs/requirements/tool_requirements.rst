@@ -33,11 +33,13 @@ exercise; individual examples do not define additional requirements.
    :columns: id;title;implemented
    :style: table
 
-Known deviations
-----------------
+Known deviations and open questions
+-----------------------------------
 
 A requirement is marked ``PARTIAL`` or ``NO`` when the implementation
-violates it in the cases below. For the cases they list, the
+violates it in the cases below. The table also includes known issues whose
+relationship to a requirement is still being assessed; these are identified
+as open questions. For the cases they list, the
 :doc:`known problems <../manual/known_problems>` describe detection and
 workaround.
 
@@ -46,7 +48,7 @@ workaround.
    :widths: 25 55 20
 
    * - Requirement
-     - Deviation
+     - Deviation or open question
      - Tracking
    * - :need:`tool_req__coverage_completeness`
      - LLVM reports the test driver of a scope root although it is outside
@@ -60,6 +62,12 @@ workaround.
        compiled under two paths only one variant is kept; hits recorded
        through the other are lost.
      - strict expected failure in ``cpp_semantics_test``; known problem
+   * - :need:`tool_req__coverage_hit_counts`
+     - **Open question:** LLVM can show unexecuted template instantiations
+       even when the corresponding source line was executed in another
+       instantiation. Whether any line records violate the requirement's
+       source-line semantics remains to be assessed.
+     - `#8 <https://github.com/eclipse-score/coverage_tool/issues/8>`_
    * - :need:`tool_req__coverage_justifications`
      - A rejected nested marker region closes the enclosing region. The gcov
        backend counts justified branch directions per line, not per
@@ -81,6 +89,11 @@ workaround.
        `#98 <https://github.com/eclipse-score/coverage_tool/issues/98>`_,
        `#112 <https://github.com/eclipse-score/coverage_tool/issues/112>`_,
        `#8 <https://github.com/eclipse-score/coverage_tool/issues/8>`_
+   * - :need:`tool_req__coverage_totals`
+     - **Open question:** gcov includes compiler-generated exception edges in
+       branch coverage. Whether the qualification's branch metric includes
+       these edges, and therefore whether this is a deviation, is undecided.
+     - `#91 <https://github.com/eclipse-score/coverage_tool/issues/91>`_
    * - :need:`tool_req__coverage_no_verdict`
      - Missing or unparseable effective totals, malformed justification YAML
        and a boolean line selector do not reliably end without a verdict. A
@@ -115,12 +128,6 @@ workaround.
      - A justification that names a line without coverage data is ignored
        without a warning.
      - `#114 <https://github.com/eclipse-score/coverage_tool/issues/114>`_
-
-The gcov backend also counts compiler-generated exception edges as branch
-directions (`#91 <https://github.com/eclipse-score/coverage_tool/issues/91>`_).
-The requirements above do not specify whether branch directions include
-these edges. Whether to exclude them from the metric is an open question;
-their inclusion alone does not establish a violation of the current wording.
 
 .. tool_req:: Coverage scope
    :id: tool_req__coverage_scope
