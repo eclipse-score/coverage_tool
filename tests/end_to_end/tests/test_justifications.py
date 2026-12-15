@@ -270,6 +270,8 @@ def test_justified_paths_match_report_pages_at_path_component_boundaries(
     consumer: Path, lines: ScenarioLines, justified_path: str, applies: bool
 ) -> None:
     """A justification for a shorter path applies to src/coverable.cpp only when it ends at a path component."""
+    # Known deviation: a justification should apply only to the file it names. The "component" case
+    # pins today's behaviour until https://github.com/eclipse-score/coverage_tool/issues/113 is fixed.
     # The location's file must exist; an identical copy outside src/ serves as the justified path.
     _write_source(consumer, (consumer / _SOURCE).read_text(encoding="utf-8"), Path(justified_path))
     _write_yaml(consumer, _entry(locations=_location(justified_path, f"line: {lines.uncovered}")))

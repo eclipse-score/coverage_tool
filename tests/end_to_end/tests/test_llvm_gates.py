@@ -89,6 +89,7 @@ def test_raw_gate_compares_the_unrounded_lcov_percentage(raw_consumer: Path, lin
     assert passing.returncode == 0, passing.stderr
     failing = run_cli(raw_consumer, threshold=repr(exact + _FLOAT_MARGIN))
     assert failing.returncode == 1, failing.stderr
+    # Known deviation: the message rounds to nearest and can show more than the exact coverage.
     assert f"Raw coverage {exact:.2f}% is below threshold" in failing.stderr
 
 

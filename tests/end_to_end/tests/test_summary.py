@@ -121,6 +121,8 @@ def test_markdown_summary_figures_agree_with_lcov_and_the_justification_report(
     totals = lcov_totals(llvm_lcov)
     hit, found = totals["lines"]
     branch_hit, branch_found = totals["branches"]
+    # Known deviation: this table rounds to nearest and can show more than the exact coverage;
+    # the raw/effective table below rounds down.
     assert f"| Lines | {hit} | {found} | {100.0 * hit / found:.2f}% |" in content
     assert f"| Branches | {branch_hit} | {branch_found} | {100.0 * branch_hit / branch_found:.2f}% |" in content
     with ZipFile(output / "coverage_artifacts.zip") as archive:

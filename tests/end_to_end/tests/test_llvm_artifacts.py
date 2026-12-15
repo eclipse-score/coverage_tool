@@ -71,7 +71,7 @@ def _uncovered_lines(records: list[str]) -> list[int]:
     return sorted(line for line, count in line_hits(records).items() if count == 0)
 
 
-@verifies("tool_req__coverage_eff_metric", "tool_req__coverage_gate_metric", "tool_req__coverage_artifacts")
+@verifies("tool_req__coverage_eff_metric", "tool_req__coverage_artifacts")
 def test_archived_justification_report_agrees_with_the_lcov_totals(
     llvm_artifacts: Path, llvm_lcov: dict[str, list[str]]
 ) -> None:
