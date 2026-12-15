@@ -858,7 +858,7 @@ evidence.</p>
 <p>The draft uses the existing security classification provisionally. The
 evaluation will confirm security relevance and record the exact tool release
 or source revision.</p>
-<div class="need_container docutils container" id="SNCB-25d7f67c">
+<div class="need_container docutils container" id="SNCB-9f808a1b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_doc_tool table" id="doc_tool__score_coverage">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -920,7 +920,7 @@ detailed evaluation is shown in the sections below.</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#tool_usecase__score_coverage__coverage_review" title="tool_usecase__score_coverage__coverage_review"><em class="xref need">Find gaps in test coverage (tool_usecase__score_coverage__coverage_review)</em></a>: Contributors use line and branch coverage to find test gaps while writing code. Committers use the results when reviewing changes or improving a module’s test coverage. The results help them decide where to add tests or justify remaining gaps.  Both usually inspect the HTML report, with justification annotations when enabled. An IDE can also import the tool’s LCOV report and display the raw coverage data.</p></li>
 <li><p><a class="reference internal" href="#tool_usecase__score_coverage__ci_gate" title="tool_usecase__score_coverage__ci_gate"><em class="xref need">Enforce a line coverage threshold in CI (tool_usecase__score_coverage__ci_gate)</em></a>: The CI job sets the minimum line coverage and uses the tool’s exit status as the result of the coverage check. The threshold applies to raw line coverage, or to effective line coverage when the job supplies justifications. The check fails if coverage is below the threshold or the run produces no verdict.  For example, the <a class="reference external" href="https://github.com/eclipse-score/lifecycle/blob/7d7f67d364e5999ca8665bf35fe98098f12a0208/.github/workflows/code_coverage.yml#L49-L53">Lifecycle coverage workflow</a> sets <code class="docutils literal notranslate"><span class="pre">COVERAGE_THRESHOLD</span></code> when it runs coverage in CI.</p></li>
-<li><p><a class="reference internal" href="#tool_usecase__score_coverage__module_evidence" title="tool_usecase__score_coverage__module_evidence"><em class="xref need">Provide structural coverage evidence for safety-related use (tool_usecase__score_coverage__module_evidence)</em></a>: Module verification uses line and branch coverage to find code that the requirements-based tests do not exercise. Remaining gaps need additional tests or a justification.  <code class="docutils literal notranslate"><span class="pre">score_coverage</span></code> supplies the archived coverage data and, where applicable, the justification report. The module’s reporting automation generates the module verification report (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/verification_workproducts.html#wp__verification_module_ver_report">wp__verification_module_ver_report</a>). That report records the coverage for the revision under verification and cites the archived artifacts. The LCOV data provides the raw figures; the justification report provides the effective figures, with totals taken from the HTML report (LLVM backend) or the LCOV data (gcov backend). The inspection of the module verification report also reviews the in-scope files without coverage data. Only runs that reach a verdict provide evidence, together with the warnings they report. The coverage evidence helps assess whether the revision is suitable for safety-related use.  Line coverage is not statement coverage: a line counts as executed when any code on it ran. Branch coverage shows the untaken path of a condition on such a line.</p></li>
+<li><p><a class="reference internal" href="#tool_usecase__score_coverage__module_evidence" title="tool_usecase__score_coverage__module_evidence"><em class="xref need">Provide structural coverage evidence for safety-related use (tool_usecase__score_coverage__module_evidence)</em></a>: Module verification uses line and branch coverage to find code that the requirements-based tests do not exercise. Remaining gaps need additional tests or a justification.  <code class="docutils literal notranslate"><span class="pre">score_coverage</span></code> supplies the archived coverage data and, where applicable, the justification report. The module’s reporting automation generates the module verification report (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/verification_workproducts.html#wp__verification_module_ver_report">wp__verification_module_ver_report</a>). That report records the coverage for the revision under verification and cites the archived artifacts. The LCOV data provides the raw figures; the justification report provides the effective figures, with totals taken from the HTML report (LLVM backend) or the LCOV data (gcov backend). The inspection of the module verification report also reviews the in-scope files without coverage data. Only runs that reach a verdict provide evidence, together with the warnings they report. The coverage evidence helps assess whether the revision is suitable for safety-related use.  Line coverage is not statement coverage: a line counts as executed when any code on it ran. Branch coverage shows the untaken path of a condition on such a line. Whether the qualification also requires compiler-generated exception edges to be counted as branches is not yet decided; until then the branch metric and the treatment of <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/91">issue #91</a> remain open for the qualification.</p></li>
 </ul>
 </section>
 <section id="conclusion">
@@ -1126,8 +1126,8 @@ table.tool-qualification-report tbody a {
     font-style: italic;
     opacity: 0.75;
 }
-</style><div class="pst-scrollable-table-container"><table class="evaluation-overview tool-qualification-report table" id="id1">
-<caption><span class="caption-number">Table 1 </span><span class="caption-text">Evaluation overview</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+</style><div class="pst-scrollable-table-container"><table class="evaluation-overview tool-qualification-report table" id="id2">
+<caption><span class="caption-number">Table 1 </span><span class="caption-text">Evaluation overview</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 25.0%" />
@@ -1344,8 +1344,8 @@ detection is insufficient. Every such malfunction must violate at least one
 <code class="docutils literal notranslate"><span class="pre">tool_req</span></code>. Requirements are grouped by their strongest available testcase
 link: full verification, partial verification without full verification, or no
 verification link.</p>
-<div class="pst-scrollable-table-container"><table class="tool-qualification-report table" id="id2">
-<caption><span class="caption-number">Table 2 </span><span class="caption-text">Tool qualification matrix</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="tool-qualification-report table" id="id3">
+<caption><span class="caption-number">Table 2 </span><span class="caption-text">Tool qualification matrix</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 25.0%" />
@@ -1444,7 +1444,7 @@ verification link.</p>
 </td>
 <td><p>—</p></td>
 <td><div class="line-block">
-<div class="line"><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_scope" title="tool_req__coverage_scope"><em class="xref need">tool_req__coverage_scope</em></a>,</div>
+<div class="line"><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_no_verdict" title="tool_req__coverage_no_verdict"><em class="xref need">tool_req__coverage_no_verdict</em></a>,</div>
 <div class="line"><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_archive" title="tool_req__coverage_archive"><em class="xref need">tool_req__coverage_archive</em></a></div>
 </div>
 </td>
@@ -1516,7 +1516,7 @@ has to reject is. A run that ends without a verdict is not listed, because its
 output is not used.</p>
 <p>Detection credits only measures outside the tool; the tool’s own checks are
 tool requirements. Uncertain detection counts as insufficient.</p>
-<div class="need_container docutils container" id="SNCB-54e5f5f4">
+<div class="need_container docutils container" id="SNCB-4ca8114b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__score_coverage__coverage_review">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1551,7 +1551,7 @@ where to add tests or justify remaining gaps.</p>
 <p>Both usually inspect the HTML report, with justification
 annotations when enabled. An IDE can also import the tool’s LCOV
 report and display the raw coverage data.</p>
-<div class="need_container docutils container" id="SNCB-411537ee">
+<div class="need_container docutils container" id="SNCB-6778a61d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__hidden">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1607,7 +1607,7 @@ affected.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-16db8503">
+<div class="need_container docutils container" id="SNCB-2dbc2688">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__phantom">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1630,7 +1630,7 @@ affected.</p>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="parent_needs"><span><a class="reference internal" href="#tool_usecase__score_coverage__coverage_review" title="potential_tool_malfunction__coverage__phantom">tool_usecase__score_coverage__coverage_review</a></span></span></div>
-<div class="line">violates: <span class="violates"><span><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_hit_counts" title="potential_tool_malfunction__coverage__phantom">tool_req__coverage_hit_counts</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_justifications" title="potential_tool_malfunction__coverage__phantom">tool_req__coverage_justifications</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_reports" title="potential_tool_malfunction__coverage__phantom">tool_req__coverage_reports</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_warnings" title="potential_tool_malfunction__coverage__phantom">tool_req__coverage_warnings</a></span></span></div>
+<div class="line">violates: <span class="violates"><span><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_hit_counts" title="potential_tool_malfunction__coverage__phantom">tool_req__coverage_hit_counts</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_justifications" title="potential_tool_malfunction__coverage__phantom">tool_req__coverage_justifications</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_reports" title="potential_tool_malfunction__coverage__phantom">tool_req__coverage_reports</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1675,7 +1675,7 @@ Safety is not affected.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-71a83da4">
+<div class="need_container docutils container" id="SNCB-33b7d6f3">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__score_coverage__ci_gate">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1710,7 +1710,7 @@ justifications. The check fails if coverage is below the threshold or
 the run produces no verdict.</p>
 <p>For example, the <a class="reference external" href="https://github.com/eclipse-score/lifecycle/blob/7d7f67d364e5999ca8665bf35fe98098f12a0208/.github/workflows/code_coverage.yml#L49-L53">Lifecycle coverage workflow</a>
 sets <code class="docutils literal notranslate"><span class="pre">COVERAGE_THRESHOLD</span></code> when it runs coverage in CI.</p>
-<div class="need_container docutils container" id="SNCB-b0c7cb08">
+<div class="need_container docutils container" id="SNCB-7ade8050">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__passes">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1762,7 +1762,7 @@ gate. Safety is not affected.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ba6b4004">
+<div class="need_container docutils container" id="SNCB-f3f3b0a5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__fails">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1829,7 +1829,7 @@ Safety is not affected.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-10d8d448">
+<div class="need_container docutils container" id="SNCB-d36c090f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__score_coverage__module_evidence">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1874,8 +1874,12 @@ with the warnings they report. The coverage evidence helps assess whether
 the revision is suitable for safety-related use.</p>
 <p>Line coverage is not statement coverage: a line counts as executed
 when any code on it ran. Branch coverage shows the untaken path of a
-condition on such a line.</p>
-<div class="need_container docutils container" id="SNCB-3be9c607">
+condition on such a line. Whether the qualification also requires
+compiler-generated exception edges to be counted as branches is not yet
+decided; until then the branch metric and the treatment of
+<a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/91">issue #91</a>
+remain open for the qualification.</p>
+<div class="need_container docutils container" id="SNCB-15bb46bc">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__hits">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1930,7 +1934,7 @@ what the tests executed. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-9f404cd1">
+<div class="need_container docutils container" id="SNCB-e65ca2da">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__missing">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1988,7 +1992,7 @@ line or branch direction. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f4ef8f8b">
+<div class="need_container docutils container" id="SNCB-f6be658e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__justify">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2043,7 +2047,7 @@ the tool applies it. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-9f6d341e">
+<div class="need_container docutils container" id="SNCB-9562da83">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__figures">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2100,7 +2104,7 @@ not how they were computed. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ccef7c3a">
+<div class="need_container docutils container" id="SNCB-68c0995f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__origin">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2124,7 +2128,7 @@ not how they were computed. Detection is insufficient.</p>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="parent_needs"><span><a class="reference internal" href="#tool_usecase__score_coverage__module_evidence" title="potential_tool_malfunction__coverage__origin">tool_usecase__score_coverage__module_evidence</a></span></span></div>
-<div class="line">violates: <span class="violates"><span><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_archive" title="potential_tool_malfunction__coverage__origin">tool_req__coverage_archive</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_scope" title="potential_tool_malfunction__coverage__origin">tool_req__coverage_scope</a></span></span></div>
+<div class="line">violates: <span class="violates"><span><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_archive" title="potential_tool_malfunction__coverage__origin">tool_req__coverage_archive</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_no_verdict" title="potential_tool_malfunction__coverage__origin">tool_req__coverage_no_verdict</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -2159,7 +2163,7 @@ insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-edafb679">
+<div class="need_container docutils container" id="SNCB-f153f5b2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__archive">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2216,7 +2220,7 @@ insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-705f999b">
+<div class="need_container docutils container" id="SNCB-6184d301">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__invalid">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2272,7 +2276,7 @@ evidence from invalid. Detection is insufficient.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-2558c28e">
+<div class="need_container docutils container" id="SNCB-11a043b5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__coverage__under">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2295,7 +2299,7 @@ evidence from invalid. Detection is insufficient.</p>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="parent_needs"><span><a class="reference internal" href="#tool_usecase__score_coverage__module_evidence" title="potential_tool_malfunction__coverage__under">tool_usecase__score_coverage__module_evidence</a></span></span></div>
-<div class="line">violates: <span class="violates"><span><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_hit_counts" title="potential_tool_malfunction__coverage__under">tool_req__coverage_hit_counts</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_justifications" title="potential_tool_malfunction__coverage__under">tool_req__coverage_justifications</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_totals" title="potential_tool_malfunction__coverage__under">tool_req__coverage_totals</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_warnings" title="potential_tool_malfunction__coverage__under">tool_req__coverage_warnings</a></span></span></div>
+<div class="line">violates: <span class="violates"><span><a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_hit_counts" title="potential_tool_malfunction__coverage__under">tool_req__coverage_hit_counts</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_justifications" title="potential_tool_malfunction__coverage__under">tool_req__coverage_justifications</a>, <a class="reference internal" href="../requirements/tool_requirements.html#tool_req__coverage_totals" title="potential_tool_malfunction__coverage__under">tool_req__coverage_totals</a></span></span></div>
 </span></div>
 </div>
 </td>
