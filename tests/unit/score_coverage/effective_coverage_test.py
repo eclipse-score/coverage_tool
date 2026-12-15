@@ -71,12 +71,21 @@ def _index_page(files, totals) -> str:
 
 
 @verifies("tool_req__coverage_eff_metric", derivation="boundary-values")
-class FloorTwoDecimalsTest(unittest.TestCase):
+class FloorCoveragePercentageTest(unittest.TestCase):
     def test_never_rounds_up(self):
-        self.assertEqual(ec.floor_two_decimals(61.7647), 61.76)
-        self.assertEqual(ec.floor_two_decimals(99.999), 99.99)
-        self.assertEqual(ec.floor_two_decimals(100.0), 100.0)
-        self.assertEqual(ec.floor_two_decimals(0.0), 0.0)
+        self.assertEqual(ec.floor_coverage_percentage(617647, 1000000), 61.76)
+        self.assertEqual(ec.floor_coverage_percentage(99999, 100000), 99.99)
+        self.assertEqual(ec.floor_coverage_percentage(2, 3), 66.66)
+
+    def test_exact_percentages(self):
+        self.assertEqual(ec.floor_coverage_percentage(29, 10000), 0.29)
+        self.assertEqual(ec.floor_coverage_percentage(58, 10000), 0.58)
+        self.assertEqual(ec.floor_coverage_percentage(57, 100), 57.0)
+
+    def test_boundary_values(self):
+        self.assertEqual(ec.floor_coverage_percentage(100, 100), 100.0)
+        self.assertEqual(ec.floor_coverage_percentage(0, 100), 0.0)
+        self.assertEqual(ec.floor_coverage_percentage(0, 0), 0.0)
 
 
 @verifies("tool_req__coverage_eff_metric")
@@ -398,6 +407,26 @@ class MainLlvmCovTest(unittest.TestCase):
         s = report["summary"]
         self.assertEqual(s["raw_line_coverage_pct"], 33.33)
         self.assertEqual(s["effective_line_coverage_pct"], 66.66)  # 66.666.. floored, never 66.67
+
+    def test_exact_coverage_precision_in_llvm_report(self):
+        (self.html / "index.html").write_text(
+            _index_page(
+                [("src/a.cpp", (1, 1), (22, 125), (23, 125))],
+                ((1, 1), (22, 125), (23, 125)),
+            ),
+            encoding="utf-8",
+        )
+        report = self._run(
+            {"src/a.cpp": {"4": {"id": "j-4", "category": "other", "reason": "r"}}}
+        )
+        summary = report["summary"]
+        self.assertEqual(summary["raw_line_coverage_pct"], 17.6)
+        self.assertEqual(summary["effective_line_coverage_pct"], 18.4)
+        self.assertEqual(summary["raw_branch_coverage_pct"], 18.4)
+        self.assertEqual(summary["effective_branch_coverage_pct"], 18.4)
+
+        index = (self.html / "index.html").read_text(encoding="utf-8")
+        self.assertIn("18.40% (23/125)", index.split("Totals", 1)[0])
 
     def test_missing_manifest_exits(self):
         with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
@@ -800,6 +829,26 @@ class MainGcovrTest(GcovrFixtureMixin, unittest.TestCase):
         self.assertIn("Stale justifications (1):", summary)
         self.assertIn("Effective Line Coverage: 64.7%", (self.html / "index.html").read_text(encoding="utf-8"))
         self.assertIn(".justifiedLine", (self.html / "index.css").read_text(encoding="utf-8"))
+
+    def test_exact_coverage_precision_in_gcovr_report(self):
+        (self.html / "index.html").write_text(
+            _gcovr_index(lines=(22, 0, 125), branches=(22, 0, 125)),
+            encoding="utf-8",
+        )
+        report = self._run(
+            {
+                "src/coverable.cpp": {
+                    "24": {"id": "line", "category": "other", "reason": "r"},
+                    "21": {"id": "branch", "category": "other", "reason": "r"},
+                }
+            },
+            with_lcov=False,
+        )
+        summary = report["summary"]
+        self.assertEqual(summary["raw_line_coverage_pct"], 17.6)
+        self.assertEqual(summary["effective_line_coverage_pct"], 18.4)
+        self.assertEqual(summary["raw_branch_coverage_pct"], 17.6)
+        self.assertEqual(summary["effective_branch_coverage_pct"], 18.4)
 
     def test_totals_from_index_page_when_no_lcov(self):
         report = self._run(self.JUST, with_lcov=False)
