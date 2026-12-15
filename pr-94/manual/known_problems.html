@@ -588,7 +588,19 @@ have no line, while LLVM’s mapping keeps unused functions at 0 %.</p></td>
 <td><p>Different totals for the same file on QNX and Linux.</p></td>
 <td><p>Expected; compare the two reports per file, do not merge them.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>An archive is rejected by llvm-cov</strong> because one member has no
+<tr class="row-odd"><td><p><strong>Excluding exception edges can hide an uncovered branch in a header.</strong>
+With <code class="docutils literal notranslate"><span class="pre">exclude_throw_branches</span> <span class="pre">=</span> <span class="pre">True</span></code> the gcov reporter knows only the
+branch layouts of translation units in the scope. A test can compile
+the same header line to other branches, for example by instantiating a
+template with another type. The filter can then remove a real branch
+of the test’s variant as an exception edge. Line coverage is not
+affected.</p></td>
+<td><p>No message. The branch is uncovered in a report generated without the
+option and missing from the one generated with it.</p></td>
+<td><p>To assess the branch coverage of headers, use a report generated
+without the option.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>An archive is rejected by llvm-cov</strong> because one member has no
 coverage mapping: the <code class="docutils literal notranslate"><span class="pre">lib.rmeta</span></code> of a Rust rlib, or the object of an
 empty translation unit.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">coverage</span> <span class="pre">data</span> <span class="pre">found</span></code> on an archive; untested files of that library
@@ -596,7 +608,7 @@ missing from the report.</p></td>
 <td><p>Handled since the pipeline passes only members with a mapping to
 llvm-cov; if seen, the installed version predates the fix.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>A header compiled under two different paths is reported once.</strong> When
+<tr class="row-odd"><td><p><strong>A header compiled under two different paths is reported once.</strong> When
 a translation unit includes a header through its <code class="docutils literal notranslate"><span class="pre">_virtual_includes/</span></code>
 path and another through the declared path, the compiler produces two
 coverage entries for one file; the reporter keeps the declared-path
@@ -605,7 +617,7 @@ variant and drops the other.</p></td>
 <td><p>Expected; hits recorded only through the dropped variant are not
 counted. Include the header consistently.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>An in-scope header is absent from the report.</strong> A header no
+<tr class="row-even"><td><p><strong>An in-scope header is absent from the report.</strong> A header no
 translation unit includes, or one that contains only templates that are
 never instantiated, produces no code and therefore no coverage mapping;
 <code class="docutils literal notranslate"><span class="pre">llvm-cov</span></code> cannot show it, not even at 0 %.</p></td>
@@ -618,7 +630,7 @@ category and are not findings.</p></td>
 <td><p>Decide per file: write a test that instantiates it (it is shipped API),
 or remove it from the target’s <code class="docutils literal notranslate"><span class="pre">hdrs</span></code> (it is not needed).</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>A header reached through several targets is compiled under several
+<tr class="row-odd"><td><p><strong>A header reached through several targets is compiled under several
 names.</strong> Virtual-include trees of targets outside the scope are
 resolved to the declared header by their path tail; if two in-scope
 files share that tail the header stays unresolved.</p></td>
@@ -626,7 +638,7 @@ files share that tail the header stays unresolved.</p></td>
 header appears as <code class="docutils literal notranslate"><span class="pre">no-data</span></code>.</p></td>
 <td><p>Rename one of the files, or declare the header only once.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>A source could not be staged for llvm-cov.</strong> The reporter reads the
+<tr class="row-even"><td><p><strong>A source could not be staged for llvm-cov.</strong> The reporter reads the
 sources from the scope’s exported files; a file that is neither there
 nor in the workspace directory gets no HTML page (its numbers stay in
 the index and the LCOV).</p></td>
@@ -634,7 +646,7 @@ the index and the LCOV).</p></td>
 index row without a link.</p></td>
 <td><p>Report it; every declared source is expected to be exported.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Headers published through</strong> <code class="docutils literal notranslate"><span class="pre">includes</span></code> <strong>show 0 % or no-data.</strong>
+<tr class="row-odd"><td><p><strong>Headers published through</strong> <code class="docutils literal notranslate"><span class="pre">includes</span></code> <strong>show 0 % or no-data.</strong>
 The directory is passed as <code class="docutils literal notranslate"><span class="pre">-isystem</span></code> and clang records no coverage
 for functions defined in system headers.</p></td>
 <td><p>Inline and template functions of public headers are uncovered or
@@ -645,7 +657,7 @@ config (user manual, <a class="reference internal" href="user_manual.html#system
 the reporter misread llvm-cov’s file names and report every in-scope
 file as untested; fixed.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Libraries tested from a</strong> <code class="docutils literal notranslate"><span class="pre">test</span></code> <strong>subpackage show 0 % or no-data.</strong>
+<tr class="row-even"><td><p><strong>Libraries tested from a</strong> <code class="docutils literal notranslate"><span class="pre">test</span></code> <strong>subpackage show 0 % or no-data.</strong>
 Bazel guesses <code class="docutils literal notranslate"><span class="pre">--instrumentation_filter</span></code> from the packages of the
 test targets and strips only a trailing <code class="docutils literal notranslate"><span class="pre">/tests</span></code>; <code class="docutils literal notranslate"><span class="pre">score/os</span></code> tested
 from <code class="docutils literal notranslate"><span class="pre">score/os/test</span></code> is outside the guess. On the gcov backend Bazel’s
@@ -659,7 +671,7 @@ output.</p></td>
 <td><p>Set <code class="docutils literal notranslate"><span class="pre">--instrumentation_filter=^//&lt;root&gt;[/:]</span></code> in every coverage
 config (user manual, step 4).</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Effective coverage can use function totals as line totals.</strong> When
+<tr class="row-odd"><td><p><strong>Effective coverage can use function totals as line totals.</strong> When
 the LLVM report holds no branch data, the totals of the HTML index page are
 read one column off.</p></td>
 <td><p>The index page shows <code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">(0/0)</span></code> as branch total, and the effective line
@@ -668,7 +680,7 @@ coverage equals the function coverage.</p></td>
 Compare the effective figures with the HTML index page.
 Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/95">issue #95</a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>A rejected nested region closes the enclosing region.</strong> A
+<tr class="row-even"><td><p><strong>A rejected nested region closes the enclosing region.</strong> A
 <code class="docutils literal notranslate"><span class="pre">COV_JUSTIFIED_START</span></code> with an unknown id, or an id of another platform,
 inside another region lets its <code class="docutils literal notranslate"><span class="pre">STOP</span></code> end the outer region.</p></td>
 <td><p>Warnings <code class="docutils literal notranslate"><span class="pre">references</span> <span class="pre">unknown</span> <span class="pre">ID</span></code> together with <code class="docutils literal notranslate"><span class="pre">COV_JUSTIFIED_STOP</span>
@@ -677,7 +689,7 @@ inside another region lets its <code class="docutils literal notranslate"><span 
 effective figures.
 Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/96">issue #96</a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>The gcov backend counts justified branches differently.</strong> An executed
+<tr class="row-odd"><td><p><strong>The gcov backend counts justified branches differently.</strong> An executed
 justified line adds one justified branch whatever the number of unexecuted
 directions; an unexecuted justified line adds none.</p></td>
 <td><p>Effective branch coverage of a gcov report is lower than the
@@ -686,13 +698,13 @@ justifications suggest.</p></td>
 between the backends with that in mind.
 Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/97">issue #97</a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Percentages can be one hundredth too low.</strong> Rounding down to two
+<tr class="row-even"><td><p><strong>Percentages can be one hundredth too low.</strong> Rounding down to two
 decimals works on a binary fraction.</p></td>
 <td><p>For example 29 of 10,000 lines prints as 0.28 % instead of 0.29 %.</p></td>
 <td><p>The error is towards under-reporting.
 Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/98">issue #98</a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Some malformed justification locations are accepted.</strong> A location
+<tr class="row-odd"><td><p><strong>Some malformed justification locations are accepted.</strong> A location
 without a line selector, or with only <code class="docutils literal notranslate"><span class="pre">line_start</span></code> or only <code class="docutils literal notranslate"><span class="pre">line_end</span></code>,
 passes the validation and justifies nothing. A boolean is accepted
 where an integer is required; as a line selector it ends the run with
@@ -703,7 +715,7 @@ justifications of the justification report.</p></td>
 integer values.
 Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/99">issue #99</a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>A file that lost its coverage data can be listed in a harmless
+<tr class="row-even"><td><p><strong>A file that lost its coverage data can be listed in a harmless
 category.</strong> A header is listed as <code class="docutils literal notranslate"><span class="pre">declaration-only</span></code> when any file with
 the same path apart from the extension has data. On the gcov backend a
 source whose <code class="docutils literal notranslate"><span class="pre">gcov</span></code> call failed is listed as <code class="docutils literal notranslate"><span class="pre">compiled-without-code</span></code>.</p></td>
@@ -713,7 +725,7 @@ in their extension.</p></td>
 entries that have no source file of the same name.
 Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/100">issue #100</a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Effective coverage can pass despite missing untested files.</strong> If LLVM
+<tr class="row-odd"><td><p><strong>Effective coverage can pass despite missing untested files.</strong> If LLVM
 cannot render HTML with the baseline archives, the reporter retries
 using only test binaries. LCOV still includes baseline-only files, but
 effective coverage uses the reduced HTML totals.</p></td>
@@ -725,7 +737,7 @@ relying on the effective gate. Without justification YAML, the raw gate
 uses LCOV and includes baseline-only files.
 Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/14">issue #14</a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Missing effective-coverage totals can be treated as 0 %.</strong> Missing or
+<tr class="row-even"><td><p><strong>Missing effective-coverage totals can be treated as 0 %.</strong> Missing or
 unparseable HTML totals do not reliably produce an error.</p></td>
 <td><p>The command returns exit 1 instead of exit 2, or even exit 0 when the
 threshold is 0, despite having no usable effective-coverage totals.</p></td>
@@ -734,7 +746,7 @@ zero measurable lines and more executed than instrumented lines; the
 effective path checks neither.
 Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/15">issue #15</a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Malformed YAML can bypass the error-code handling.</strong> A syntax error
+<tr class="row-odd"><td><p><strong>Malformed YAML can bypass the error-code handling.</strong> A syntax error
 in the justification YAML can terminate the command before it reports
 the expected error status.</p></td>
 <td><p>A traceback and exit 1 instead of exit 2.</p></td>
@@ -742,7 +754,7 @@ the expected error status.</p></td>
 rather than a failed coverage threshold.
 Tracked in <a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/16">issue #16</a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>The effective gate uses a floored percentage.</strong> It reads the value
+<tr class="row-even"><td><p><strong>The effective gate uses a floored percentage.</strong> It reads the value
 from <code class="docutils literal notranslate"><span class="pre">report.json</span></code>, already floored to two decimal places. The raw
 gate compares without display rounding.</p></td>
 <td><p>For example, effective coverage of 99.999 % becomes 99.99 % and fails
