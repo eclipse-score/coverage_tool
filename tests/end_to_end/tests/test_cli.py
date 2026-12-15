@@ -53,7 +53,7 @@ def test_corrupt_report_returns_no_verdict(tmp_path: Path) -> None:
     assert "not a score_coverage report zip" in result.stderr
 
 
-@verifies("tool_req__coverage_gate")
+@verifies("tool_req__coverage_no_verdict")
 def test_invalid_threshold_returns_no_verdict(tmp_path: Path) -> None:
     """A nonnumeric threshold is diagnosed before the CLI looks for coverage data."""
     result = _run_cli(tmp_path, threshold="lenient")

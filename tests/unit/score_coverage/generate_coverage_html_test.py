@@ -33,7 +33,7 @@ from pathlib import Path
 from unittest import mock
 
 from score_coverage import generate_coverage_html as gch
-from tests.unit.score_coverage.traceability import verifies
+from tests.unit.score_coverage.traceability import add_test_properties, verifies
 
 LCOV_25_PERCENT = (
     "SF:src/covered.cpp\nDA:1,1\nDA:2,1\nLF:10\nLH:5\nend_of_record\n"
@@ -193,9 +193,10 @@ class GateTest(unittest.TestCase):
         self.assertFalse(gch.gate_passes(84.999, 85.0))
 
 
-@verifies("tool_req__coverage_archive")
 class ParseArgsTest(unittest.TestCase):
+    @add_test_properties(partially_verifies=[], test_type="interface-test", derivation_technique="design-analysis")
     def test_defaults(self):
+        """The CLI assigns its documented defaults when no arguments are given."""
         opts = gch.parse_args([])
         self.assertIsNone(opts.yaml)
         self.assertIsNone(opts.archive)
@@ -205,7 +206,9 @@ class ParseArgsTest(unittest.TestCase):
         self.assertIsNone(opts.summary_md)
         self.assertIsNone(opts.output_dir)
 
+    @add_test_properties(partially_verifies=[], test_type="interface-test", derivation_technique="design-analysis")
     def test_all_flags(self):
+        """The CLI parses the supported options and positional output directory."""
         opts = gch.parse_args(
             [
                 "--yaml",
@@ -228,7 +231,9 @@ class ParseArgsTest(unittest.TestCase):
             (opts.platform, opts.testlogs_subdir, opts.summary_md, opts.output_dir), ("qnx", "score", "s.md", "out")
         )
 
+    @add_test_properties(partially_verifies=[], test_type="interface-test", derivation_technique="design-analysis")
     def test_unknown_platform_rejected(self):
+        """The CLI rejects a platform outside its supported choices."""
         with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             gch.parse_args(["--platform", "windows"])
 

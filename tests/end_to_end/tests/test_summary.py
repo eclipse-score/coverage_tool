@@ -17,12 +17,12 @@ from pathlib import Path
 from subprocess import CompletedProcess
 from zipfile import ZipFile
 
-from _blackbox_support import lcov_records, run_bazel, summary_metric, verifies
+from _blackbox_support import add_test_properties, lcov_records, run_bazel, summary_metric, verifies
 
 _JUSTIFICATIONS = "tools/coverage/coverage_justifications.yaml"
 
 
-@verifies("tool_req__coverage_totals", "tool_req__coverage_completeness")
+@verifies("tool_req__coverage_completeness")
 def test_markdown_summary_contains_coverage_and_source_categories(
     example_project_with_llvm_coverage: Path, tmp_path: Path
 ) -> None:
@@ -86,7 +86,7 @@ def test_markdown_summary_and_zip_are_written_when_gate_fails(
     )
 
 
-@verifies("tool_req__coverage_totals")
+@add_test_properties(partially_verifies=[], test_type="interface-test", derivation_technique="design-analysis")
 def test_github_step_summary_appends_without_explicit_flag(
     example_project_with_llvm_coverage: Path, tmp_path: Path
 ) -> None:
