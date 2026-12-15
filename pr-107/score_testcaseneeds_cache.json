@@ -4174,7 +4174,7 @@
   {
     "name": "test_justified_line_is_marked_in_the_html_report",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "280",
+    "line": "282",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4188,7 +4188,7 @@
   {
     "name": "test_invalid_yaml_yields_no_verdict[no-platforms]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "304",
+    "line": "306",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4202,7 +4202,7 @@
   {
     "name": "test_invalid_yaml_yields_no_verdict[bad-category]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "304",
+    "line": "306",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4216,7 +4216,7 @@
   {
     "name": "test_invalid_yaml_yields_no_verdict[empty-platforms]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "304",
+    "line": "306",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4230,7 +4230,7 @@
   {
     "name": "test_invalid_yaml_yields_no_verdict[bad-id]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "304",
+    "line": "306",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4244,7 +4244,7 @@
   {
     "name": "test_invalid_yaml_yields_no_verdict[duplicate-id]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "304",
+    "line": "306",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4258,7 +4258,7 @@
   {
     "name": "test_invalid_yaml_yields_no_verdict[bad-locations]",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "304",
+    "line": "306",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4272,7 +4272,7 @@
   {
     "name": "test_location_in_a_missing_file_yields_no_verdict",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "334",
+    "line": "336",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4286,7 +4286,7 @@
   {
     "name": "test_missing_yaml_file_yields_no_verdict",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "344",
+    "line": "346",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4300,7 +4300,7 @@
   {
     "name": "test_unparseable_yaml_yields_no_verdict",
     "file": "tests/end_to_end/tests/test_justifications.py",
-    "line": "352",
+    "line": "354",
     "result": "skipped",
     "repo_name": "local_repo",
     "hash": "",
@@ -4392,7 +4392,7 @@
     "TestType": "interface-test",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "tool_req__coverage_eff_metric, tool_req__coverage_gate_metric, tool_req__coverage_artifacts",
+    "PartiallyVerifies": "tool_req__coverage_eff_metric, tool_req__coverage_artifacts",
     "FullyVerifies": null
   },
   {
@@ -4440,7 +4440,7 @@
   {
     "name": "test_effective_gate_compares_the_unrounded_percentage",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "95",
+    "line": "96",
     "result": "skipped",
     "repo_name": "local_repo",
     "hash": "",
@@ -4454,7 +4454,7 @@
   {
     "name": "test_threshold_outside_the_percent_range_yields_no_verdict[negative]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "117",
+    "line": "118",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4468,7 +4468,7 @@
   {
     "name": "test_threshold_outside_the_percent_range_yields_no_verdict[above-100]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "117",
+    "line": "118",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4482,7 +4482,7 @@
   {
     "name": "test_threshold_outside_the_percent_range_yields_no_verdict[nan]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "117",
+    "line": "118",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4496,7 +4496,7 @@
   {
     "name": "test_threshold_outside_the_percent_range_yields_no_verdict[inf]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "117",
+    "line": "118",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4510,7 +4510,7 @@
   {
     "name": "test_missing_threshold_defaults_to_100_percent",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "127",
+    "line": "128",
     "result": "passed",
     "repo_name": "local_repo",
     "hash": "",
@@ -4524,7 +4524,7 @@
   {
     "name": "test_effective_gate_does_not_pass_on_html_totals_that_omit_baseline_files",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "192",
+    "line": "193",
     "result": "skipped",
     "repo_name": "local_repo",
     "hash": "",
@@ -4538,7 +4538,7 @@
   {
     "name": "test_effective_gate_without_html_totals_yields_no_verdict",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "225",
+    "line": "226",
     "result": "skipped",
     "repo_name": "local_repo",
     "hash": "",

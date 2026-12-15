@@ -928,7 +928,7 @@
             {
               "name": "test_justified_line_is_marked_in_the_html_report",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 280,
+              "line": 282,
               "need": "tool_req__coverage_eff_html",
               "verify_type": "partially",
               "result": "passed",
@@ -3290,7 +3290,7 @@
             {
               "name": "test_threshold_outside_the_percent_range_yields_no_verdict[negative]",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 117,
+              "line": 118,
               "need": "tool_req__coverage_gate_threshold",
               "verify_type": "partially",
               "result": "passed",
@@ -3299,7 +3299,7 @@
             {
               "name": "test_threshold_outside_the_percent_range_yields_no_verdict[above-100]",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 117,
+              "line": 118,
               "need": "tool_req__coverage_gate_threshold",
               "verify_type": "partially",
               "result": "passed",
@@ -3308,7 +3308,7 @@
             {
               "name": "test_threshold_outside_the_percent_range_yields_no_verdict[nan]",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 117,
+              "line": 118,
               "need": "tool_req__coverage_gate_threshold",
               "verify_type": "partially",
               "result": "passed",
@@ -3317,7 +3317,7 @@
             {
               "name": "test_threshold_outside_the_percent_range_yields_no_verdict[inf]",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 117,
+              "line": 118,
               "need": "tool_req__coverage_gate_threshold",
               "verify_type": "partially",
               "result": "passed",
@@ -3326,7 +3326,7 @@
             {
               "name": "test_missing_threshold_defaults_to_100_percent",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 127,
+              "line": 128,
               "need": "tool_req__coverage_gate_threshold",
               "verify_type": "partially",
               "result": "passed",
@@ -3638,15 +3638,6 @@
               "result_text": ""
             },
             {
-              "name": "test_archived_justification_report_agrees_with_the_lcov_totals",
-              "file": "tests/end_to_end/tests/test_llvm_artifacts.py",
-              "line": 74,
-              "need": "tool_req__coverage_gate_metric",
-              "verify_type": "partially",
-              "result": "passed",
-              "result_text": ""
-            },
-            {
               "name": "test_raw_gate_compares_the_unrounded_lcov_percentage",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
               "line": 81,
@@ -3658,7 +3649,7 @@
             {
               "name": "test_effective_gate_compares_the_unrounded_percentage",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 95,
+              "line": 96,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "skipped",
@@ -3667,7 +3658,7 @@
             {
               "name": "test_effective_gate_does_not_pass_on_html_totals_that_omit_baseline_files",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 192,
+              "line": 193,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "skipped",
@@ -3918,7 +3909,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[no-platforms]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3927,7 +3918,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[bad-category]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3936,7 +3927,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[empty-platforms]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3945,7 +3936,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[bad-id]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3954,7 +3945,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[duplicate-id]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3963,7 +3954,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[bad-locations]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3972,7 +3963,7 @@
             {
               "name": "test_location_in_a_missing_file_yields_no_verdict",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 334,
+              "line": 336,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3981,7 +3972,7 @@
             {
               "name": "test_missing_yaml_file_yields_no_verdict",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 344,
+              "line": 346,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3990,7 +3981,7 @@
             {
               "name": "test_threshold_outside_the_percent_range_yields_no_verdict[negative]",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 117,
+              "line": 118,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3999,7 +3990,7 @@
             {
               "name": "test_threshold_outside_the_percent_range_yields_no_verdict[above-100]",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 117,
+              "line": 118,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -4008,7 +3999,7 @@
             {
               "name": "test_threshold_outside_the_percent_range_yields_no_verdict[nan]",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 117,
+              "line": 118,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -4017,7 +4008,7 @@
             {
               "name": "test_threshold_outside_the_percent_range_yields_no_verdict[inf]",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 117,
+              "line": 118,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -4026,7 +4017,7 @@
             {
               "name": "test_effective_gate_without_html_totals_yields_no_verdict",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 225,
+              "line": 226,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "skipped",
@@ -4061,7 +4052,7 @@
             {
               "name": "test_effective_gate_compares_the_unrounded_percentage",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 95,
+              "line": 96,
               "need": "tool_req__coverage_gate_unrounded",
               "verify_type": "partially",
               "result": "skipped",
@@ -5093,7 +5084,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[no-platforms]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5102,7 +5093,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[bad-category]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5111,7 +5102,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[empty-platforms]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5120,7 +5111,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[bad-id]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5129,7 +5120,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[duplicate-id]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5138,7 +5129,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[bad-locations]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5147,7 +5138,7 @@
             {
               "name": "test_unparseable_yaml_yields_no_verdict",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 352,
+              "line": 354,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "skipped",
@@ -5183,7 +5174,7 @@
             {
               "name": "test_effective_gate_does_not_pass_on_html_totals_that_omit_baseline_files",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 192,
+              "line": 193,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "skipped",
@@ -5192,7 +5183,7 @@
             {
               "name": "test_effective_gate_without_html_totals_yields_no_verdict",
               "file": "tests/end_to_end/tests/test_llvm_gates.py",
-              "line": 225,
+              "line": 226,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "skipped",
@@ -5746,7 +5737,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[no-platforms]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_just_yaml",
               "verify_type": "partially",
               "result": "passed",
@@ -5755,7 +5746,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[bad-category]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_just_yaml",
               "verify_type": "partially",
               "result": "passed",
@@ -5764,7 +5755,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[empty-platforms]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_just_yaml",
               "verify_type": "partially",
               "result": "passed",
@@ -5773,7 +5764,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[bad-id]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_just_yaml",
               "verify_type": "partially",
               "result": "passed",
@@ -5782,7 +5773,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[duplicate-id]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_just_yaml",
               "verify_type": "partially",
               "result": "passed",
@@ -5791,7 +5782,7 @@
             {
               "name": "test_invalid_yaml_yields_no_verdict[bad-locations]",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 304,
+              "line": 306,
               "need": "tool_req__coverage_just_yaml",
               "verify_type": "partially",
               "result": "passed",
@@ -5800,7 +5791,7 @@
             {
               "name": "test_unparseable_yaml_yields_no_verdict",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 352,
+              "line": 354,
               "need": "tool_req__coverage_just_yaml",
               "verify_type": "partially",
               "result": "skipped",
@@ -6327,7 +6318,7 @@
             {
               "name": "test_location_in_a_missing_file_yields_no_verdict",
               "file": "tests/end_to_end/tests/test_justifications.py",
-              "line": 334,
+              "line": 336,
               "need": "tool_req__coverage_just_missing_file",
               "verify_type": "partially",
               "result": "passed",
