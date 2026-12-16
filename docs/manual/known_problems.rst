@@ -98,6 +98,17 @@ stay listed with their upstream references.
        have no line, while LLVM's mapping keeps unused functions at 0 %.
      - Different totals for the same file on QNX and Linux.
      - Expected; compare the two reports per file, do not merge them.
+   * - **Excluding exception edges can hide an uncovered branch in a header.**
+       With ``exclude_throw_branches = True`` the gcov reporter knows only the
+       branch layouts of translation units in the scope. A test can compile
+       the same header line to other branches, for example by instantiating a
+       template with another type. The filter can then remove a real branch
+       of the test's variant as an exception edge. Line coverage is not
+       affected.
+     - No message. The branch is uncovered in a report generated without the
+       option and missing from the one generated with it.
+     - To assess the branch coverage of headers, use a report generated
+       without the option.
    * - **An archive is rejected by llvm-cov** because one member has no
        coverage mapping: the ``lib.rmeta`` of a Rust rlib, or the object of an
        empty translation unit.

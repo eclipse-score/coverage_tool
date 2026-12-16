@@ -90,6 +90,8 @@ def _reporter_wrapper_impl(ctx):
             _rlocation_path(ctx, ctx.file.gcov),
             _rlocation_path(ctx, gcno_manifest),
         )
+        if ctx.attr.exclude_throw_branches:
+            tool_lines += "  --exclude-throw-branches \\\n"
 
     # Bazel invokes the coverage report generator from within its coverage
     # machinery, where an inherited RUNFILES_DIR may point at ANOTHER tool's
@@ -204,6 +206,11 @@ reporter_wrapper = rule(
             allow_single_file = True,
             doc = "Optional llvm-cxxfilt for demangling, e.g. " +
                   "@llvm_toolchain_llvm//:bin/llvm-cxxfilt.",
+        ),
+        "exclude_throw_branches": attr.bool(
+            default = False,
+            doc = "gcov backend: drop the exception edges GCC adds to calls that may throw " +
+                  "(gcov's 'throw' mark) from branch coverage.",
         ),
     },
 )

@@ -58,8 +58,11 @@ Cases are the results in the JUnit XML of a target, subtests included.
      - 75
      - scope, completeness, hit_counts, no_verdict, reports, warnings
    * - ``//tests/unit/score_coverage:gcov_reporter_test``
-     - 21
+     - 31
      - completeness, hit_counts, reports
+   * - ``//tests/unit/score_coverage:cobertura_test``
+     - 12
+     - reports
    * - ``//tests/unit/score_coverage:justify_test``
      - 55
      - justifications, no_verdict
@@ -67,7 +70,7 @@ Cases are the results in the JUnit XML of a target, subtests included.
      - 53
      - justifications, totals, reports
    * - ``//tests/unit/score_coverage:generate_coverage_html_test``
-     - 63
+     - 65
      - gate, no_verdict, archive
    * - ``//tests/unit/score_coverage:coverage_summary_test``
      - 19
@@ -76,22 +79,26 @@ Cases are the results in the JUnit XML of a target, subtests included.
      - 18
      - scope, completeness
    * - ``//tests/end_to_end/tests:blackbox_test``
-     - 38
+     - 80 (76 passed, four strict expected failures for the known gate
+       problems `#14 <https://github.com/eclipse-score/coverage_tool/issues/14>`_,
+       `#15 <https://github.com/eclipse-score/coverage_tool/issues/15>`_,
+       `#16 <https://github.com/eclipse-score/coverage_tool/issues/16>`_ and
+       `#17 <https://github.com/eclipse-score/coverage_tool/issues/17>`_)
      - scope, completeness, hit_counts, justifications, totals, no_verdict,
        archive, gate, reports, warnings
    * - ``//tests/end_to_end/tests:gcov_test``
-     - 9
-     - scope, completeness, hit_counts, justifications, archive, gate,
+     - 10
+     - scope, completeness, hit_counts, justifications, totals, archive, gate,
        reports, warnings
    * - ``//tests/end_to_end/tests:cpp_semantics_test``
-     - 88 (85 passed, three strict expected failures: two for LLVM
+     - 89 (86 passed, three strict expected failures: two for LLVM
        exception unwinding and one for LLVM scope filtering,
        `issue #70 <https://github.com/eclipse-score/coverage_tool/issues/70>`_)
      - hit_counts, completeness: shared inline/template code across translation
        units and template instances, exception paths, uncalled code and
        counter summation across tests, with both LLVM and gcov
    * - ``//tests/end_to_end/tests:cpp_semantics_qnx_test``
-     - 44
+     - 45
      - hit_counts, completeness. Runs the Linux GCC test cases with QCC in
        QEMU.
 

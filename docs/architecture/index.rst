@@ -437,11 +437,12 @@ bazelrc; the integration workspace provides configuration examples.
 
 Both reporters write a zip at ``bazel-out/_coverage/_coverage_report.dat``.
 Despite the ``.dat`` extension, this is an archive containing ``html_report/``,
-``lcov_report/lcov.dat`` and ``text_report/``. The latter includes the text
-summary and ``unmapped_files.txt``. This shared interface allows both backends
-to use the same evaluation and archive code. When there is no per-test
-output to report, the zip is empty. The LLVM reporter skips unusable per-test
-outputs first.
+``lcov_report/lcov.dat``, ``cobertura_report/cobertura.xml`` (converted from
+the LCOV data by ``score_coverage/cobertura.py``) and ``text_report/``. The
+latter includes the text summary and ``unmapped_files.txt``. This shared
+interface allows both backends to use the same evaluation and archive code.
+When there is no per-test output to report, the zip is empty. The LLVM reporter
+skips unusable per-test outputs first.
 
 Evaluation modules
 ~~~~~~~~~~~~~~~~~~

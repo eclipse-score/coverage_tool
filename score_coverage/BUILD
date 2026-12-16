@@ -12,7 +12,7 @@
 # *******************************************************************************
 
 load("@pip_score_coverage//:requirements.bzl", "requirement")
-load("@rules_python//python:defs.bzl", "py_binary")
+load("@rules_python//python:defs.bzl", "py_binary", "py_library")
 load("@rules_python//python:pip.bzl", "compile_pip_requirements")
 
 package(default_visibility = ["//visibility:public"])
@@ -43,7 +43,17 @@ py_binary(
     name = "reporter",
     srcs = ["reporter.py"],
     imports = [".."],
-    deps = ["@rules_python//python/runfiles"],
+    deps = [
+        ":cobertura",
+        "@rules_python//python/runfiles",
+    ],
+)
+
+# LCOV -> Cobertura XML conversion used by both reporters. Stdlib only.
+py_library(
+    name = "cobertura",
+    srcs = ["cobertura.py"],
+    imports = [".."],
 )
 
 py_binary(
@@ -51,6 +61,7 @@ py_binary(
     srcs = ["gcov_reporter.py"],
     imports = [".."],
     deps = [
+        ":cobertura",
         ":reporter",
         "@rules_python//python/runfiles",
         requirement("gcovr"),

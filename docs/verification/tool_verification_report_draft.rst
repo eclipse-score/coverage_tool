@@ -247,8 +247,9 @@ tool requirements. Uncertain detection counts as insufficient.
       category, or lines or branch directions of a reported file are absent.
 
       **Possible causes:** The scope misses a dependency or a
-      platform-specific source, an untested library is dropped, or two files
-      merge into one record.
+      platform-specific source, an untested library is dropped, two files
+      merge into one record, or the gcov reporter removes a branch direction
+      of a source-level decision as an exception edge.
 
       **Effect:** The absent code shows no gap and counts in no figure. A
       missing test or unintended functionality there stays undetected.

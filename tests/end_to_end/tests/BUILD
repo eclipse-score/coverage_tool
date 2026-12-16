@@ -20,6 +20,7 @@ score_pytest(
     timeout = "long",
     srcs = [
         "test_cli.py",
+        "test_justifications.py",
         "test_llvm_artifacts.py",
         "test_llvm_gates.py",
         "test_llvm_html.py",

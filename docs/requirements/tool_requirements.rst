@@ -54,9 +54,12 @@ workaround.
      - LLVM reports the test driver of a scope root although it is outside
        the scope. A file whose data was lost can be listed in a harmless
        category of the list of files without coverage data. A header whose
-       include path matches several files in scope is left out.
+       include path matches several files in scope is left out. With
+       ``exclude_throw_branches`` the gcov backend can drop a branch direction
+       of a source-level decision in a header.
      - `#70 <https://github.com/eclipse-score/coverage_tool/issues/70>`_,
-       `#100 <https://github.com/eclipse-score/coverage_tool/issues/100>`_
+       `#100 <https://github.com/eclipse-score/coverage_tool/issues/100>`_;
+       known problem
    * - :need:`tool_req__coverage_hit_counts`
      - LLVM counts a call after a throwing call as executed. Of a header
        compiled under two paths only one variant is kept; hits recorded
@@ -79,9 +82,9 @@ workaround.
    * - :need:`tool_req__coverage_totals`
      - Effective totals can omit untested files or read function totals as
        line totals. Floating-point arithmetic can lower a total by one
-       hundredth. The LLVM HTML report and the markdown summary can round
-       totals up. The
-       raw totals sum llvm-cov's ``LF``/``LH`` records, which can disagree
+       hundredth. The LLVM HTML report, the markdown summary, the gate's
+       messages about raw coverage and the rates in the Cobertura XML can round
+       totals up. The raw totals sum llvm-cov's ``LF``/``LH`` records, which can disagree
        with the file's line records. Template instantiations can therefore
        lower the line total even when the source lines were executed.
      - `#14 <https://github.com/eclipse-score/coverage_tool/issues/14>`_,
@@ -89,10 +92,12 @@ workaround.
        `#98 <https://github.com/eclipse-score/coverage_tool/issues/98>`_,
        `#112 <https://github.com/eclipse-score/coverage_tool/issues/112>`_,
        `#8 <https://github.com/eclipse-score/coverage_tool/issues/8>`_
-   * - :need:`tool_req__coverage_totals`
+   * - :need:`tool_req__coverage_completeness`,
+       :need:`tool_req__coverage_totals`
      - **Open question:** gcov includes compiler-generated exception edges in
-       branch coverage. Whether the qualification's branch metric includes
-       these edges, and therefore whether this is a deviation, is undecided.
+       branch coverage; with ``exclude_throw_branches`` the gcov backend
+       removes them. Whether the qualification's branch metric includes these
+       edges, and therefore which of the two settings deviates, is undecided.
      - `#91 <https://github.com/eclipse-score/coverage_tool/issues/91>`_
    * - :need:`tool_req__coverage_no_verdict`
      - Missing or unparseable effective totals, malformed justification YAML
@@ -248,10 +253,10 @@ workaround.
    :safety: ASIL_B
    :satisfies: gd_req__verification_reporting
 
-   The tool shall provide the coverage data in LCOV format and an HTML report
-   that shows, for every line and branch direction in the coverage data,
-   whether it is executed, unexecuted or justified, together with the raw and
-   effective totals.
+   The tool shall provide the coverage data in LCOV format and as Cobertura
+   XML, and an HTML report that shows, for every line and branch direction in
+   the coverage data, whether it is executed, unexecuted or justified, together
+   with the raw and effective totals.
 
 .. tool_req:: Warnings
    :id: tool_req__coverage_warnings
