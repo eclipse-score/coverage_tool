@@ -1187,7 +1187,7 @@
             {
               "name": "ReadArMembersTest__test_gnu_long_name_table_is_resolved",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 136,
+              "line": 137,
               "need": "tool_req__coverage_report_rlib_expansion",
               "verify_type": "partially",
               "result": "passed",
@@ -1196,7 +1196,7 @@
             {
               "name": "ReadArMembersTest__test_members_are_listed_with_sizes",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 127,
+              "line": 128,
               "need": "tool_req__coverage_report_rlib_expansion",
               "verify_type": "partially",
               "result": "passed",
@@ -1205,7 +1205,7 @@
             {
               "name": "ReadArMembersTest__test_non_archive_returns_empty",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 121,
+              "line": 122,
               "need": "tool_req__coverage_report_rlib_expansion",
               "verify_type": "partially",
               "result": "passed",
@@ -1214,7 +1214,7 @@
             {
               "name": "ObjectHasCovmapTest__test_detects_the_section_by_name",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 148,
+              "line": 149,
               "need": "tool_req__coverage_report_rlib_expansion",
               "verify_type": "partially",
               "result": "passed",
@@ -1223,7 +1223,7 @@
             {
               "name": "ObjectHasCovmapTest__test_non_elf_and_truncated_input",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 153,
+              "line": 154,
               "need": "tool_req__coverage_report_rlib_expansion",
               "verify_type": "partially",
               "result": "passed",
@@ -1232,7 +1232,7 @@
             {
               "name": "ExpandBaselineArchivesTest__test_archive_without_any_mapping_contributes_nothing",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 205,
+              "line": 206,
               "need": "tool_req__coverage_report_rlib_expansion",
               "verify_type": "partially",
               "result": "passed",
@@ -1241,7 +1241,7 @@
             {
               "name": "ExpandBaselineArchivesTest__test_executable_passes_through",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 214,
+              "line": 215,
               "need": "tool_req__coverage_report_rlib_expansion",
               "verify_type": "partially",
               "result": "passed",
@@ -1250,7 +1250,7 @@
             {
               "name": "ExpandBaselineArchivesTest__test_member_without_mapping_is_dropped_and_the_rest_kept",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 189,
+              "line": 190,
               "need": "tool_req__coverage_report_rlib_expansion",
               "verify_type": "partially",
               "result": "passed",
@@ -1259,7 +1259,7 @@
             {
               "name": "ExpandBaselineArchivesTest__test_plain_cc_archive_passes_through",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 181,
+              "line": 182,
               "need": "tool_req__coverage_report_rlib_expansion",
               "verify_type": "partially",
               "result": "passed",
@@ -1268,7 +1268,7 @@
             {
               "name": "ExpandBaselineArchivesTest__test_rlib_is_expanded_to_object_members",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 170,
+              "line": 171,
               "need": "tool_req__coverage_report_rlib_expansion",
               "verify_type": "partially",
               "result": "passed",
@@ -1285,7 +1285,7 @@
             {
               "name": "ExpandBaselineArchivesTest__test_archive_without_any_mapping_contributes_nothing",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 205,
+              "line": 206,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1294,7 +1294,7 @@
             {
               "name": "ExpandBaselineArchivesTest__test_executable_passes_through",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 214,
+              "line": 215,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1303,7 +1303,7 @@
             {
               "name": "ExpandBaselineArchivesTest__test_member_without_mapping_is_dropped_and_the_rest_kept",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 189,
+              "line": 190,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1312,7 +1312,7 @@
             {
               "name": "ExpandBaselineArchivesTest__test_plain_cc_archive_passes_through",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 181,
+              "line": 182,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1321,7 +1321,7 @@
             {
               "name": "ExpandBaselineArchivesTest__test_rlib_is_expanded_to_object_members",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 170,
+              "line": 171,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1330,7 +1330,7 @@
             {
               "name": "FilterLcovTest__test_only_target_records_survive",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 229,
+              "line": 230,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1339,7 +1339,7 @@
             {
               "name": "FilterLcovTest__test_suffix_matching",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 234,
+              "line": 235,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1348,7 +1348,7 @@
             {
               "name": "MergeBaselineHtmlTest__test_baseline_only_rows_and_pages_are_added_and_totals_recomputed",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 613,
+              "line": 614,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1357,7 +1357,7 @@
             {
               "name": "MergeBaselineHtmlTest__test_index_cell_follows_the_watermark",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 641,
+              "line": 642,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1366,7 +1366,7 @@
             {
               "name": "MergeBaselineHtmlTest__test_nothing_to_add_leaves_the_index_alone",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 636,
+              "line": 637,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1375,7 +1375,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_export_separates_stderr",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 738,
+              "line": 739,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1384,7 +1384,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_get_covered_files_applies_the_path_map",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 707,
+              "line": 708,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1393,7 +1393,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_get_covered_files_normalises_paths",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 671,
+              "line": 672,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1402,7 +1402,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_get_covered_files_restores_names_displayed_relative_to_the_root",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 689,
+              "line": 690,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1411,7 +1411,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_report_flags",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 747,
+              "line": 748,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1420,7 +1420,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_show_html_flags",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 715,
+              "line": 716,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1429,7 +1429,7 @@
             {
               "name": "SelectFilesTest__test_allowlisted_file_without_any_coverage_data_is_reported",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1118,
+              "line": 1120,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1438,7 +1438,7 @@
             {
               "name": "SelectFilesTest__test_duplicate_test_variants_keep_the_declared_path",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1149,
+              "line": 1151,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1447,7 +1447,7 @@
             {
               "name": "SelectFilesTest__test_no_allowlist_keeps_everything",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1170,
+              "line": 1172,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1456,7 +1456,7 @@
             {
               "name": "SelectFilesTest__test_out_of_scope_and_redundant_variants_are_excluded",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1085,
+              "line": 1087,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1465,7 +1465,7 @@
             {
               "name": "RedundantBaselineVariantsTest__test_empty_inputs",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1427,
+              "line": 1429,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1474,7 +1474,7 @@
             {
               "name": "RedundantBaselineVariantsTest__test_generated_header_variant_from_baseline_is_redundant",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1403,
+              "line": 1405,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1483,7 +1483,7 @@
             {
               "name": "RedundantBaselineVariantsTest__test_plain_sources_and_untested_files_are_kept",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1418,
+              "line": 1420,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1492,7 +1492,7 @@
             {
               "name": "BaselineTest__test_compiled_stems_from_gcno_paths",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 303,
+              "line": 304,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1501,7 +1501,7 @@
             {
               "name": "BaselineTest__test_gcno_manifest_resolution_and_missing_file_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 286,
+              "line": 287,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1510,7 +1510,7 @@
             {
               "name": "BaselineTest__test_gcov_baseline_runs_the_tool_and_tolerates_failures",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 268,
+              "line": 269,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1519,7 +1519,7 @@
             {
               "name": "BaselineTest__test_merge_prefers_test_data_and_zeroes_baseline_only_files",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 314,
+              "line": 315,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1528,7 +1528,7 @@
             {
               "name": "BaselineTest__test_records_from_gcov_json",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 260,
+              "line": 261,
               "need": "tool_req__coverage_report_baseline_zero",
               "verify_type": "partially",
               "result": "passed",
@@ -1599,7 +1599,7 @@
             {
               "name": "MakeLcovPathsRelativeTest__test_external_paths_are_unchanged",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 261,
+              "line": 262,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1608,7 +1608,7 @@
             {
               "name": "MakeLcovPathsRelativeTest__test_non_sf_lines_are_preserved",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 265,
+              "line": 266,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1617,7 +1617,7 @@
             {
               "name": "MakeLcovPathsRelativeTest__test_proc_self_cwd_prefix_and_path_map",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 251,
+              "line": 252,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1626,7 +1626,7 @@
             {
               "name": "MakeLcovPathsRelativeTest__test_workspace_paths_become_relative",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 241,
+              "line": 242,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1635,7 +1635,7 @@
             {
               "name": "MakeLcovPathsRelativeTest__test_workspace_root_without_trailing_slash",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 246,
+              "line": 247,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1644,7 +1644,7 @@
             {
               "name": "MakeHtmlPathsRelativeTest__test_missing_dir_is_a_noop",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 289,
+              "line": 290,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1653,7 +1653,7 @@
             {
               "name": "MakeHtmlPathsRelativeTest__test_source_title_is_rewritten_and_hrefs_untouched",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 274,
+              "line": 275,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1662,7 +1662,7 @@
             {
               "name": "ReporterMainTest__test_empty_allowlist_is_an_error",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 943,
+              "line": 945,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1671,7 +1671,7 @@
             {
               "name": "ReporterMainTest__test_foreign_virtual_include_is_resolved_against_the_allowlist",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 905,
+              "line": 907,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1680,7 +1680,7 @@
             {
               "name": "ReporterMainTest__test_full_report",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 821,
+              "line": 822,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1689,7 +1689,7 @@
             {
               "name": "ReporterMainTest__test_in_scope_file_without_coverage_data_is_listed",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 891,
+              "line": 893,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1698,7 +1698,7 @@
             {
               "name": "ReporterMainTest__test_invalid_reports_write_empty_zip",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 930,
+              "line": 932,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1707,7 +1707,7 @@
             {
               "name": "ReporterMainTest__test_missing_llvm_tools_is_an_error",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 938,
+              "line": 940,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1716,7 +1716,7 @@
             {
               "name": "ReporterMainTest__test_no_reports_writes_empty_zip",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 923,
+              "line": 925,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1725,7 +1725,7 @@
             {
               "name": "ReporterMainTest__test_path_map_files_headers_under_declared_path",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 857,
+              "line": 859,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1734,7 +1734,7 @@
             {
               "name": "CanonicalPathTest__test_instrumentation_filter_suspects_flags_libraries_tested_from_a_test_subdirectory",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 966,
+              "line": 968,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1743,7 +1743,7 @@
             {
               "name": "CanonicalPathTest__test_plain_paths_are_unchanged",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 955,
+              "line": 957,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1752,7 +1752,7 @@
             {
               "name": "CanonicalPathTest__test_unmapped_virtual_path_keeps_its_config_free_form",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 996,
+              "line": 998,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1761,7 +1761,7 @@
             {
               "name": "CanonicalPathTest__test_virtual_path_maps_to_declared_header_under_any_config",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 959,
+              "line": 961,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1770,7 +1770,7 @@
             {
               "name": "CanonicalPathTest__test_warn_instrumentation_filter_names_the_flag",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 982,
+              "line": 984,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1779,7 +1779,7 @@
             {
               "name": "ForeignVirtualIncludesTest__test_ambiguous_tail_is_reported_not_guessed",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1025,
+              "line": 1027,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1788,7 +1788,7 @@
             {
               "name": "ForeignVirtualIncludesTest__test_include_prefix_components_are_skipped",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1040,
+              "line": 1042,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1797,7 +1797,7 @@
             {
               "name": "ForeignVirtualIncludesTest__test_no_match_and_non_virtual_names_are_left_alone",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1049,
+              "line": 1051,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1806,7 +1806,7 @@
             {
               "name": "ForeignVirtualIncludesTest__test_unique_tail_resolves",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1015,
+              "line": 1017,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1815,7 +1815,7 @@
             {
               "name": "StageSourcesTest__test_links_follow_the_raw_layout_and_missing_files_are_reported",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1218,
+              "line": 1220,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1824,7 +1824,7 @@
             {
               "name": "StageSourcesTest__test_resolution_order_runfiles_then_workspace",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1204,
+              "line": 1206,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1833,7 +1833,7 @@
             {
               "name": "RelocateHtmlPagesTest__test_missing_coverage_dir_is_a_noop",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1318,
+              "line": 1320,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1842,7 +1842,7 @@
             {
               "name": "RelocateHtmlPagesTest__test_pages_index_and_asset_links",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1256,
+              "line": 1258,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1851,7 +1851,7 @@
             {
               "name": "RelocateHtmlPagesTest__test_second_page_for_the_same_file_is_dropped_with_a_warning",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1306,
+              "line": 1308,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1860,7 +1860,7 @@
             {
               "name": "PathMapAndSummaryTest__test_load_path_map",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1327,
+              "line": 1329,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1869,7 +1869,7 @@
             {
               "name": "PathMapAndSummaryTest__test_summary_names_are_canonical_and_aligned",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1339,
+              "line": 1341,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1878,7 +1878,7 @@
             {
               "name": "ConfigPrefixTest__test_lcov_and_html_paths_drop_the_config_prefix",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1382,
+              "line": 1384,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1887,7 +1887,7 @@
             {
               "name": "ConfigPrefixTest__test_strip_config_prefix",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1364,
+              "line": 1366,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1896,7 +1896,7 @@
             {
               "name": "PathsTest__test_canonical_names_use_path_map_and_foreign_trees",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 219,
+              "line": 220,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1905,7 +1905,7 @@
             {
               "name": "PathsTest__test_merge_by_name_sums_variants_of_one_file",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 232,
+              "line": 233,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1914,7 +1914,7 @@
             {
               "name": "PathsTest__test_normalize_raw",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 214,
+              "line": 215,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -1923,7 +1923,7 @@
             {
               "name": "PathsTest__test_rust_sources_are_not_findings_on_gcov",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 252,
+              "line": 253,
               "need": "tool_req__coverage_report_relative_paths",
               "verify_type": "partially",
               "result": "passed",
@@ -2003,7 +2003,7 @@
             {
               "name": "WriteEmptyOutputTest__test_produces_valid_empty_zip",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 295,
+              "line": 296,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2012,7 +2012,7 @@
             {
               "name": "FindCxxfiltTest__test_explicit_then_sibling_then_none",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 490,
+              "line": 491,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2021,7 +2021,7 @@
             {
               "name": "RunCommandTest__test_failure_exits",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 555,
+              "line": 556,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2030,7 +2030,7 @@
             {
               "name": "RunCommandTest__test_separate_stderr_keeps_stdout_clean",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 545,
+              "line": 546,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2039,7 +2039,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_export_separates_stderr",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 738,
+              "line": 739,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2048,7 +2048,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_get_covered_files_applies_the_path_map",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 707,
+              "line": 708,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2057,7 +2057,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_get_covered_files_normalises_paths",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 671,
+              "line": 672,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2066,7 +2066,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_get_covered_files_restores_names_displayed_relative_to_the_root",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 689,
+              "line": 690,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2075,7 +2075,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_report_flags",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 747,
+              "line": 748,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2084,7 +2084,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_show_html_flags",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 715,
+              "line": 716,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2093,7 +2093,7 @@
             {
               "name": "ReporterMainTest__test_empty_allowlist_is_an_error",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 943,
+              "line": 945,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2102,7 +2102,7 @@
             {
               "name": "ReporterMainTest__test_foreign_virtual_include_is_resolved_against_the_allowlist",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 905,
+              "line": 907,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2111,7 +2111,7 @@
             {
               "name": "ReporterMainTest__test_full_report",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 821,
+              "line": 822,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2120,7 +2120,7 @@
             {
               "name": "ReporterMainTest__test_in_scope_file_without_coverage_data_is_listed",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 891,
+              "line": 893,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2129,7 +2129,7 @@
             {
               "name": "ReporterMainTest__test_invalid_reports_write_empty_zip",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 930,
+              "line": 932,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2138,7 +2138,7 @@
             {
               "name": "ReporterMainTest__test_missing_llvm_tools_is_an_error",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 938,
+              "line": 940,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2147,7 +2147,7 @@
             {
               "name": "ReporterMainTest__test_no_reports_writes_empty_zip",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 923,
+              "line": 925,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2156,7 +2156,7 @@
             {
               "name": "ReporterMainTest__test_path_map_files_headers_under_declared_path",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 857,
+              "line": 859,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2165,7 +2165,7 @@
             {
               "name": "StageSourcesTest__test_links_follow_the_raw_layout_and_missing_files_are_reported",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1218,
+              "line": 1220,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2174,7 +2174,7 @@
             {
               "name": "StageSourcesTest__test_resolution_order_runfiles_then_workspace",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1204,
+              "line": 1206,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2183,7 +2183,7 @@
             {
               "name": "RelocateHtmlPagesTest__test_missing_coverage_dir_is_a_noop",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1318,
+              "line": 1320,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2192,7 +2192,7 @@
             {
               "name": "RelocateHtmlPagesTest__test_pages_index_and_asset_links",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1256,
+              "line": 1258,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2201,7 +2201,115 @@
             {
               "name": "RelocateHtmlPagesTest__test_second_page_for_the_same_file_is_dropped_with_a_warning",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1306,
+              "line": 1308,
+              "need": "tool_req__coverage_report_outputs",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ParseTest__test_negative_counts_are_clamped_and_stray_lines_ignored",
+              "file": "tests/unit/score_coverage/cobertura_test.py",
+              "line": 54,
+              "need": "tool_req__coverage_report_outputs",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ParseTest__test_never_evaluated_branch_counts_as_zero",
+              "file": "tests/unit/score_coverage/cobertura_test.py",
+              "line": 51,
+              "need": "tool_req__coverage_report_outputs",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ParseTest__test_records_of_the_same_file_are_summed",
+              "file": "tests/unit/score_coverage/cobertura_test.py",
+              "line": 46,
+              "need": "tool_req__coverage_report_outputs",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ConvertTest__test_branch_line_has_condition_coverage",
+              "file": "tests/unit/score_coverage/cobertura_test.py",
+              "line": 78,
+              "need": "tool_req__coverage_report_outputs",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ConvertTest__test_branch_without_line_record_counts_as_executed_line",
+              "file": "tests/unit/score_coverage/cobertura_test.py",
+              "line": 115,
+              "need": "tool_req__coverage_report_outputs",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ConvertTest__test_empty_input_gives_empty_report",
+              "file": "tests/unit/score_coverage/cobertura_test.py",
+              "line": 124,
+              "need": "tool_req__coverage_report_outputs",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ConvertTest__test_functions_give_no_methods",
+              "file": "tests/unit/score_coverage/cobertura_test.py",
+              "line": 84,
+              "need": "tool_req__coverage_report_outputs",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ConvertTest__test_one_package_per_directory_one_class_per_file",
+              "file": "tests/unit/score_coverage/cobertura_test.py",
+              "line": 70,
+              "need": "tool_req__coverage_report_outputs",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ConvertTest__test_output_is_reproducible",
+              "file": "tests/unit/score_coverage/cobertura_test.py",
+              "line": 129,
+              "need": "tool_req__coverage_report_outputs",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ConvertTest__test_required_attributes_of_the_dtd_are_present",
+              "file": "tests/unit/score_coverage/cobertura_test.py",
+              "line": 89,
+              "need": "tool_req__coverage_report_outputs",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "ConvertTest__test_totals",
+              "file": "tests/unit/score_coverage/cobertura_test.py",
+              "line": 61,
+              "need": "tool_req__coverage_report_outputs",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "WriteTest__test_write_creates_parent_directory",
+              "file": "tests/unit/score_coverage/cobertura_test.py",
+              "line": 140,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2210,7 +2318,7 @@
             {
               "name": "GcovrRenderingTest__test_render_html_with_real_gcovr",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 415,
+              "line": 416,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2219,7 +2327,7 @@
             {
               "name": "GcovrRenderingTest__test_tracefile_shape",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 402,
+              "line": 403,
               "need": "tool_req__coverage_report_outputs",
               "verify_type": "partially",
               "result": "passed",
@@ -2245,7 +2353,7 @@
             {
               "name": "ReadReportsFileTest__test_blank_lines_dropped",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 406,
+              "line": 407,
               "need": "tool_req__coverage_report_merged_profile",
               "verify_type": "partially",
               "result": "passed",
@@ -2254,7 +2362,7 @@
             {
               "name": "ExtractReportsTest__test_invalid_inputs_are_skipped",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 444,
+              "line": 445,
               "need": "tool_req__coverage_report_merged_profile",
               "verify_type": "partially",
               "result": "passed",
@@ -2263,7 +2371,7 @@
             {
               "name": "ExtractReportsTest__test_valid_reports_are_extracted",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 436,
+              "line": 437,
               "need": "tool_req__coverage_report_merged_profile",
               "verify_type": "partially",
               "result": "passed",
@@ -2272,7 +2380,7 @@
             {
               "name": "ResolveToolTest__test_preference_order",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 474,
+              "line": 475,
               "need": "tool_req__coverage_report_merged_profile",
               "verify_type": "partially",
               "result": "passed",
@@ -2281,7 +2389,7 @@
             {
               "name": "ReporterMainTest__test_empty_allowlist_is_an_error",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 943,
+              "line": 945,
               "need": "tool_req__coverage_report_merged_profile",
               "verify_type": "partially",
               "result": "passed",
@@ -2290,7 +2398,7 @@
             {
               "name": "ReporterMainTest__test_foreign_virtual_include_is_resolved_against_the_allowlist",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 905,
+              "line": 907,
               "need": "tool_req__coverage_report_merged_profile",
               "verify_type": "partially",
               "result": "passed",
@@ -2299,7 +2407,7 @@
             {
               "name": "ReporterMainTest__test_full_report",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 821,
+              "line": 822,
               "need": "tool_req__coverage_report_merged_profile",
               "verify_type": "partially",
               "result": "passed",
@@ -2308,7 +2416,7 @@
             {
               "name": "ReporterMainTest__test_in_scope_file_without_coverage_data_is_listed",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 891,
+              "line": 893,
               "need": "tool_req__coverage_report_merged_profile",
               "verify_type": "partially",
               "result": "passed",
@@ -2317,7 +2425,7 @@
             {
               "name": "ReporterMainTest__test_invalid_reports_write_empty_zip",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 930,
+              "line": 932,
               "need": "tool_req__coverage_report_merged_profile",
               "verify_type": "partially",
               "result": "passed",
@@ -2326,7 +2434,7 @@
             {
               "name": "ReporterMainTest__test_missing_llvm_tools_is_an_error",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 938,
+              "line": 940,
               "need": "tool_req__coverage_report_merged_profile",
               "verify_type": "partially",
               "result": "passed",
@@ -2335,7 +2443,7 @@
             {
               "name": "ReporterMainTest__test_no_reports_writes_empty_zip",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 923,
+              "line": 925,
               "need": "tool_req__coverage_report_merged_profile",
               "verify_type": "partially",
               "result": "passed",
@@ -2344,7 +2452,7 @@
             {
               "name": "ReporterMainTest__test_path_map_files_headers_under_declared_path",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 857,
+              "line": 859,
               "need": "tool_req__coverage_report_merged_profile",
               "verify_type": "partially",
               "result": "passed",
@@ -2397,7 +2505,7 @@
             {
               "name": "LoadAllowlistAndBaselineTest__test_allowlist_comments_and_blank_lines_ignored",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 516,
+              "line": 517,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2406,7 +2514,7 @@
             {
               "name": "LoadAllowlistAndBaselineTest__test_baseline_objects_resolved_via_main_repo",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 523,
+              "line": 524,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2415,7 +2523,7 @@
             {
               "name": "LoadAllowlistAndBaselineTest__test_missing_baseline_object_is_a_hard_error",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 535,
+              "line": 536,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2424,7 +2532,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_export_separates_stderr",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 738,
+              "line": 739,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2433,7 +2541,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_get_covered_files_applies_the_path_map",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 707,
+              "line": 708,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2442,7 +2550,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_get_covered_files_normalises_paths",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 671,
+              "line": 672,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2451,7 +2559,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_get_covered_files_restores_names_displayed_relative_to_the_root",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 689,
+              "line": 690,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2460,7 +2568,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_report_flags",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 747,
+              "line": 748,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2469,7 +2577,7 @@
             {
               "name": "LlvmCovInvocationsTest__test_show_html_flags",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 715,
+              "line": 716,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2478,7 +2586,7 @@
             {
               "name": "ReporterMainTest__test_empty_allowlist_is_an_error",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 943,
+              "line": 945,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2487,7 +2595,7 @@
             {
               "name": "ReporterMainTest__test_foreign_virtual_include_is_resolved_against_the_allowlist",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 905,
+              "line": 907,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2496,7 +2604,7 @@
             {
               "name": "ReporterMainTest__test_full_report",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 821,
+              "line": 822,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2505,7 +2613,7 @@
             {
               "name": "ReporterMainTest__test_in_scope_file_without_coverage_data_is_listed",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 891,
+              "line": 893,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2514,7 +2622,7 @@
             {
               "name": "ReporterMainTest__test_invalid_reports_write_empty_zip",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 930,
+              "line": 932,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2523,7 +2631,7 @@
             {
               "name": "ReporterMainTest__test_missing_llvm_tools_is_an_error",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 938,
+              "line": 940,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2532,7 +2640,7 @@
             {
               "name": "ReporterMainTest__test_no_reports_writes_empty_zip",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 923,
+              "line": 925,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2541,7 +2649,7 @@
             {
               "name": "ReporterMainTest__test_path_map_files_headers_under_declared_path",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 857,
+              "line": 859,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2550,7 +2658,7 @@
             {
               "name": "ExclusionRegexTest__test_does_not_hit_a_longer_in_scope_path_with_the_same_suffix",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1070,
+              "line": 1072,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2559,7 +2667,7 @@
             {
               "name": "ExclusionRegexTest__test_matches_the_raw_path_under_every_known_prefix",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1065,
+              "line": 1067,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2568,7 +2676,7 @@
             {
               "name": "ExclusionRegexTest__test_special_characters_are_literal",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1075,
+              "line": 1077,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2577,7 +2685,7 @@
             {
               "name": "SelectFilesTest__test_allowlisted_file_without_any_coverage_data_is_reported",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1118,
+              "line": 1120,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2586,7 +2694,7 @@
             {
               "name": "SelectFilesTest__test_duplicate_test_variants_keep_the_declared_path",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1149,
+              "line": 1151,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2595,7 +2703,7 @@
             {
               "name": "SelectFilesTest__test_no_allowlist_keeps_everything",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1170,
+              "line": 1172,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2604,7 +2712,7 @@
             {
               "name": "SelectFilesTest__test_out_of_scope_and_redundant_variants_are_excluded",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1085,
+              "line": 1087,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2613,7 +2721,7 @@
             {
               "name": "RedundantBaselineVariantsTest__test_empty_inputs",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1427,
+              "line": 1429,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2622,7 +2730,7 @@
             {
               "name": "RedundantBaselineVariantsTest__test_generated_header_variant_from_baseline_is_redundant",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1403,
+              "line": 1405,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2631,7 +2739,7 @@
             {
               "name": "RedundantBaselineVariantsTest__test_plain_sources_and_untested_files_are_kept",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1418,
+              "line": 1420,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2640,7 +2748,7 @@
             {
               "name": "GcovReporterMainTest__test_empty_allowlist_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 580,
+              "line": 585,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2649,7 +2757,7 @@
             {
               "name": "GcovReporterMainTest__test_full_report",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 533,
+              "line": 534,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2658,7 +2766,7 @@
             {
               "name": "GcovReporterMainTest__test_missing_gcov_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 575,
+              "line": 580,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2667,7 +2775,7 @@
             {
               "name": "GcovReporterMainTest__test_no_reports_writes_empty_zip",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 568,
+              "line": 573,
               "need": "tool_req__coverage_report_allowlist",
               "verify_type": "partially",
               "result": "passed",
@@ -2738,7 +2846,7 @@
             {
               "name": "LoadAllowlistAndBaselineTest__test_allowlist_comments_and_blank_lines_ignored",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 516,
+              "line": 517,
               "need": "tool_req__coverage_report_missing_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -2747,7 +2855,7 @@
             {
               "name": "LoadAllowlistAndBaselineTest__test_baseline_objects_resolved_via_main_repo",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 523,
+              "line": 524,
               "need": "tool_req__coverage_report_missing_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -2756,7 +2864,7 @@
             {
               "name": "LoadAllowlistAndBaselineTest__test_missing_baseline_object_is_a_hard_error",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 535,
+              "line": 536,
               "need": "tool_req__coverage_report_missing_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -2773,7 +2881,7 @@
             {
               "name": "CanonicalPathTest__test_instrumentation_filter_suspects_flags_libraries_tested_from_a_test_subdirectory",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 966,
+              "line": 968,
               "need": "tool_req__coverage_scope_transitive",
               "verify_type": "partially",
               "result": "passed",
@@ -2782,7 +2890,7 @@
             {
               "name": "CanonicalPathTest__test_plain_paths_are_unchanged",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 955,
+              "line": 957,
               "need": "tool_req__coverage_scope_transitive",
               "verify_type": "partially",
               "result": "passed",
@@ -2791,7 +2899,7 @@
             {
               "name": "CanonicalPathTest__test_unmapped_virtual_path_keeps_its_config_free_form",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 996,
+              "line": 998,
               "need": "tool_req__coverage_scope_transitive",
               "verify_type": "partially",
               "result": "passed",
@@ -2800,7 +2908,7 @@
             {
               "name": "CanonicalPathTest__test_virtual_path_maps_to_declared_header_under_any_config",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 959,
+              "line": 961,
               "need": "tool_req__coverage_scope_transitive",
               "verify_type": "partially",
               "result": "passed",
@@ -2809,7 +2917,7 @@
             {
               "name": "CanonicalPathTest__test_warn_instrumentation_filter_names_the_flag",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 982,
+              "line": 984,
               "need": "tool_req__coverage_scope_transitive",
               "verify_type": "partially",
               "result": "passed",
@@ -2818,7 +2926,7 @@
             {
               "name": "ForeignVirtualIncludesTest__test_ambiguous_tail_is_reported_not_guessed",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1025,
+              "line": 1027,
               "need": "tool_req__coverage_scope_transitive",
               "verify_type": "partially",
               "result": "passed",
@@ -2827,7 +2935,7 @@
             {
               "name": "ForeignVirtualIncludesTest__test_include_prefix_components_are_skipped",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1040,
+              "line": 1042,
               "need": "tool_req__coverage_scope_transitive",
               "verify_type": "partially",
               "result": "passed",
@@ -2836,7 +2944,7 @@
             {
               "name": "ForeignVirtualIncludesTest__test_no_match_and_non_virtual_names_are_left_alone",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1049,
+              "line": 1051,
               "need": "tool_req__coverage_scope_transitive",
               "verify_type": "partially",
               "result": "passed",
@@ -2845,7 +2953,7 @@
             {
               "name": "ForeignVirtualIncludesTest__test_unique_tail_resolves",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1015,
+              "line": 1017,
               "need": "tool_req__coverage_scope_transitive",
               "verify_type": "partially",
               "result": "passed",
@@ -2854,7 +2962,7 @@
             {
               "name": "ConfigPrefixTest__test_lcov_and_html_paths_drop_the_config_prefix",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1382,
+              "line": 1384,
               "need": "tool_req__coverage_scope_transitive",
               "verify_type": "partially",
               "result": "passed",
@@ -2863,7 +2971,7 @@
             {
               "name": "ConfigPrefixTest__test_strip_config_prefix",
               "file": "tests/unit/score_coverage/reporter_test.py",
-              "line": 1364,
+              "line": 1366,
               "need": "tool_req__coverage_scope_transitive",
               "verify_type": "partially",
               "result": "passed",
@@ -2880,7 +2988,7 @@
             {
               "name": "ParseAndRenderLcovTest__test_negative_counts_are_clamped",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 206,
+              "line": 207,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2889,7 +2997,7 @@
             {
               "name": "ParseAndRenderLcovTest__test_never_reached_plus_count_is_count",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 186,
+              "line": 187,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2898,7 +3006,7 @@
             {
               "name": "ParseAndRenderLcovTest__test_parse_records_lines_branches_functions",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 171,
+              "line": 172,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2907,7 +3015,7 @@
             {
               "name": "ParseAndRenderLcovTest__test_records_of_two_tests_are_summed",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 177,
+              "line": 178,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2916,7 +3024,7 @@
             {
               "name": "ParseAndRenderLcovTest__test_render_round_trip_and_totals",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 191,
+              "line": 192,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2925,7 +3033,7 @@
             {
               "name": "ParseAndRenderLcovTest__test_zeroed_keeps_structure",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 200,
+              "line": 201,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2934,7 +3042,7 @@
             {
               "name": "PathsTest__test_canonical_names_use_path_map_and_foreign_trees",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 219,
+              "line": 220,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2943,7 +3051,7 @@
             {
               "name": "PathsTest__test_merge_by_name_sums_variants_of_one_file",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 232,
+              "line": 233,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2952,7 +3060,7 @@
             {
               "name": "PathsTest__test_normalize_raw",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 214,
+              "line": 215,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2961,7 +3069,7 @@
             {
               "name": "PathsTest__test_rust_sources_are_not_findings_on_gcov",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 252,
+              "line": 253,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2970,7 +3078,7 @@
             {
               "name": "GcovReporterMainTest__test_empty_allowlist_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 580,
+              "line": 585,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2979,7 +3087,7 @@
             {
               "name": "GcovReporterMainTest__test_full_report",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 533,
+              "line": 534,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2988,7 +3096,7 @@
             {
               "name": "GcovReporterMainTest__test_missing_gcov_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 575,
+              "line": 580,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -2997,7 +3105,7 @@
             {
               "name": "GcovReporterMainTest__test_no_reports_writes_empty_zip",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 568,
+              "line": 573,
               "need": "tool_req__coverage_gcov_merge",
               "verify_type": "partially",
               "result": "passed",
@@ -3023,7 +3131,7 @@
             {
               "name": "BaselineTest__test_compiled_stems_from_gcno_paths",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 303,
+              "line": 304,
               "need": "tool_req__coverage_gcov_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -3032,7 +3140,7 @@
             {
               "name": "BaselineTest__test_gcno_manifest_resolution_and_missing_file_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 286,
+              "line": 287,
               "need": "tool_req__coverage_gcov_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -3041,7 +3149,7 @@
             {
               "name": "BaselineTest__test_gcov_baseline_runs_the_tool_and_tolerates_failures",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 268,
+              "line": 269,
               "need": "tool_req__coverage_gcov_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -3050,7 +3158,7 @@
             {
               "name": "BaselineTest__test_merge_prefers_test_data_and_zeroes_baseline_only_files",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 314,
+              "line": 315,
               "need": "tool_req__coverage_gcov_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -3059,7 +3167,7 @@
             {
               "name": "BaselineTest__test_records_from_gcov_json",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 260,
+              "line": 261,
               "need": "tool_req__coverage_gcov_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -3068,7 +3176,7 @@
             {
               "name": "GcovReporterMainTest__test_empty_allowlist_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 580,
+              "line": 585,
               "need": "tool_req__coverage_gcov_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -3077,7 +3185,7 @@
             {
               "name": "GcovReporterMainTest__test_full_report",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 533,
+              "line": 534,
               "need": "tool_req__coverage_gcov_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -3086,7 +3194,7 @@
             {
               "name": "GcovReporterMainTest__test_missing_gcov_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 575,
+              "line": 580,
               "need": "tool_req__coverage_gcov_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -3095,7 +3203,7 @@
             {
               "name": "GcovReporterMainTest__test_no_reports_writes_empty_zip",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 568,
+              "line": 573,
               "need": "tool_req__coverage_gcov_baseline",
               "verify_type": "partially",
               "result": "passed",
@@ -3121,7 +3229,7 @@
             {
               "name": "ThrowBranchesTest__test_add_and_zeroed_carry_the_layouts_of_every_translation_unit",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 336,
+              "line": 337,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
               "result": "passed",
@@ -3130,7 +3238,7 @@
             {
               "name": "ThrowBranchesTest__test_drop_throw_branches_removes_the_exception_edge_only",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 342,
+              "line": 343,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
               "result": "passed",
@@ -3139,7 +3247,7 @@
             {
               "name": "ThrowBranchesTest__test_exclude_throw_branches_is_opt_in",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 394,
+              "line": 395,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
               "result": "passed",
@@ -3148,7 +3256,7 @@
             {
               "name": "ThrowBranchesTest__test_files_without_baseline_or_without_the_branch_are_tolerated",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 387,
+              "line": 388,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
               "result": "passed",
@@ -3157,7 +3265,7 @@
             {
               "name": "ThrowBranchesTest__test_layouts_that_agree_on_every_shared_index_are_filtered",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 366,
+              "line": 367,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
               "result": "passed",
@@ -3166,7 +3274,7 @@
             {
               "name": "ThrowBranchesTest__test_lines_with_branches_unknown_to_the_baseline_are_left_unchanged",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 374,
+              "line": 375,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
               "result": "passed",
@@ -3175,7 +3283,7 @@
             {
               "name": "ThrowBranchesTest__test_lines_with_conflicting_layouts_are_left_unchanged",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 360,
+              "line": 361,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
               "result": "passed",
@@ -3184,7 +3292,7 @@
             {
               "name": "ThrowBranchesTest__test_lines_without_exception_edges_are_not_counted",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 382,
+              "line": 383,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
               "result": "passed",
@@ -3193,7 +3301,7 @@
             {
               "name": "ThrowBranchesTest__test_records_from_gcov_json_keeps_the_throw_layout_per_line",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 329,
+              "line": 330,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
               "result": "passed",
@@ -3202,7 +3310,7 @@
             {
               "name": "ThrowBranchesTest__test_unreached_exception_edges_are_dropped_and_counted",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 354,
+              "line": 355,
               "need": "tool_req__coverage_gcov_throw_branches",
               "verify_type": "partially",
               "result": "passed",
@@ -3228,7 +3336,7 @@
             {
               "name": "GcovrRenderingTest__test_render_html_with_real_gcovr",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 415,
+              "line": 416,
               "need": "tool_req__coverage_gcov_html",
               "verify_type": "partially",
               "result": "passed",
@@ -3237,7 +3345,7 @@
             {
               "name": "GcovrRenderingTest__test_tracefile_shape",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 402,
+              "line": 403,
               "need": "tool_req__coverage_gcov_html",
               "verify_type": "partially",
               "result": "passed",
@@ -3263,7 +3371,7 @@
             {
               "name": "GcovReporterMainTest__test_empty_allowlist_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 580,
+              "line": 585,
               "need": "tool_req__coverage_report_unmapped",
               "verify_type": "partially",
               "result": "passed",
@@ -3272,7 +3380,7 @@
             {
               "name": "GcovReporterMainTest__test_full_report",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 533,
+              "line": 534,
               "need": "tool_req__coverage_report_unmapped",
               "verify_type": "partially",
               "result": "passed",
@@ -3281,7 +3389,7 @@
             {
               "name": "GcovReporterMainTest__test_missing_gcov_is_an_error",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 575,
+              "line": 580,
               "need": "tool_req__coverage_report_unmapped",
               "verify_type": "partially",
               "result": "passed",
@@ -3290,7 +3398,7 @@
             {
               "name": "GcovReporterMainTest__test_no_reports_writes_empty_zip",
               "file": "tests/unit/score_coverage/gcov_reporter_test.py",
-              "line": 568,
+              "line": 573,
               "need": "tool_req__coverage_report_unmapped",
               "verify_type": "partially",
               "result": "passed",
@@ -3343,7 +3451,7 @@
             {
               "name": "ParseThresholdTest__test_default_is_100",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 84,
+              "line": 90,
               "need": "tool_req__coverage_gate_threshold",
               "verify_type": "partially",
               "result": "passed",
@@ -3352,7 +3460,7 @@
             {
               "name": "ParseThresholdTest__test_garbage_is_an_error_not_a_permissive_gate",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 95,
+              "line": 101,
               "need": "tool_req__coverage_gate_threshold",
               "verify_type": "partially",
               "result": "passed",
@@ -3361,7 +3469,7 @@
             {
               "name": "ParseThresholdTest__test_numbers",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 89,
+              "line": 95,
               "need": "tool_req__coverage_gate_threshold",
               "verify_type": "partially",
               "result": "passed",
@@ -3468,7 +3576,7 @@
             {
               "name": "RawLineCoverageTest__test_baseline_only_records_count_towards_the_denominator",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 114,
+              "line": 120,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3477,7 +3585,7 @@
             {
               "name": "RawLineCoverageTest__test_corrupt_records_are_errors",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 136,
+              "line": 142,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3486,7 +3594,7 @@
             {
               "name": "RawLineCoverageTest__test_missing_file",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 124,
+              "line": 130,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3495,7 +3603,7 @@
             {
               "name": "RawLineCoverageTest__test_no_instrumented_lines_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 128,
+              "line": 134,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3504,7 +3612,7 @@
             {
               "name": "RawLineCoverageTest__test_result_is_not_rounded",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 118,
+              "line": 124,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3513,7 +3621,7 @@
             {
               "name": "RawLineCoverageTest__test_sums_all_records",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 110,
+              "line": 116,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3522,7 +3630,7 @@
             {
               "name": "EffectiveLineCoverageTest__test_integer_is_accepted",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 160,
+              "line": 166,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3531,7 +3639,7 @@
             {
               "name": "EffectiveLineCoverageTest__test_malformed_reports",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 168,
+              "line": 174,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3540,7 +3648,7 @@
             {
               "name": "EffectiveLineCoverageTest__test_missing_report",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 164,
+              "line": 170,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3549,7 +3657,7 @@
             {
               "name": "EffectiveLineCoverageTest__test_reads_summary_value",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 156,
+              "line": 162,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3558,7 +3666,7 @@
             {
               "name": "RunWithoutYamlTest__test_archive_dir_layout",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 333,
+              "line": 339,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3567,7 +3675,16 @@
             {
               "name": "RunWithoutYamlTest__test_archive_is_still_produced_when_gate_fails",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 356,
+              "line": 378,
+              "need": "tool_req__coverage_gate_metric",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "RunWithoutYamlTest__test_archive_without_cobertura_from_an_older_reporter",
+              "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+              "line": 358,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3576,7 +3693,7 @@
             {
               "name": "RunWithoutYamlTest__test_archive_zip_layout",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 346,
+              "line": 367,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3585,7 +3702,7 @@
             {
               "name": "RunWithoutYamlTest__test_custom_output_dir_and_platform_default",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 269,
+              "line": 275,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3594,7 +3711,7 @@
             {
               "name": "RunWithoutYamlTest__test_explicit_summary_md_wins_over_step_summary",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 298,
+              "line": 304,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3603,7 +3720,7 @@
             {
               "name": "RunWithoutYamlTest__test_gate_fails_at_default_threshold",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 253,
+              "line": 259,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3612,7 +3729,7 @@
             {
               "name": "RunWithoutYamlTest__test_gate_fails_exactly_below_threshold",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 258,
+              "line": 264,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3621,7 +3738,7 @@
             {
               "name": "RunWithoutYamlTest__test_gate_passes_at_low_threshold_and_writes_html",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 247,
+              "line": 253,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3630,7 +3747,7 @@
             {
               "name": "RunWithoutYamlTest__test_github_step_summary_is_appended_not_overwritten",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 289,
+              "line": 295,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3639,7 +3756,7 @@
             {
               "name": "RunWithoutYamlTest__test_invalid_threshold_is_an_error_before_any_output",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 264,
+              "line": 270,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3648,7 +3765,7 @@
             {
               "name": "RunWithoutYamlTest__test_missing_testlogs_when_archiving_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 361,
+              "line": 383,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3657,7 +3774,7 @@
             {
               "name": "RunWithoutYamlTest__test_missing_unmapped_list_is_tolerated",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 324,
+              "line": 330,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3666,7 +3783,7 @@
             {
               "name": "RunWithoutYamlTest__test_stale_output_dir_is_replaced",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 277,
+              "line": 283,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3675,7 +3792,7 @@
             {
               "name": "RunWithoutYamlTest__test_summary_md_is_written_even_when_gate_fails",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 282,
+              "line": 288,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3684,7 +3801,7 @@
             {
               "name": "RunWithoutYamlTest__test_unmapped_files_are_reported_summarised_and_archived",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 304,
+              "line": 310,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3693,7 +3810,7 @@
             {
               "name": "RunWithYamlTest__test_archive_includes_justification_report",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 493,
+              "line": 515,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3702,7 +3819,7 @@
             {
               "name": "RunWithYamlTest__test_gates_on_effective_coverage",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 448,
+              "line": 470,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3711,7 +3828,7 @@
             {
               "name": "RunWithYamlTest__test_justify_failure_is_an_error_not_a_verdict",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 473,
+              "line": 495,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3720,7 +3837,7 @@
             {
               "name": "RunWithYamlTest__test_missing_summary_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 480,
+              "line": 502,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3729,7 +3846,7 @@
             {
               "name": "RunWithYamlTest__test_missing_yaml_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 467,
+              "line": 489,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3738,7 +3855,7 @@
             {
               "name": "RunWithYamlTest__test_tools_receive_workspace_relative_inputs",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 456,
+              "line": 478,
               "need": "tool_req__coverage_gate_metric",
               "verify_type": "partially",
               "result": "passed",
@@ -3782,7 +3899,7 @@
             {
               "name": "RawLineCoverageTest__test_baseline_only_records_count_towards_the_denominator",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 114,
+              "line": 120,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3791,7 +3908,7 @@
             {
               "name": "RawLineCoverageTest__test_corrupt_records_are_errors",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 136,
+              "line": 142,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3800,7 +3917,7 @@
             {
               "name": "RawLineCoverageTest__test_missing_file",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 124,
+              "line": 130,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3809,7 +3926,7 @@
             {
               "name": "RawLineCoverageTest__test_no_instrumented_lines_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 128,
+              "line": 134,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3818,7 +3935,7 @@
             {
               "name": "RawLineCoverageTest__test_result_is_not_rounded",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 118,
+              "line": 124,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3827,7 +3944,7 @@
             {
               "name": "RawLineCoverageTest__test_sums_all_records",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 110,
+              "line": 116,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3836,7 +3953,7 @@
             {
               "name": "EffectiveLineCoverageTest__test_integer_is_accepted",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 160,
+              "line": 166,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3845,7 +3962,7 @@
             {
               "name": "EffectiveLineCoverageTest__test_malformed_reports",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 168,
+              "line": 174,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3854,7 +3971,7 @@
             {
               "name": "EffectiveLineCoverageTest__test_missing_report",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 164,
+              "line": 170,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3863,7 +3980,7 @@
             {
               "name": "EffectiveLineCoverageTest__test_reads_summary_value",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 156,
+              "line": 162,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3872,7 +3989,7 @@
             {
               "name": "RunInputValidationTest__test_lcov_with_no_instrumented_lines_yields_no_verdict",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 391,
+              "line": 413,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3881,7 +3998,7 @@
             {
               "name": "RunInputValidationTest__test_missing_report",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 377,
+              "line": 399,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3890,7 +4007,7 @@
             {
               "name": "RunInputValidationTest__test_report_is_not_a_zip",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 381,
+              "line": 403,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3899,7 +4016,7 @@
             {
               "name": "RunInputValidationTest__test_zip_without_html_report",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 386,
+              "line": 408,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3908,7 +4025,7 @@
             {
               "name": "RunWithYamlTest__test_archive_includes_justification_report",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 493,
+              "line": 515,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3917,7 +4034,7 @@
             {
               "name": "RunWithYamlTest__test_gates_on_effective_coverage",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 448,
+              "line": 470,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3926,7 +4043,7 @@
             {
               "name": "RunWithYamlTest__test_justify_failure_is_an_error_not_a_verdict",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 473,
+              "line": 495,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3935,7 +4052,7 @@
             {
               "name": "RunWithYamlTest__test_missing_summary_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 480,
+              "line": 502,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3944,7 +4061,7 @@
             {
               "name": "RunWithYamlTest__test_missing_yaml_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 467,
+              "line": 489,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -3953,7 +4070,7 @@
             {
               "name": "RunWithYamlTest__test_tools_receive_workspace_relative_inputs",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 456,
+              "line": 478,
               "need": "tool_req__coverage_gate_no_verdict",
               "verify_type": "partially",
               "result": "passed",
@@ -4141,7 +4258,7 @@
             {
               "name": "GateTest__test_boundaries",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 185,
+              "line": 191,
               "need": "tool_req__coverage_gate_unrounded",
               "verify_type": "partially",
               "result": "passed",
@@ -4176,7 +4293,7 @@
             {
               "name": "ParseArgsTest__test_all_flags",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 205,
+              "line": 211,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4185,7 +4302,7 @@
             {
               "name": "ParseArgsTest__test_defaults",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 195,
+              "line": 201,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4194,7 +4311,7 @@
             {
               "name": "ParseArgsTest__test_unknown_platform_rejected",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 228,
+              "line": 234,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4203,7 +4320,7 @@
             {
               "name": "RunWithoutYamlTest__test_archive_dir_layout",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 333,
+              "line": 339,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4212,7 +4329,16 @@
             {
               "name": "RunWithoutYamlTest__test_archive_is_still_produced_when_gate_fails",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 356,
+              "line": 378,
+              "need": "tool_req__coverage_summary_first",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "RunWithoutYamlTest__test_archive_without_cobertura_from_an_older_reporter",
+              "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+              "line": 358,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4221,7 +4347,7 @@
             {
               "name": "RunWithoutYamlTest__test_archive_zip_layout",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 346,
+              "line": 367,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4230,7 +4356,7 @@
             {
               "name": "RunWithoutYamlTest__test_custom_output_dir_and_platform_default",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 269,
+              "line": 275,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4239,7 +4365,7 @@
             {
               "name": "RunWithoutYamlTest__test_explicit_summary_md_wins_over_step_summary",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 298,
+              "line": 304,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4248,7 +4374,7 @@
             {
               "name": "RunWithoutYamlTest__test_gate_fails_at_default_threshold",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 253,
+              "line": 259,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4257,7 +4383,7 @@
             {
               "name": "RunWithoutYamlTest__test_gate_fails_exactly_below_threshold",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 258,
+              "line": 264,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4266,7 +4392,7 @@
             {
               "name": "RunWithoutYamlTest__test_gate_passes_at_low_threshold_and_writes_html",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 247,
+              "line": 253,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4275,7 +4401,7 @@
             {
               "name": "RunWithoutYamlTest__test_github_step_summary_is_appended_not_overwritten",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 289,
+              "line": 295,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4284,7 +4410,7 @@
             {
               "name": "RunWithoutYamlTest__test_invalid_threshold_is_an_error_before_any_output",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 264,
+              "line": 270,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4293,7 +4419,7 @@
             {
               "name": "RunWithoutYamlTest__test_missing_testlogs_when_archiving_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 361,
+              "line": 383,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4302,7 +4428,7 @@
             {
               "name": "RunWithoutYamlTest__test_missing_unmapped_list_is_tolerated",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 324,
+              "line": 330,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4311,7 +4437,7 @@
             {
               "name": "RunWithoutYamlTest__test_stale_output_dir_is_replaced",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 277,
+              "line": 283,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4320,7 +4446,7 @@
             {
               "name": "RunWithoutYamlTest__test_summary_md_is_written_even_when_gate_fails",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 282,
+              "line": 288,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4329,7 +4455,7 @@
             {
               "name": "RunWithoutYamlTest__test_unmapped_files_are_reported_summarised_and_archived",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 304,
+              "line": 310,
               "need": "tool_req__coverage_summary_first",
               "verify_type": "partially",
               "result": "passed",
@@ -4562,7 +4688,7 @@
             {
               "name": "ParseArgsTest__test_all_flags",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 205,
+              "line": 211,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4571,7 +4697,7 @@
             {
               "name": "ParseArgsTest__test_defaults",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 195,
+              "line": 201,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4580,7 +4706,7 @@
             {
               "name": "ParseArgsTest__test_unknown_platform_rejected",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 228,
+              "line": 234,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4589,7 +4715,7 @@
             {
               "name": "RunWithoutYamlTest__test_archive_dir_layout",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 333,
+              "line": 339,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4598,7 +4724,16 @@
             {
               "name": "RunWithoutYamlTest__test_archive_is_still_produced_when_gate_fails",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 356,
+              "line": 378,
+              "need": "tool_req__coverage_artifacts",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "RunWithoutYamlTest__test_archive_without_cobertura_from_an_older_reporter",
+              "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+              "line": 358,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4607,7 +4742,7 @@
             {
               "name": "RunWithoutYamlTest__test_archive_zip_layout",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 346,
+              "line": 367,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4616,7 +4751,7 @@
             {
               "name": "RunWithoutYamlTest__test_custom_output_dir_and_platform_default",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 269,
+              "line": 275,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4625,7 +4760,7 @@
             {
               "name": "RunWithoutYamlTest__test_explicit_summary_md_wins_over_step_summary",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 298,
+              "line": 304,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4634,7 +4769,7 @@
             {
               "name": "RunWithoutYamlTest__test_gate_fails_at_default_threshold",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 253,
+              "line": 259,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4643,7 +4778,7 @@
             {
               "name": "RunWithoutYamlTest__test_gate_fails_exactly_below_threshold",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 258,
+              "line": 264,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4652,7 +4787,7 @@
             {
               "name": "RunWithoutYamlTest__test_gate_passes_at_low_threshold_and_writes_html",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 247,
+              "line": 253,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4661,7 +4796,7 @@
             {
               "name": "RunWithoutYamlTest__test_github_step_summary_is_appended_not_overwritten",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 289,
+              "line": 295,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4670,7 +4805,7 @@
             {
               "name": "RunWithoutYamlTest__test_invalid_threshold_is_an_error_before_any_output",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 264,
+              "line": 270,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4679,7 +4814,7 @@
             {
               "name": "RunWithoutYamlTest__test_missing_testlogs_when_archiving_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 361,
+              "line": 383,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4688,7 +4823,7 @@
             {
               "name": "RunWithoutYamlTest__test_missing_unmapped_list_is_tolerated",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 324,
+              "line": 330,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4697,7 +4832,7 @@
             {
               "name": "RunWithoutYamlTest__test_stale_output_dir_is_replaced",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 277,
+              "line": 283,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4706,7 +4841,7 @@
             {
               "name": "RunWithoutYamlTest__test_summary_md_is_written_even_when_gate_fails",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 282,
+              "line": 288,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4715,7 +4850,7 @@
             {
               "name": "RunWithoutYamlTest__test_unmapped_files_are_reported_summarised_and_archived",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 304,
+              "line": 310,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4724,7 +4859,7 @@
             {
               "name": "RunWithYamlTest__test_archive_includes_justification_report",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 493,
+              "line": 515,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4733,7 +4868,7 @@
             {
               "name": "RunWithYamlTest__test_gates_on_effective_coverage",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 448,
+              "line": 470,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4742,7 +4877,7 @@
             {
               "name": "RunWithYamlTest__test_justify_failure_is_an_error_not_a_verdict",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 473,
+              "line": 495,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4751,7 +4886,7 @@
             {
               "name": "RunWithYamlTest__test_missing_summary_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 480,
+              "line": 502,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4760,7 +4895,7 @@
             {
               "name": "RunWithYamlTest__test_missing_yaml_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 467,
+              "line": 489,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4769,7 +4904,7 @@
             {
               "name": "RunWithYamlTest__test_tools_receive_workspace_relative_inputs",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 456,
+              "line": 478,
               "need": "tool_req__coverage_artifacts",
               "verify_type": "partially",
               "result": "passed",
@@ -4930,7 +5065,7 @@
             {
               "name": "RunWithoutYamlTest__test_archive_dir_layout",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 333,
+              "line": 339,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -4939,7 +5074,16 @@
             {
               "name": "RunWithoutYamlTest__test_archive_is_still_produced_when_gate_fails",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 356,
+              "line": 378,
+              "need": "tool_req__coverage_gate_exit_codes",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "RunWithoutYamlTest__test_archive_without_cobertura_from_an_older_reporter",
+              "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+              "line": 358,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -4948,7 +5092,7 @@
             {
               "name": "RunWithoutYamlTest__test_archive_zip_layout",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 346,
+              "line": 367,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -4957,7 +5101,7 @@
             {
               "name": "RunWithoutYamlTest__test_custom_output_dir_and_platform_default",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 269,
+              "line": 275,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -4966,7 +5110,7 @@
             {
               "name": "RunWithoutYamlTest__test_explicit_summary_md_wins_over_step_summary",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 298,
+              "line": 304,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -4975,7 +5119,7 @@
             {
               "name": "RunWithoutYamlTest__test_gate_fails_at_default_threshold",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 253,
+              "line": 259,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -4984,7 +5128,7 @@
             {
               "name": "RunWithoutYamlTest__test_gate_fails_exactly_below_threshold",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 258,
+              "line": 264,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -4993,7 +5137,7 @@
             {
               "name": "RunWithoutYamlTest__test_gate_passes_at_low_threshold_and_writes_html",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 247,
+              "line": 253,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5002,7 +5146,7 @@
             {
               "name": "RunWithoutYamlTest__test_github_step_summary_is_appended_not_overwritten",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 289,
+              "line": 295,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5011,7 +5155,7 @@
             {
               "name": "RunWithoutYamlTest__test_invalid_threshold_is_an_error_before_any_output",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 264,
+              "line": 270,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5020,7 +5164,7 @@
             {
               "name": "RunWithoutYamlTest__test_missing_testlogs_when_archiving_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 361,
+              "line": 383,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5029,7 +5173,7 @@
             {
               "name": "RunWithoutYamlTest__test_missing_unmapped_list_is_tolerated",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 324,
+              "line": 330,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5038,7 +5182,7 @@
             {
               "name": "RunWithoutYamlTest__test_stale_output_dir_is_replaced",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 277,
+              "line": 283,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5047,7 +5191,7 @@
             {
               "name": "RunWithoutYamlTest__test_summary_md_is_written_even_when_gate_fails",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 282,
+              "line": 288,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5056,7 +5200,7 @@
             {
               "name": "RunWithoutYamlTest__test_unmapped_files_are_reported_summarised_and_archived",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 304,
+              "line": 310,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5065,7 +5209,7 @@
             {
               "name": "RunWithYamlTest__test_archive_includes_justification_report",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 493,
+              "line": 515,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5074,7 +5218,7 @@
             {
               "name": "RunWithYamlTest__test_gates_on_effective_coverage",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 448,
+              "line": 470,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5083,7 +5227,7 @@
             {
               "name": "RunWithYamlTest__test_justify_failure_is_an_error_not_a_verdict",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 473,
+              "line": 495,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5092,7 +5236,7 @@
             {
               "name": "RunWithYamlTest__test_missing_summary_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 480,
+              "line": 502,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5101,7 +5245,7 @@
             {
               "name": "RunWithYamlTest__test_missing_yaml_is_an_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 467,
+              "line": 489,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5110,7 +5254,7 @@
             {
               "name": "RunWithYamlTest__test_tools_receive_workspace_relative_inputs",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 456,
+              "line": 478,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5119,7 +5263,7 @@
             {
               "name": "MainTest__test_end_to_end_exit_codes",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 512,
+              "line": 534,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5128,7 +5272,7 @@
             {
               "name": "MainTest__test_generate_error_maps_to_exit_error",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 506,
+              "line": 528,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
@@ -5137,7 +5281,7 @@
             {
               "name": "MainTest__test_requires_build_workspace_directory",
               "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-              "line": 502,
+              "line": 524,
               "need": "tool_req__coverage_gate_exit_codes",
               "verify_type": "partially",
               "result": "passed",
