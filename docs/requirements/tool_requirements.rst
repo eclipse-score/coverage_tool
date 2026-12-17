@@ -122,9 +122,7 @@ workaround.
        `#112 <https://github.com/eclipse-score/coverage_tool/issues/112>`_
    * - :need:`tool_req__coverage_gate`
      - The effective gate compares a percentage floored to two decimals.
-       Coverage and threshold are compared as binary floating-point numbers.
-     - `#17 <https://github.com/eclipse-score/coverage_tool/issues/17>`_,
-       `#108 <https://github.com/eclipse-score/coverage_tool/issues/108>`_
+     - `#17 <https://github.com/eclipse-score/coverage_tool/issues/17>`_
    * - :need:`tool_req__coverage_reports`
      - The gcov HTML report does not mark justified branch directions. A
        source that cannot be staged gets no HTML page.

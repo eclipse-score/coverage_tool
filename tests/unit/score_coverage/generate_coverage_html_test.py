@@ -29,6 +29,7 @@ import tempfile
 import unittest
 import zipfile
 from contextlib import redirect_stderr, redirect_stdout
+from fractions import Fraction
 from pathlib import Path
 from unittest import mock
 
@@ -88,23 +89,77 @@ def _run(root: Path, argv, environ) -> tuple:
 @verifies("tool_req__coverage_gate", derivation="boundary-values")
 class ParseThresholdTest(unittest.TestCase):
     def test_default_is_100(self):
-        self.assertEqual(gch.parse_threshold(None), 100.0)
-        self.assertEqual(gch.parse_threshold(""), 100.0)
-        self.assertEqual(gch.parse_threshold("  "), 100.0)
+        self.assertEqual(gch.parse_threshold(None), Fraction(100))
+        self.assertEqual(gch.parse_threshold(""), Fraction(100))
+        self.assertEqual(gch.parse_threshold("  "), Fraction(100))
+        self.assertIsInstance(gch.parse_threshold(None), Fraction)
 
     def test_numbers(self):
-        self.assertEqual(gch.parse_threshold("85"), 85.0)
-        self.assertEqual(gch.parse_threshold("99.5"), 99.5)
-        self.assertEqual(gch.parse_threshold("0"), 0.0)
-        self.assertEqual(gch.parse_threshold("100"), 100.0)
+        self.assertEqual(gch.parse_threshold("85"), Fraction(85))
+        self.assertEqual(gch.parse_threshold("99.5"), Fraction(199, 2))
+        self.assertEqual(gch.parse_threshold("0"), Fraction(0))
+        self.assertEqual(gch.parse_threshold("100"), Fraction(100))
+        self.assertEqual(gch.parse_threshold("1e2"), Fraction(100))
+        self.assertIsInstance(gch.parse_threshold("85"), Fraction)
+
+    def test_decimal_text_is_taken_exactly(self):
+        # The double nearest to 99.995 is a different number than 99995/1000.
+        self.assertEqual(gch.parse_threshold("99.995"), Fraction(99995, 1000))
+
+    def test_more_digits_than_a_double_holds_are_honoured(self):
+        # As doubles these two thresholds are the same number, and so are the last one and 100.
+        self.assertEqual(gch.parse_threshold("33.33333333333333334"), Fraction(3333333333333333334, 10**17))
+        self.assertLess(gch.parse_threshold("33.33333333333333333"), gch.parse_threshold("33.33333333333333334"))
+        self.assertLess(gch.parse_threshold("99.99999999999999999999"), 100)
 
 
 @verifies("tool_req__coverage_no_verdict", derivation="boundary-values")
 class InvalidThresholdTest(unittest.TestCase):
     def test_garbage_is_an_error_not_a_permissive_gate(self):
-        for bad in ["abc", "85%", "1e999", "nan", "-1", "100.01", "inf"]:
+        for bad in ["abc", "85%", "1e999", "nan", "-1", "100.01", "inf", "1/2"]:
             with self.subTest(bad=bad), self.assertRaises(gch.GenerateError):
                 gch.parse_threshold(bad)
+
+    def test_message_tells_a_non_number_from_a_number_outside_the_range(self):
+        for bad in ["abc", "85%", "1/2"]:
+            with self.subTest(bad=bad), self.assertRaisesRegex(gch.GenerateError, "must be a number"):
+                gch.parse_threshold(bad)
+        # The last two leave the range by less than a double resolves: as doubles they are 100.0 and -0.0.
+        for bad in ["1e999", "nan", "inf", "-inf", "-1", "100.01", "100.00000000000000000001", "-1e-400"]:
+            with self.subTest(bad=bad), self.assertRaisesRegex(gch.GenerateError, r"must be within \[0, 100\]"):
+                gch.parse_threshold(bad)
+
+    def test_spellings_only_the_decimal_parser_would_read_stay_errors(self):
+        # Stray underscores and signalling NaNs were never numbers for the gate.
+        for bad in ["85_", "_85", "8__5", "_+5", "1._", "snan", "nan123"]:
+            with self.subTest(bad=bad), self.assertRaisesRegex(gch.GenerateError, "must be a number"):
+                gch.parse_threshold(bad)
+        # A single underscore between digits always was one.
+        self.assertEqual(gch.parse_threshold("8_5"), Fraction(85))
+
+    def test_exponent_beyond_the_decimal_range_is_an_error(self):
+        # float() reads the first three as 0 and the last as infinity; none has an exact value here.
+        for bad in [
+            "0e9999999999999999999",
+            "0e-9999999999999999999",
+            "1e-9999999999999999999",
+            "1e9999999999999999999",
+        ]:
+            with self.subTest(bad=bad), self.assertRaisesRegex(gch.GenerateError, "exponent out of range"):
+                gch.parse_threshold(bad)
+
+    def test_more_decimal_places_than_the_limit_are_an_error(self):
+        # The limit bounds the exact conversion: 1e-999999999 would become an integer of a billion digits.
+        self.assertEqual(gch.MAX_THRESHOLD_DECIMALS, 100)
+        for bad in ["1e-101", "0." + "0" * 100 + "1", "50." + "0" * 101, "0e-101", "1e-100000"]:
+            with (
+                self.subTest(bad=bad[:12]),
+                self.assertRaisesRegex(gch.GenerateError, "must not have more than 100 decimal places"),
+            ):
+                gch.parse_threshold(bad)
+        # Exactly 100 decimal places are read, with every digit.
+        self.assertEqual(gch.parse_threshold("1e-100"), Fraction(1, 10**100))
+        self.assertEqual(gch.parse_threshold("99." + "9" * 100), 100 - Fraction(1, 10**100))
 
 
 @verifies("tool_req__coverage_gate", "tool_req__coverage_no_verdict")
@@ -118,17 +173,24 @@ class RawLineCoverageTest(unittest.TestCase):
 
     def test_sums_all_records(self):
         lcov = _write(self.root / "lcov.dat", LCOV_25_PERCENT)
-        self.assertAlmostEqual(gch.raw_line_coverage_from_lcov(lcov), 25.0)
+        self.assertEqual(gch.raw_line_coverage_from_lcov(lcov), Fraction(25))
 
     def test_baseline_only_records_count_towards_the_denominator(self):
         lcov = _write(self.root / "lcov.dat", "SF:a\nLF:1\nLH:1\nend_of_record\nSF:b\nLF:1\nLH:0\nend_of_record\n")
-        self.assertAlmostEqual(gch.raw_line_coverage_from_lcov(lcov), 50.0)
+        self.assertEqual(gch.raw_line_coverage_from_lcov(lcov), Fraction(50))
 
     def test_result_is_not_rounded(self):
         lcov = _write(self.root / "lcov.dat", "SF:a\nLF:200000\nLH:199999\nend_of_record\n")
         pct = gch.raw_line_coverage_from_lcov(lcov)
-        self.assertLess(pct, 100.0)
-        self.assertEqual(f"{pct:.2f}", "100.00")  # the printed value rounds up, the gate value must not
+        self.assertLess(pct, 100)
+        self.assertEqual(f"{float(pct):.2f}", "100.00")  # the printed value rounds up, the gate value must not
+
+    def test_result_is_the_exact_ratio(self):
+        # 100/3 has neither a finite binary nor a finite decimal expansion: a float on the way changes the value.
+        lcov = _write(self.root / "lcov.dat", "SF:a\nLF:3\nLH:1\nend_of_record\n")
+        pct = gch.raw_line_coverage_from_lcov(lcov)
+        self.assertIsInstance(pct, Fraction)
+        self.assertEqual(pct, Fraction(100, 3))
 
     def test_missing_file(self):
         with self.assertRaises(gch.GenerateError):
@@ -164,11 +226,30 @@ class EffectiveLineCoverageTest(unittest.TestCase):
 
     def test_reads_summary_value(self):
         path = self._report({"summary": {"effective_line_coverage_pct": 61.76}})
-        self.assertEqual(gch.effective_line_coverage_from_report(path), 61.76)
+        # The double nearest to 61.76 is a different number than 6176/100.
+        self.assertEqual(gch.effective_line_coverage_from_report(path), Fraction(6176, 100))
 
     def test_integer_is_accepted(self):
         path = self._report({"summary": {"effective_line_coverage_pct": 100}})
-        self.assertEqual(gch.effective_line_coverage_from_report(path), 100.0)
+        pct = gch.effective_line_coverage_from_report(path)
+        self.assertIsInstance(pct, Fraction)
+        self.assertEqual(pct, Fraction(100))
+
+    def _literal(self, literal: str) -> Path:
+        return _write(self.root / "report.json", f'{{"summary": {{"effective_line_coverage_pct": {literal}}}}}')
+
+    def test_more_digits_than_a_double_holds_are_honoured(self):
+        # As a double this literal is 100.0.
+        pct = gch.effective_line_coverage_from_report(self._literal("99.99999999999999999"))
+        self.assertEqual(pct, Fraction(9999999999999999999, 10**17))
+        self.assertLess(pct, 100)
+
+    def test_literals_without_an_exact_value_yield_no_verdict(self):
+        # NaN and the infinities are no JSON, but Python reads them; the last exponent is
+        # beyond what the decimal module represents.
+        for literal in ["NaN", "Infinity", "-Infinity", "1e1000000000000000000"]:
+            with self.subTest(literal=literal), self.assertRaises(gch.GenerateError):
+                gch.effective_line_coverage_from_report(self._literal(literal))
 
     def test_missing_report(self):
         with self.assertRaises(gch.GenerateError):
@@ -191,12 +272,39 @@ class EffectiveLineCoverageTest(unittest.TestCase):
 
 @verifies("tool_req__coverage_gate", derivation="boundary-values")
 class GateTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _raw_verdict(self, hit: int, found: int, threshold: str) -> bool:
+        """The raw gate's verdict for LH/LF totals and a COVERAGE_THRESHOLD text, through all its primitives."""
+        lcov = _write(self.root / "lcov.dat", f"SF:a\nLF:{found}\nLH:{hit}\nend_of_record\n")
+        return gch.gate_passes(gch.raw_line_coverage_from_lcov(lcov), gch.parse_threshold(threshold))
+
     def test_boundaries(self):
-        self.assertTrue(gch.gate_passes(100.0, 100.0))
-        self.assertTrue(gch.gate_passes(85.0, 85.0))
-        self.assertTrue(gch.gate_passes(0.0, 0.0))
-        self.assertFalse(gch.gate_passes(99.995, 100.0))
-        self.assertFalse(gch.gate_passes(84.999, 85.0))
+        self.assertTrue(gch.gate_passes(Fraction(100), Fraction(100)))
+        self.assertTrue(gch.gate_passes(Fraction(85), Fraction(85)))
+        self.assertTrue(gch.gate_passes(Fraction(0), Fraction(0)))
+        self.assertFalse(gch.gate_passes(Fraction(99995, 1000), Fraction(100)))
+        self.assertFalse(gch.gate_passes(Fraction(84999, 1000), Fraction(85)))
+
+    def test_ratio_equal_to_the_threshold_passes_and_the_next_ratio_below_fails(self):
+        # 19999/20000 is exactly 99.995 %. The second ratio lies 5e-15 percentage points below
+        # it, closer than two doubles near 100 can be (1.4e-14).
+        self.assertTrue(self._raw_verdict(19999, 20000, "99.995"))
+        self.assertFalse(self._raw_verdict(19999 * 10**12 - 1, 20000 * 10**12, "99.995"))
+
+    def test_verdict_does_not_depend_on_how_a_float_percentage_would_be_formed(self):
+        # 57 / 100 * 100.0 is 56.99999999999999 while 100.0 * 57 / 100 is 57.0: a float
+        # gate decides this ratio, which equals the threshold, by its order of evaluation.
+        self.assertTrue(self._raw_verdict(57, 100, "57"))
+        # 100/3 and the first threshold are the same double (33.333333333333336): a float
+        # gate passes a ratio that lies below the threshold.
+        self.assertFalse(self._raw_verdict(1, 3, "33.33333333333333334"))
+        self.assertTrue(self._raw_verdict(1, 3, "33.33333333333333333"))
 
 
 class ParseArgsTest(unittest.TestCase):
@@ -269,6 +377,25 @@ class RunWithoutYamlTest(unittest.TestCase):
         self.assertEqual(rc, gch.EXIT_GATE_FAILED)
         rc, _, _ = _run(self.root, [], {"COVERAGE_THRESHOLD": "25"})
         self.assertEqual(rc, gch.EXIT_OK)
+
+    def test_gate_compares_exactly(self):
+        # 100/3 % against two thresholds that are the same double.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_workspace(Path(tmp), lcov="SF:a\nLF:3\nLH:1\nend_of_record\n")
+            rc, _, _ = _run(root, [], {"COVERAGE_THRESHOLD": "33.33333333333333333"})
+            self.assertEqual(rc, gch.EXIT_OK)
+            rc, _, _ = _run(root, [], {"COVERAGE_THRESHOLD": "33.33333333333333334"})
+            self.assertEqual(rc, gch.EXIT_GATE_FAILED)
+
+    def test_messages_show_the_values_as_before(self):
+        # Display only: the messages format coverage and threshold as doubles. Rounding the
+        # exact values instead would print 2.68 for 2.675 % and 10.0002 for this threshold.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_workspace(Path(tmp), lcov="SF:a\nLF:4000\nLH:107\nend_of_record\n")
+            rc, out, err = _run(root, [], {"COVERAGE_THRESHOLD": "10.00015"})
+            self.assertEqual(rc, gch.EXIT_GATE_FAILED)
+            self.assertIn("Raw line coverage: 2.67%", out)
+            self.assertIn("ERROR: Raw coverage 2.67% is below threshold 10.0001%", err)
 
     def test_invalid_threshold_is_an_error_before_any_output(self):
         with self.assertRaises(gch.GenerateError):
@@ -472,6 +599,18 @@ class RunWithYamlTest(unittest.TestCase):
         rc, _, err = self._run_yaml([], {"COVERAGE_THRESHOLD": "95"})
         self.assertEqual(rc, gch.EXIT_GATE_FAILED)
         self.assertIn("Effective coverage 90.00% is below threshold 95%", err)
+
+    def test_effective_gate_compares_exactly(self):
+        # As doubles both thresholds are 99.99, and that double is a different number than 9999/100.
+        rc, _, _ = self._run_yaml([], {"COVERAGE_THRESHOLD": "99.99"}, pct=99.99)
+        self.assertEqual(rc, gch.EXIT_OK)
+        rc, _, _ = self._run_yaml([], {"COVERAGE_THRESHOLD": "99.990000000000000001"}, pct=99.99)
+        self.assertEqual(rc, gch.EXIT_GATE_FAILED)
+
+    def test_effective_coverage_that_is_not_a_finite_number_is_an_error_not_a_verdict(self):
+        for pct in [float("nan"), float("inf"), float("-inf")]:
+            with self.subTest(pct=pct), self.assertRaises(gch.GenerateError):
+                self._run_yaml([], {"COVERAGE_THRESHOLD": "0"}, pct=pct)
 
     def test_tools_receive_workspace_relative_inputs(self):
         self._run_yaml(["--platform", "qnx"], {"COVERAGE_THRESHOLD": "0"})

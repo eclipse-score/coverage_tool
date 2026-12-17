@@ -44,10 +44,20 @@ from _blackbox_support import (
 
 # One coverage cell of the llvm-cov index page: "93.55% (17565/18777)".
 _INDEX_CELL = re.compile(rb"(\d+\.\d+)%\s*\((\d+)/(\d+)\)")
-# Wide enough to absorb floating-point evaluation (an ulp near 50 % is 1e-14),
-# narrow enough to expose a gate that compares values rounded to two decimals.
-# Replace by the exact boundary once the gate compares rationally (issue #108).
-_FLOAT_MARGIN = 1e-9
+# Fractional digits of the thresholds at the gate's boundary. A double holds about 17
+# significant digits, so only an exact comparison tells two neighbouring thresholds apart.
+_THRESHOLD_DIGITS = 30
+
+
+def _percent_steps(hit: int, found: int) -> int:
+    """The percentage 100 * hit / found in steps of 10^-30, rounded down; integer arithmetic only."""
+    return 100 * hit * 10**_THRESHOLD_DIGITS // found
+
+
+def _threshold(steps: int) -> str:
+    """A number of 10^-30 steps as the decimal text of a threshold, all 30 fractional digits written out."""
+    whole, fraction = divmod(steps, 10**_THRESHOLD_DIGITS)
+    return f"{whole}.{fraction:0{_THRESHOLD_DIGITS}d}"
 
 
 @verifies("tool_req__coverage_gate")
@@ -80,17 +90,20 @@ def _line_totals(llvm_lcov: dict[str, list[str]]) -> tuple[int, int]:
 
 @verifies("tool_req__coverage_gate")
 def test_raw_gate_compares_the_unrounded_lcov_percentage(raw_consumer: Path, line_totals: tuple[int, int]) -> None:
-    """A threshold just below the exact raw percentage passes, one just above it fails."""
+    """The last 30-digit threshold the exact raw percentage reaches passes, the next one fails."""
     hit, found = line_totals
-    exact = 100 * hit / found
-    if abs(exact - round(exact, 2)) <= _FLOAT_MARGIN:
+    if 10000 * hit % found == 0:
         pytest.fail("the fixture's raw coverage must not be a two-decimal value")
-    passing = run_cli(raw_consumer, threshold=repr(exact - _FLOAT_MARGIN))
+    steps = _percent_steps(hit, found)
+    reached, missed = _threshold(steps), _threshold(steps + 1)
+    if float(reached) != float(missed):
+        pytest.fail("both thresholds must be the same double, which no floating-point comparison can tell apart")
+    passing = run_cli(raw_consumer, threshold=reached)
     assert passing.returncode == 0, passing.stderr
-    failing = run_cli(raw_consumer, threshold=repr(exact + _FLOAT_MARGIN))
+    failing = run_cli(raw_consumer, threshold=missed)
     assert failing.returncode == 1, failing.stderr
     # Known deviation: the message rounds to nearest and can show more than the exact coverage.
-    assert f"Raw coverage {exact:.2f}% is below threshold" in failing.stderr
+    assert f"Raw coverage {100 * hit / found:.2f}% is below threshold" in failing.stderr
 
 
 @verifies("tool_req__coverage_gate")
@@ -103,13 +116,15 @@ def test_raw_gate_compares_the_unrounded_lcov_percentage(raw_consumer: Path, lin
 def test_effective_gate_compares_the_unrounded_percentage(
     justified_consumer: Path, line_totals: tuple[int, int]
 ) -> None:
-    """A threshold just below the exact effective percentage (one justified line) must pass like the raw gate."""
+    """The last 30-digit threshold the exact effective percentage (one justified line) reaches must pass."""
     hit, found = line_totals
-    exact = 100 * (hit + 1) / found
     floored = floored_percent(hit + 1, found)
-    if not floored < exact - _FLOAT_MARGIN:
-        pytest.fail("the fixture's effective coverage must lie clearly above its two-decimal floor")
-    result = run_cli(justified_consumer, "--yaml", EXAMPLE_JUSTIFICATIONS, threshold=repr(exact - _FLOAT_MARGIN))
+    steps = _percent_steps(hit + 1, found)
+    # The floored value reaches a threshold at the two-decimal floor as well: the test
+    # would then pass without the gate comparing the unrounded percentage.
+    if steps <= (10000 * (hit + 1) // found) * 10 ** (_THRESHOLD_DIGITS - 2):
+        pytest.fail("the threshold must lie above the two-decimal floor of the fixture's effective coverage")
+    result = run_cli(justified_consumer, "--yaml", EXAMPLE_JUSTIFICATIONS, threshold=_threshold(steps))
     if result.returncode != 0:
         require_symptom(result, 1, f"Effective coverage {floored:.2f}% is below threshold")
     assert result.returncode == 0, result.stderr

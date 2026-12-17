@@ -519,8 +519,11 @@ binaries.
 Without ``--yaml`` the gate compares the unrounded percentage: coverage that
 prints as 100.00 % but is below 100 fails a threshold of 100. With ``--yaml``
 it compares the effective percentage after rounding down to two decimals
-(see :doc:`known_problems`). Tests without instrumentation, for example
-Python tests, contribute no coverage data and do not fail the collection.
+(see :doc:`known_problems`). In both cases the comparison is exact: it uses
+rational arithmetic, not floating point, and honours every decimal place of
+the threshold, of which it may have up to 100. Tests without instrumentation,
+for example Python tests, contribute no coverage data and do not fail the
+collection.
 
 With ``--archive-dir`` or ``--archive`` the archive is assembled also when
 the gate fails. A missing test-logs directory is then an error (exit code

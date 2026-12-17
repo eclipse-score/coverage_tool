@@ -70,7 +70,7 @@ Cases are the results in the JUnit XML of a target, subtests included.
      - 53
      - justifications, totals, reports
    * - ``//tests/unit/score_coverage:generate_coverage_html_test``
-     - 65
+     - 115
      - gate, no_verdict, archive
    * - ``//tests/unit/score_coverage:coverage_summary_test``
      - 19

@@ -44,14 +44,18 @@ arguments rely on, which is why it lives in small pure functions here
 ``effective_line_coverage_from_report``, ``gate_passes``) that are unit tested
 independently of Bazel. The comparison uses the UNROUNDED percentage: a
 value printed as "100.00" but actually 99.995 must not pass a threshold of
-100.
+100. Coverage and threshold reach the comparison as exact rational numbers
+(``fractions.Fraction``), never as binary floating-point numbers: the verdict
+then depends neither on the order in which a percentage is evaluated nor on
+how a decimal threshold rounds to a double. ``float`` is left with two jobs
+outside the comparison: it decides which spellings of a threshold count as a
+number, and it formats the printed messages.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import shutil
 import sys
@@ -59,6 +63,8 @@ import tempfile
 import zipfile
 from collections.abc import Sequence
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from pathlib import Path
 
 from score_coverage import coverage_summary, effective_coverage, justify
@@ -67,7 +73,11 @@ EXIT_OK = 0
 EXIT_GATE_FAILED = 1
 EXIT_ERROR = 2
 
-DEFAULT_THRESHOLD = 100.0
+DEFAULT_THRESHOLD = Fraction(100)
+# Decimal places a threshold may be written with: far more than telling two
+# coverage ratios apart needs, and a bound for the exact conversion, which
+# for a threshold like 1e-999999999 would build an integer of a billion digits.
+MAX_THRESHOLD_DECIMALS = 100
 COVERAGE_REPORT_REL = Path("bazel-out/_coverage/_coverage_report.dat")
 
 
@@ -132,31 +142,51 @@ def parse_args(argv: Sequence[str] | None = None) -> Options:
 # -----------------------------------------------------------------------------
 
 
-def parse_threshold(value: str | None) -> float:
-    """Return the coverage threshold in percent.
+def parse_threshold(value: str | None) -> Fraction:
+    """Return the coverage threshold in percent as an exact rational number.
 
     ``None`` or an empty string means the default (100). Anything that is not
     a number in [0, 100] is an error: a misspelt threshold must never turn
     into a permissive gate.
+
+    The text is read as a decimal number, so every digit of the configured
+    threshold takes part in the comparison ("99.995" is 19999/200, not the
+    nearest double). It may have up to ``MAX_THRESHOLD_DECIMALS`` decimal
+    places.
     """
     if value is None or value.strip() == "":
         return DEFAULT_THRESHOLD
     try:
-        threshold = float(value)
+        # float() only decides which spellings are numbers, as it always did:
+        # Decimal alone would also take stray underscores ("85_", "_+5").
+        float(value)
     except ValueError as exc:
         raise GenerateError(f"COVERAGE_THRESHOLD must be a number, got {value!r}") from exc
-    if math.isnan(threshold) or not 0.0 <= threshold <= 100.0:
+    try:
+        threshold = Decimal(value)
+    except InvalidOperation as exc:
+        # An exponent beyond the range of the decimal module; float() reads it as 0 or infinity.
+        raise GenerateError(f"COVERAGE_THRESHOLD has an exponent out of range, got {value!r}") from exc
+    # Finiteness first: an ordering comparison with a decimal NaN raises.
+    if not threshold.is_finite() or not 0 <= threshold <= 100:
         raise GenerateError(f"COVERAGE_THRESHOLD must be within [0, 100], got {value!r}")
-    return threshold
+    exponent = threshold.as_tuple().exponent  # an int, because the number is finite
+    if isinstance(exponent, int) and exponent < -MAX_THRESHOLD_DECIMALS:
+        raise GenerateError(
+            f"COVERAGE_THRESHOLD must not have more than {MAX_THRESHOLD_DECIMALS} decimal places, got {value!r}"
+        )
+    return Fraction(threshold)
 
 
-def raw_line_coverage_from_lcov(lcov_path: Path) -> float:
-    """Sum LF/LH over all records of an LCOV file and return the percentage.
+def raw_line_coverage_from_lcov(lcov_path: Path) -> Fraction:
+    """Sum LF/LH over all records of an LCOV file and return the exact percentage.
 
     The LCOV file (not llvm-cov's text summary) is used on purpose: it
     includes the baseline-only records of in-scope files no test links
     against, which the text summary omits. A file with no instrumented
     lines at all (LF total 0) yields no verdict and is an error.
+
+    The percentage is the rational number 100 * LH / LF; it is not rounded.
     """
     if not lcov_path.is_file():
         raise GenerateError(f"lcov_report/lcov.dat not found at {lcov_path}")
@@ -173,7 +203,7 @@ def raw_line_coverage_from_lcov(lcov_path: Path) -> float:
         raise GenerateError(f"could not compute raw line coverage from {lcov_path}: no instrumented lines")
     if lines_hit > lines_found:
         raise GenerateError(f"corrupt LCOV data in {lcov_path}: LH total {lines_hit} exceeds LF total {lines_found}")
-    return 100.0 * lines_hit / lines_found
+    return Fraction(100 * lines_hit, lines_found)
 
 
 def _lcov_int(record: str) -> int:
@@ -187,26 +217,38 @@ def _lcov_int(record: str) -> int:
     return number
 
 
-def effective_line_coverage_from_report(report_path: Path) -> float:
-    """Read the effective line coverage percentage from effective_coverage's report.json."""
+def effective_line_coverage_from_report(report_path: Path) -> Fraction:
+    """Read the effective line coverage percentage from effective_coverage's report.json.
+
+    The number is taken exactly as the report writes it, as a decimal literal,
+    not as the nearest double. Only an integer or decimal literal is a number
+    here: ``NaN`` and ``Infinity``, which the JSON module would also read,
+    yield no verdict and are errors.
+    """
     if not report_path.is_file():
         raise GenerateError(f"effective coverage report was not produced: {report_path}")
     try:
         with open(report_path, encoding="utf-8") as f:
-            report = json.load(f)
+            # parse_float sees every literal with a fraction or an exponent. NaN and
+            # the infinities bypass it and arrive as floats, which are rejected below.
+            report = json.load(f, parse_float=Decimal)
         value = report["summary"]["effective_line_coverage_pct"]
-    except (json.JSONDecodeError, KeyError, TypeError) as exc:
+    except (json.JSONDecodeError, InvalidOperation, KeyError, TypeError) as exc:
         raise GenerateError(
             f"effective coverage report {report_path} is missing summary.effective_line_coverage_pct"
         ) from exc
-    if not isinstance(value, int | float) or isinstance(value, bool):
+    if not isinstance(value, int | Decimal) or isinstance(value, bool):
         raise GenerateError(f"effective_line_coverage_pct in {report_path} is not a number: {value!r}")
-    return float(value)
+    return Fraction(value)
 
 
-def gate_passes(coverage_pct: float, threshold_pct: float) -> bool:
-    """The gate passes when the (unrounded) coverage reaches the threshold."""
-    return coverage_pct >= threshold_pct
+def gate_passes(coverage: Fraction, threshold: Fraction) -> bool:
+    """The gate passes when the (unrounded) coverage reaches the threshold.
+
+    Both values are exact percentages. This is the one comparison of the raw
+    and the effective gate.
+    """
+    return coverage >= threshold
 
 
 # -----------------------------------------------------------------------------
@@ -235,7 +277,7 @@ def extract_report(report_zip: Path, extract_dir: Path) -> None:
 
 def run_justifications(
     workspace: Path, yaml_rel: str, platform: str, output_dir: Path, justification_dir: Path
-) -> float:
+) -> Fraction:
     """Resolve justifications, post-process the HTML and return the effective line coverage."""
     yaml_path = workspace / yaml_rel
     if not yaml_path.is_file():
@@ -391,7 +433,7 @@ def run(opts: Options, workspace: Path, environ: dict | None = None) -> int:
         else:
             print("\nINFO: no --yaml given; justification processing skipped, gating on raw line coverage.")
             gate_pct = raw_line_coverage_from_lcov(lcov)
-            print(f"Raw line coverage: {gate_pct:.2f}%")
+            print(f"Raw line coverage: {float(gate_pct):.2f}%")
             gate_kind = "Raw"
 
         # The summary is emitted BEFORE the gate decides, so a failing gate
@@ -402,7 +444,7 @@ def run(opts: Options, workspace: Path, environ: dict | None = None) -> int:
             rc = EXIT_OK
         else:
             print(
-                f"ERROR: {gate_kind} coverage {gate_pct:.2f}% is below threshold {threshold:g}%",
+                f"ERROR: {gate_kind} coverage {float(gate_pct):.2f}% is below threshold {float(threshold):g}%",
                 file=sys.stderr,
             )
             rc = EXIT_GATE_FAILED
