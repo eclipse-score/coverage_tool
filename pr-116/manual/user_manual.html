@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=c1bc121d" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -58,8 +57,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'manual/user_manual';</script>
     <script>
@@ -491,7 +488,7 @@
                   
   <section id="adoption-guide">
 <h1>Adoption guide<a class="headerlink" href="#adoption-guide" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-c90c752c">
+<div class="need_container docutils container" id="SNCB-0743c818">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__coverage_user_manual">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -510,7 +507,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_coverage</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/implementation/implementation_workproducts.html#wp__sw_development_plan">wp__sw_development_plan</a></span></span></div>
 </span></div>
@@ -819,6 +817,7 @@ that built the tests. The example below uses SDP 8.0.5 on x86-64. Expose
     <span class="n">backend</span> <span class="o">=</span> <span class="s2">"gcov"</span><span class="p">,</span>
     <span class="n">coverage_scope</span> <span class="o">=</span> <span class="s2">":coverage_scope_qnx"</span><span class="p">,</span>  <span class="c1"># platform = the QNX platform, see step 3</span>
     <span class="n">gcov</span> <span class="o">=</span> <span class="s2">"@qnx_sdp_8_0_5_pkg//:gcov_x86_64"</span><span class="p">,</span>
+    <span class="n">exclude_throw_branches</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>  <span class="c1"># optional, see "Known differences" below</span>
     <span class="n">tags</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"manual"</span><span class="p">],</span>  <span class="c1"># keeps `bazel build //...` on a Linux host from fetching the QNX SDP</span>
 <span class="p">)</span>
 </pre></div>
@@ -865,14 +864,25 @@ bazel<span class="w"> </span>run<span class="w"> </span>@score_coverage//:genera
 </pre></div>
 </div>
 <p>Known differences to the LLVM backend: gcov has no lines for unused inline
-functions and for closing braces; gcov counts every conditional jump the
-compiler emits as a branch, including exception-handling edges, so branch
-percentages are structurally lower than LLVM’s; the report lists the
-toolchain’s line semantics, not LLVM’s, so the two reports are compared per
-file, not merged. Headers a workspace target vendors from an external
-repository are measured as long as the vendoring target is inside the
-instrumentation filter (Bazel’s collector keeps the sources of instrumented
-targets, external headers included).</p>
+functions and for closing braces; the report lists the toolchain’s line
+semantics, not LLVM’s, so the two reports are compared per file, not merged.
+Headers a workspace target vendors from an external repository are measured
+as long as the vendoring target is inside the instrumentation filter (Bazel’s
+collector keeps the sources of instrumented targets, external headers
+included).</p>
+<p>gcov counts every conditional jump the compiler emits as a branch, including
+the exception edge GCC adds to each call that may throw (marked <code class="docutils literal notranslate"><span class="pre">throw</span></code> in
+gcov’s output), so branch percentages are structurally lower than LLVM’s.
+Those edges are no decisions in the source and make lines without any
+conditional partially covered. With <code class="docutils literal notranslate"><span class="pre">exclude_throw_branches</span> <span class="pre">=</span> <span class="pre">True</span></code> on
+<code class="docutils literal notranslate"><span class="pre">score_coverage_reporter</span></code> the reporter removes them and reports the
+remaining branches. A line with an exception edge is left as reported when
+its branch layout is ambiguous: translation units of the scope disagree on
+which branch is the exception edge (a header inlined under different
+conditions), or the data holds a branch no translation unit of the scope
+reports. The reporter logs how many branches it removed and how many lines
+it left as reported. It does not recognise every ambiguous header line, see
+<a class="reference internal" href="known_problems.html"><span class="doc">Known problems</span></a>.</p>
 </section>
 <section id="step-5-optional-justifications">
 <h2>Step 5 (optional): justifications<a class="headerlink" href="#step-5-optional-justifications" title="Link to this heading">#</a></h2>
@@ -917,7 +927,8 @@ malformed <code class="docutils literal notranslate"><span class="pre">locations
 (inclusive). A location whose file does not exist is an error if its entry
 applies to the platform. A justified path and the source path of a report
 page match when they are equal or when one ends the other at a directory
-boundary: <code class="docutils literal notranslate"><span class="pre">bar.cpp</span></code> does not apply to <code class="docutils literal notranslate"><span class="pre">foobar.cpp</span></code>.</p>
+boundary: <code class="docutils literal notranslate"><span class="pre">bar.cpp</span></code> does not apply to <code class="docutils literal notranslate"><span class="pre">foobar.cpp</span></code>. A justification can
+therefore apply to another file of the same name (<a class="reference external" href="https://github.com/eclipse-score/coverage_tool/issues/113">issue #113</a>).</p>
 <p>How justifications count:</p>
 <ul class="simple">
 <li><p>A region justifies the lines strictly between <code class="docutils literal notranslate"><span class="pre">COV_JUSTIFIED_START</span></code> and
@@ -968,8 +979,11 @@ binaries.</p>
 <p>Without <code class="docutils literal notranslate"><span class="pre">--yaml</span></code> the gate compares the unrounded percentage: coverage that
 prints as 100.00 % but is below 100 fails a threshold of 100. With <code class="docutils literal notranslate"><span class="pre">--yaml</span></code>
 it compares the effective percentage after rounding down to two decimals
-(see <a class="reference internal" href="known_problems.html"><span class="doc">Known problems</span></a>). Tests without instrumentation, for example
-Python tests, contribute no coverage data and do not fail the collection.</p>
+(see <a class="reference internal" href="known_problems.html"><span class="doc">Known problems</span></a>). In both cases the comparison is exact: it uses
+rational arithmetic, not floating point, and honours every decimal place of
+the threshold, of which it may have up to 100. Tests without instrumentation,
+for example Python tests, contribute no coverage data and do not fail the
+collection.</p>
 <p>With <code class="docutils literal notranslate"><span class="pre">--archive-dir</span></code> or <code class="docutils literal notranslate"><span class="pre">--archive</span></code> the archive is assembled also when
 the gate fails. A missing test-logs directory is then an error (exit code
 <code class="docutils literal notranslate"><span class="pre">2</span></code>).</p>
@@ -1041,6 +1055,7 @@ with <code class="docutils literal notranslate"><span class="pre">--yaml</span><
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--archive-dir</span> <span class="pre">&lt;dir&gt;</span></code></p></td>
 <td><p>Assemble HTML report, <code class="docutils literal notranslate"><span class="pre">coverage_report.dat</span></code> (LCOV),
+<code class="docutils literal notranslate"><span class="pre">coverage_report.xml</span></code> (Cobertura),
 <code class="docutils literal notranslate"><span class="pre">unmapped_files.txt</span></code> (in-scope files without any coverage data),
 justification report and JUnit XMLs into <code class="docutils literal notranslate"><span class="pre">&lt;dir&gt;</span></code> for artifact upload.</p></td>
 </tr>
