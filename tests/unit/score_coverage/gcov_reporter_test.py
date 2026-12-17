@@ -26,7 +26,7 @@ from pathlib import Path
 from unittest import mock
 
 from score_coverage import gcov_reporter
-from score_coverage.gcov_reporter import FileRecord, parse_lcov, render_lcov
+from score_coverage.lcov import FileRecord, parse_lcov, render_lcov
 from score_coverage.reporter import FileSelection
 from tests.unit.score_coverage.report_zip import assert_cobertura_matches_lcov, cobertura_line_hits
 from tests.unit.score_coverage.traceability import verifies
@@ -165,49 +165,6 @@ def _fake_gcov(path: Path, payload: dict) -> Path:
     )
     path.chmod(path.stat().st_mode | stat.S_IXUSR)
     return path
-
-
-@verifies("tool_req__coverage_hit_counts")
-class ParseAndRenderLcovTest(unittest.TestCase):
-    def test_parse_records_lines_branches_functions(self):
-        rec = parse_lcov(LCOV_A)["src/a.cpp"]
-        self.assertEqual(rec.lines, {3: 2, 4: 1, 5: 0})
-        self.assertEqual(rec.branches, {(4, "0", "0"): 1, (4, "0", "1"): 0, (6, "0", "0"): None})
-        self.assertEqual(rec.functions, {"_Z1ai": (3, 2)})
-
-    def test_records_of_two_tests_are_summed(self):
-        merged = FileRecord()
-        merged.add(parse_lcov(LCOV_A)["src/a.cpp"])
-        merged.add(parse_lcov(LCOV_A_AGAIN)["src/a.cpp"])
-        self.assertEqual(merged.lines, {3: 3, 4: 1, 5: 1})
-        # a branch taken in either run is taken; a block never reached in both stays '-'
-        self.assertEqual(merged.branches, {(4, "0", "0"): 1, (4, "0", "1"): 1, (6, "0", "0"): None})
-        self.assertEqual(merged.functions, {"_Z1ai": (3, 3)})
-
-    def test_never_reached_plus_count_is_count(self):
-        rec = FileRecord(branches={(1, "0", "0"): None})
-        rec.add(FileRecord(branches={(1, "0", "0"): 2}))
-        self.assertEqual(rec.branches, {(1, "0", "0"): 2})
-
-    def test_render_round_trip_and_totals(self):
-        rec = parse_lcov(LCOV_A)["src/a.cpp"]
-        text = render_lcov({"src/a.cpp": rec})
-        self.assertEqual(parse_lcov(text)["src/a.cpp"], rec)
-        self.assertIn("LF:3\nLH:2\n", text)
-        self.assertIn("BRF:3\nBRH:1\n", text)
-        self.assertIn("BRDA:6,0,0,-\n", text)
-        self.assertIn("FNF:1\nFNH:1\n", text)
-
-    def test_zeroed_keeps_structure(self):
-        zero = parse_lcov(LCOV_A)["src/a.cpp"].zeroed()
-        self.assertEqual(zero.lines, {3: 0, 4: 0, 5: 0})
-        self.assertEqual(zero.branches, {(4, "0", "0"): 0, (4, "0", "1"): 0, (6, "0", "0"): None})
-        self.assertEqual(zero.functions, {"_Z1ai": (3, 0)})
-
-    def test_negative_counts_are_clamped(self):
-        rec = parse_lcov("SF:x\nDA:1,-1\nBRDA:1,0,0,-3\nend_of_record\n")["x"]
-        self.assertEqual(rec.lines, {1: 0})
-        self.assertEqual(rec.branches, {(1, "0", "0"): 0})
 
 
 @verifies("tool_req__coverage_completeness", "tool_req__coverage_hit_counts")

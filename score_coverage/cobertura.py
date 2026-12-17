@@ -14,11 +14,13 @@
 
 Both reporters (LLVM and gcov) write ``lcov_report/lcov.dat``; this module
 renders the same data as ``cobertura_report/cobertura.xml`` so downstream tools
-need not care which backend produced it. Stdlib only.
+need not care which backend produced it. The LCOV text is read by the parser
+shared with the gcov reporter (``score_coverage.lcov``). Stdlib only.
 
 Mapping: one ``<package>`` per source directory, one ``<class>`` per source
 file. ``DA`` becomes ``<line>``, ``BRDA`` the branches of that line
-(``condition-coverage``). ``<methods>`` stays empty: ``FNDA`` counts function
+(``condition-coverage``); a branch that was never evaluated (``-``) is an
+uncovered condition. ``<methods>`` stays empty: ``FNDA`` counts function
 entries, not lines, so LCOV carries no line coverage per function.
 A line with ``BRDA`` but no ``DA`` still counts as executable, with the highest
 branch count as its hits, so that the ``<line>`` elements and the totals agree.
@@ -26,43 +28,12 @@ Records of the same ``SF`` path are summed. The ``timestamp`` is fixed at 0 so
 the output is reproducible.
 """
 
-from dataclasses import dataclass, field
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from score_coverage.lcov import FileRecord, parse_lcov
+
 COBERTURA_VERSION = "1.0"
-
-
-@dataclass
-class _File:
-    """Coverage of one source file as read from LCOV."""
-
-    lines: dict[int, int] = field(default_factory=dict)
-    """line -> execution count."""
-    branches: dict[int, dict[tuple[str, str], int]] = field(default_factory=dict)
-    """line -> {(block, branch): taken count}; never-evaluated ('-') counts as 0."""
-
-
-def parse_lcov(content: str) -> dict[str, _File]:
-    """Parse LCOV text into ``{SF path: _File}``; records of one path are summed."""
-    files: dict[str, _File] = {}
-    current: _File | None = None
-    for raw in content.splitlines():
-        line = raw.strip()
-        if line.startswith("SF:"):
-            current = files.setdefault(line[3:], _File())
-        elif line == "end_of_record":
-            current = None
-        elif current is None:
-            continue
-        elif line.startswith("DA:"):
-            number, hits = line[3:].split(",")[:2]
-            current.lines[int(number)] = current.lines.get(int(number), 0) + max(0, int(hits))
-        elif line.startswith("BRDA:"):
-            number, block, branch, taken = line[5:].split(",", 3)
-            per_line = current.branches.setdefault(int(number), {})
-            per_line[(block, branch)] = per_line.get((block, branch), 0) + (0 if taken == "-" else max(0, int(taken)))
-    return files
 
 
 def _rate(covered: int, valid: int) -> str:
@@ -74,15 +45,24 @@ def _line_branches(branches: dict[tuple[str, str], int]) -> tuple[int, int]:
     return sum(1 for hits in branches.values() if hits > 0), len(branches)
 
 
-def _class_element(name: str, file: _File) -> tuple[ET.Element, int, int, int, int]:
+def _branches_by_line(record: FileRecord) -> dict[int, dict[tuple[str, str], int]]:
+    """line -> {(block, branch): taken count}; a never-evaluated branch ('-') counts as 0."""
+    by_line: dict[int, dict[tuple[str, str], int]] = {}
+    for (number, block, branch), taken in record.branches.items():
+        by_line.setdefault(number, {})[(block, branch)] = taken or 0
+    return by_line
+
+
+def _class_element(name: str, record: FileRecord) -> tuple[ET.Element, int, int, int, int]:
     """``<class>`` element plus (lines covered, lines valid, branches covered, branches valid)."""
+    branches = _branches_by_line(record)
     # A line with branch data but no DA ran at least as often as its most taken
     # branch; counting it keeps the <line> elements and the totals consistent.
-    line_hits = {number: max(per_line.values()) for number, per_line in file.branches.items()} | file.lines
+    line_hits = {number: max(per_line.values()) for number, per_line in branches.items()} | record.lines
     lines_valid = len(line_hits)
     lines_covered = sum(1 for hits in line_hits.values() if hits > 0)
-    branches_covered = sum(_line_branches(b)[0] for b in file.branches.values())
-    branches_valid = sum(len(b) for b in file.branches.values())
+    branches_covered = sum(_line_branches(b)[0] for b in branches.values())
+    branches_valid = sum(len(b) for b in branches.values())
     cls = ET.Element(
         "class",
         name=name.replace("/", "."),
@@ -97,7 +77,7 @@ def _class_element(name: str, file: _File) -> tuple[ET.Element, int, int, int, i
     lines_el = ET.SubElement(cls, "lines")
     for number in sorted(line_hits):
         attrs = {"number": str(number), "hits": str(line_hits[number]), "branch": "false"}
-        per_line = file.branches.get(number)
+        per_line = branches.get(number)
         if per_line:
             covered, total = _line_branches(per_line)
             attrs["branch"] = "true"

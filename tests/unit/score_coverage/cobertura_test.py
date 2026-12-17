@@ -19,7 +19,7 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from score_coverage.cobertura import lcov_to_cobertura, parse_lcov, write_cobertura
+from score_coverage.cobertura import lcov_to_cobertura, write_cobertura
 from tests.unit.score_coverage.traceability import verifies
 
 LCOV = (
@@ -42,21 +42,6 @@ def _convert(lcov: str = LCOV) -> ET.Element:
 
 
 @verifies("tool_req__coverage_reports")
-class ParseTest(unittest.TestCase):
-    def test_records_of_the_same_file_are_summed(self):
-        files = parse_lcov(LCOV)
-        self.assertEqual(sorted(files), ["rust/main.rs", "src/foo/a.cpp"])
-        self.assertEqual(files["src/foo/a.cpp"].lines, {3: 2, 4: 2, 9: 1})
-
-    def test_never_evaluated_branch_counts_as_zero(self):
-        self.assertEqual(parse_lcov(LCOV)["src/foo/a.cpp"].branches[9], {("0", "0"): 0})
-
-    def test_negative_counts_are_clamped_and_stray_lines_ignored(self):
-        files = parse_lcov("DA:1,1\nSF:x\nDA:1,-1\nend_of_record\nDA:2,2\n")
-        self.assertEqual(files["x"].lines, {1: 0})
-
-
-@verifies("tool_req__coverage_reports")
 class ConvertTest(unittest.TestCase):
     def test_totals(self):
         root = _convert()
@@ -75,11 +60,32 @@ class ConvertTest(unittest.TestCase):
         self.assertIsNotNone(cls)
         self.assertEqual(cls.get("filename") if cls is not None else None, "src/foo/a.cpp")
 
+    def test_records_of_the_same_file_are_summed_into_one_class(self):
+        root = _convert()
+        classes = {cls.get("filename", ""): cls for cls in root.iter("class")}
+        self.assertEqual(sorted(classes), ["rust/main.rs", "src/foo/a.cpp"])
+        hits = {line.get("number"): line.get("hits") for line in classes["src/foo/a.cpp"].iter("line")}
+        self.assertEqual(hits, {"3": "2", "4": "2", "9": "1"})
+
     def test_branch_line_has_condition_coverage(self):
         root = _convert()
         line = next(el for el in root.iter("line") if el.get("number") == "4" and el.get("branch") == "true")
         self.assertEqual(line.get("condition-coverage"), "50% (1/2)")
         self.assertEqual([c.get("coverage") for c in line.iter("condition")], ["100%", "0%"])
+
+    def test_never_evaluated_branch_is_an_uncovered_condition(self):
+        root = _convert()
+        line = next(el for el in root.iter("line") if el.get("number") == "9")
+        self.assertEqual((line.get("hits"), line.get("condition-coverage")), ("1", "0% (0/1)"))
+        self.assertEqual([c.get("coverage") for c in line.iter("condition")], ["0%"])
+
+    def test_condition_numbers_do_not_depend_on_the_order_of_the_brda_lines(self):
+        # Conditions are numbered by sorted (block, branch) id, whatever the order in the LCOV data.
+        root = _convert("SF:a.c\nDA:5,1\nBRDA:5,1,0,0\nBRDA:5,0,0,4\nBRDA:5,0,1,2\nend_of_record\n")
+        conditions = root.findall("packages/package/classes/class/lines/line/conditions/condition")
+        self.assertEqual(
+            [(c.get("number"), c.get("coverage")) for c in conditions], [("0", "100%"), ("1", "100%"), ("2", "0%")]
+        )
 
     def test_functions_give_no_methods(self):
         # FNDA counts function entries, not lines; a method line-rate derived from it would be invented.

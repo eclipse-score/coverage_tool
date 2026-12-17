@@ -42,6 +42,15 @@ score_pytest(
 )
 
 score_pytest(
+    name = "lcov_test",
+    srcs = ["lcov_test.py"],
+    deps = [
+        ":traceability",
+        "//score_coverage:lcov",
+    ],
+)
+
+score_pytest(
     name = "cobertura_test",
     srcs = ["cobertura_test.py"],
     deps = [
@@ -67,6 +76,7 @@ score_pytest(
         ":report_zip",
         ":traceability",
         "//score_coverage:gcov_reporter",
+        "//score_coverage:lcov",
     ],
 )
 

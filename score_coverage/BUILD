@@ -49,11 +49,20 @@ py_binary(
     ],
 )
 
+# LCOV records, parser and renderer shared by the gcov reporter and the
+# Cobertura conversion. Stdlib only.
+py_library(
+    name = "lcov",
+    srcs = ["lcov.py"],
+    imports = [".."],
+)
+
 # LCOV -> Cobertura XML conversion used by both reporters. Stdlib only.
 py_library(
     name = "cobertura",
     srcs = ["cobertura.py"],
     imports = [".."],
+    deps = [":lcov"],
 )
 
 py_binary(
@@ -62,6 +71,7 @@ py_binary(
     imports = [".."],
     deps = [
         ":cobertura",
+        ":lcov",
         ":reporter",
         "@rules_python//python/runfiles",
         requirement("gcovr"),

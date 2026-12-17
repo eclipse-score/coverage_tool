@@ -58,8 +58,11 @@ Cases are the results in the JUnit XML of a target, subtests included.
      - 75
      - scope, completeness, hit_counts, no_verdict, reports, warnings
    * - ``//tests/unit/score_coverage:gcov_reporter_test``
-     - 31
+     - 25
      - completeness, hit_counts, reports
+   * - ``//tests/unit/score_coverage:lcov_test``
+     - 31
+     - hit_counts, reports
    * - ``//tests/unit/score_coverage:cobertura_test``
      - 12
      - reports

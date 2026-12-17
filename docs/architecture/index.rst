@@ -413,6 +413,8 @@ runtime counters supplies the baseline. On QNX, the runner sets
 host's ``COVERAGE_DIR``. Bazel's existing collector then handles the per-test
 conversion to LCOV. ``gcov_reporter.py`` merges these per-test LCOV records,
 adds baseline-only files and uses gcovr to render HTML and the text summary.
+It reads and writes LCOV through ``score_coverage/lcov.py``, the record parser
+that the Cobertura conversion uses as well.
 Baseline data is never added to a file that has test data. A ``.gcno`` file
 that the scope lists but that is missing is an error; a ``gcov`` failure on
 one notes file is reported and does not abort the run.
