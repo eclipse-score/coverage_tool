@@ -298,5 +298,9 @@
   {
     "version": "pr-118",
     "url": "https://eclipse-score.github.io/coverage_tool/pr-118/"
+  },
+  {
+    "version": "pr-119",
+    "url": "https://eclipse-score.github.io/coverage_tool/pr-119/"
   }
 ]
