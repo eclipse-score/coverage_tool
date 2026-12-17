@@ -488,7 +488,7 @@
                   
   <section id="adoption-guide">
 <h1>Adoption guide<a class="headerlink" href="#adoption-guide" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-9e9746c4">
+<div class="need_container docutils container" id="SNCB-e8435689">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__coverage_user_manual">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -979,8 +979,11 @@ binaries.</p>
 <p>Without <code class="docutils literal notranslate"><span class="pre">--yaml</span></code> the gate compares the unrounded percentage: coverage that
 prints as 100.00 % but is below 100 fails a threshold of 100. With <code class="docutils literal notranslate"><span class="pre">--yaml</span></code>
 it compares the effective percentage after rounding down to two decimals
-(see <a class="reference internal" href="known_problems.html"><span class="doc">Known problems</span></a>). Tests without instrumentation, for example
-Python tests, contribute no coverage data and do not fail the collection.</p>
+(see <a class="reference internal" href="known_problems.html"><span class="doc">Known problems</span></a>). In both cases the comparison is exact: it uses
+rational arithmetic, not floating point, and honours every decimal place of
+the threshold, of which it may have up to 100. Tests without instrumentation,
+for example Python tests, contribute no coverage data and do not fail the
+collection.</p>
 <p>With <code class="docutils literal notranslate"><span class="pre">--archive-dir</span></code> or <code class="docutils literal notranslate"><span class="pre">--archive</span></code> the archive is assembled also when
 the gate fails. A missing test-logs directory is then an error (exit code
 <code class="docutils literal notranslate"><span class="pre">2</span></code>).</p>

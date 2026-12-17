@@ -2394,9 +2394,37 @@
     "FullyVerifies": null
   },
   {
+    "name": "ParseThresholdTest__test_decimal_text_is_taken_exactly",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "105",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "boundary-values",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_gate",
+    "FullyVerifies": null
+  },
+  {
     "name": "ParseThresholdTest__test_default_is_100",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "90",
+    "line": "91",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "boundary-values",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_gate",
+    "FullyVerifies": null
+  },
+  {
+    "name": "ParseThresholdTest__test_more_digits_than_a_double_holds_are_honoured",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "109",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2410,7 +2438,7 @@
   {
     "name": "ParseThresholdTest__test_numbers",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "95",
+    "line": "97",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2422,9 +2450,65 @@
     "FullyVerifies": null
   },
   {
+    "name": "InvalidThresholdTest__test_exponent_beyond_the_decimal_range_is_an_error",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "140",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "boundary-values",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_no_verdict",
+    "FullyVerifies": null
+  },
+  {
     "name": "InvalidThresholdTest__test_garbage_is_an_error_not_a_permissive_gate",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "104",
+    "line": "118",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "boundary-values",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_no_verdict",
+    "FullyVerifies": null
+  },
+  {
+    "name": "InvalidThresholdTest__test_message_tells_a_non_number_from_a_number_outside_the_range",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "123",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "boundary-values",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_no_verdict",
+    "FullyVerifies": null
+  },
+  {
+    "name": "InvalidThresholdTest__test_more_decimal_places_than_the_limit_are_an_error",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "151",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "boundary-values",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_no_verdict",
+    "FullyVerifies": null
+  },
+  {
+    "name": "InvalidThresholdTest__test_spellings_only_the_decimal_parser_would_read_stay_errors",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "132",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2438,7 +2522,7 @@
   {
     "name": "RawLineCoverageTest__test_baseline_only_records_count_towards_the_denominator",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "123",
+    "line": "178",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2452,7 +2536,7 @@
   {
     "name": "RawLineCoverageTest__test_corrupt_records_are_errors",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "145",
+    "line": "207",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2466,7 +2550,7 @@
   {
     "name": "RawLineCoverageTest__test_missing_file",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "133",
+    "line": "195",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2480,7 +2564,7 @@
   {
     "name": "RawLineCoverageTest__test_no_instrumented_lines_is_an_error",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "137",
+    "line": "199",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2494,7 +2578,21 @@
   {
     "name": "RawLineCoverageTest__test_result_is_not_rounded",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "127",
+    "line": "182",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_gate, tool_req__coverage_no_verdict",
+    "FullyVerifies": null
+  },
+  {
+    "name": "RawLineCoverageTest__test_result_is_the_exact_ratio",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "188",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2508,7 +2606,7 @@
   {
     "name": "RawLineCoverageTest__test_sums_all_records",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "119",
+    "line": "174",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2522,7 +2620,21 @@
   {
     "name": "EffectiveLineCoverageTest__test_integer_is_accepted",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "169",
+    "line": "232",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_gate, tool_req__coverage_no_verdict",
+    "FullyVerifies": null
+  },
+  {
+    "name": "EffectiveLineCoverageTest__test_literals_without_an_exact_value_yield_no_verdict",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "247",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2536,7 +2648,7 @@
   {
     "name": "EffectiveLineCoverageTest__test_malformed_reports",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "177",
+    "line": "258",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2550,7 +2662,21 @@
   {
     "name": "EffectiveLineCoverageTest__test_missing_report",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "173",
+    "line": "254",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_gate, tool_req__coverage_no_verdict",
+    "FullyVerifies": null
+  },
+  {
+    "name": "EffectiveLineCoverageTest__test_more_digits_than_a_double_holds_are_honoured",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "241",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2564,7 +2690,7 @@
   {
     "name": "EffectiveLineCoverageTest__test_reads_summary_value",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "165",
+    "line": "227",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2578,7 +2704,35 @@
   {
     "name": "GateTest__test_boundaries",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "194",
+    "line": "287",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "boundary-values",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_gate",
+    "FullyVerifies": null
+  },
+  {
+    "name": "GateTest__test_ratio_equal_to_the_threshold_passes_and_the_next_ratio_below_fails",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "294",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "boundary-values",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_gate",
+    "FullyVerifies": null
+  },
+  {
+    "name": "GateTest__test_verdict_does_not_depend_on_how_a_float_percentage_would_be_formed",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "300",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2592,7 +2746,7 @@
   {
     "name": "ParseArgsTest__test_all_flags",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "215",
+    "line": "323",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2606,7 +2760,7 @@
   {
     "name": "ParseArgsTest__test_defaults",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "203",
+    "line": "311",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2620,7 +2774,7 @@
   {
     "name": "ParseArgsTest__test_unknown_platform_rejected",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "240",
+    "line": "348",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2634,7 +2788,7 @@
   {
     "name": "RunWithoutYamlTest__test_archive_dir_layout",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "342",
+    "line": "469",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2648,7 +2802,7 @@
   {
     "name": "RunWithoutYamlTest__test_archive_is_still_produced_when_gate_fails",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "381",
+    "line": "508",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2662,7 +2816,7 @@
   {
     "name": "RunWithoutYamlTest__test_archive_without_cobertura_from_an_older_reporter",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "361",
+    "line": "488",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2676,7 +2830,7 @@
   {
     "name": "RunWithoutYamlTest__test_archive_zip_layout",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "370",
+    "line": "497",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2690,7 +2844,7 @@
   {
     "name": "RunWithoutYamlTest__test_custom_output_dir_and_platform_default",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "278",
+    "line": "405",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2704,7 +2858,21 @@
   {
     "name": "RunWithoutYamlTest__test_explicit_summary_md_wins_over_step_summary",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "307",
+    "line": "434",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_gate, tool_req__coverage_archive",
+    "FullyVerifies": null
+  },
+  {
+    "name": "RunWithoutYamlTest__test_gate_compares_exactly",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "381",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2718,7 +2886,7 @@
   {
     "name": "RunWithoutYamlTest__test_gate_fails_at_default_threshold",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "262",
+    "line": "370",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2732,7 +2900,7 @@
   {
     "name": "RunWithoutYamlTest__test_gate_fails_exactly_below_threshold",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "267",
+    "line": "375",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2746,7 +2914,7 @@
   {
     "name": "RunWithoutYamlTest__test_gate_passes_at_low_threshold_and_writes_html",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "256",
+    "line": "364",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2760,7 +2928,7 @@
   {
     "name": "RunWithoutYamlTest__test_github_step_summary_is_appended_not_overwritten",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "298",
+    "line": "425",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2774,7 +2942,21 @@
   {
     "name": "RunWithoutYamlTest__test_invalid_threshold_is_an_error_before_any_output",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "273",
+    "line": "400",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_gate, tool_req__coverage_archive",
+    "FullyVerifies": null
+  },
+  {
+    "name": "RunWithoutYamlTest__test_messages_show_the_values_as_before",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "390",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2788,7 +2970,7 @@
   {
     "name": "RunWithoutYamlTest__test_missing_testlogs_when_archiving_is_an_error",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "386",
+    "line": "513",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2802,7 +2984,7 @@
   {
     "name": "RunWithoutYamlTest__test_missing_unmapped_list_is_tolerated",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "333",
+    "line": "460",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2816,7 +2998,7 @@
   {
     "name": "RunWithoutYamlTest__test_stale_output_dir_is_replaced",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "286",
+    "line": "413",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2830,7 +3012,7 @@
   {
     "name": "RunWithoutYamlTest__test_summary_md_is_written_even_when_gate_fails",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "291",
+    "line": "418",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2844,7 +3026,7 @@
   {
     "name": "RunWithoutYamlTest__test_unmapped_files_are_reported_summarised_and_archived",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "313",
+    "line": "440",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2858,7 +3040,7 @@
   {
     "name": "RunInputValidationTest__test_lcov_with_no_instrumented_lines_yields_no_verdict",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "416",
+    "line": "543",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2872,7 +3054,7 @@
   {
     "name": "RunInputValidationTest__test_missing_report",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "402",
+    "line": "529",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2886,7 +3068,7 @@
   {
     "name": "RunInputValidationTest__test_report_is_not_a_zip",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "406",
+    "line": "533",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2900,7 +3082,7 @@
   {
     "name": "RunInputValidationTest__test_zip_without_html_report",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "411",
+    "line": "538",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2914,7 +3096,35 @@
   {
     "name": "RunWithYamlTest__test_archive_includes_justification_report",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "513",
+    "line": "652",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_gate, tool_req__coverage_no_verdict, tool_req__coverage_archive",
+    "FullyVerifies": null
+  },
+  {
+    "name": "RunWithYamlTest__test_effective_coverage_that_is_not_a_finite_number_is_an_error_not_a_verdict",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "610",
+    "result": "passed",
+    "repo_name": "score_coverage",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "tool_req__coverage_gate, tool_req__coverage_no_verdict, tool_req__coverage_archive",
+    "FullyVerifies": null
+  },
+  {
+    "name": "RunWithYamlTest__test_effective_gate_compares_exactly",
+    "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
+    "line": "603",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2928,7 +3138,7 @@
   {
     "name": "RunWithYamlTest__test_gates_on_effective_coverage",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "468",
+    "line": "595",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2942,7 +3152,7 @@
   {
     "name": "RunWithYamlTest__test_justify_failure_is_an_error_not_a_verdict",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "493",
+    "line": "632",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2956,7 +3166,7 @@
   {
     "name": "RunWithYamlTest__test_missing_summary_is_an_error",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "500",
+    "line": "639",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2970,7 +3180,7 @@
   {
     "name": "RunWithYamlTest__test_missing_yaml_is_an_error",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "487",
+    "line": "626",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2984,7 +3194,7 @@
   {
     "name": "RunWithYamlTest__test_tools_receive_workspace_relative_inputs",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "476",
+    "line": "615",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -2998,7 +3208,7 @@
   {
     "name": "MainTest__test_end_to_end_exit_codes",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "532",
+    "line": "671",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -3012,7 +3222,7 @@
   {
     "name": "MainTest__test_generate_error_maps_to_exit_error",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "526",
+    "line": "665",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -3026,7 +3236,7 @@
   {
     "name": "MainTest__test_requires_build_workspace_directory",
     "file": "tests/unit/score_coverage/generate_coverage_html_test.py",
-    "line": "522",
+    "line": "661",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -4734,7 +4944,7 @@
   {
     "name": "test_raw_llvm_gate_rejects_high_threshold",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "53",
+    "line": "63",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -4748,7 +4958,7 @@
   {
     "name": "test_raw_gate_compares_the_unrounded_lcov_percentage",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "81",
+    "line": "91",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -4762,7 +4972,7 @@
   {
     "name": "test_effective_gate_compares_the_unrounded_percentage",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "96",
+    "line": "109",
     "result": "skipped",
     "repo_name": "score_coverage",
     "hash": "",
@@ -4776,7 +4986,7 @@
   {
     "name": "test_threshold_outside_the_percent_range_yields_no_verdict[negative]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "118",
+    "line": "133",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -4790,7 +5000,7 @@
   {
     "name": "test_threshold_outside_the_percent_range_yields_no_verdict[above-100]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "118",
+    "line": "133",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -4804,7 +5014,7 @@
   {
     "name": "test_threshold_outside_the_percent_range_yields_no_verdict[nan]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "118",
+    "line": "133",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -4818,7 +5028,7 @@
   {
     "name": "test_threshold_outside_the_percent_range_yields_no_verdict[inf]",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "118",
+    "line": "133",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -4832,7 +5042,7 @@
   {
     "name": "test_missing_threshold_defaults_to_100_percent",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "128",
+    "line": "143",
     "result": "passed",
     "repo_name": "score_coverage",
     "hash": "",
@@ -4846,7 +5056,7 @@
   {
     "name": "test_effective_gate_does_not_pass_on_html_totals_that_omit_baseline_files",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "193",
+    "line": "208",
     "result": "skipped",
     "repo_name": "score_coverage",
     "hash": "",
@@ -4860,7 +5070,7 @@
   {
     "name": "test_effective_gate_without_html_totals_yields_no_verdict",
     "file": "tests/end_to_end/tests/test_llvm_gates.py",
-    "line": "226",
+    "line": "241",
     "result": "skipped",
     "repo_name": "score_coverage",
     "hash": "",
