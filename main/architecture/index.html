@@ -480,7 +480,7 @@
                   
   <section id="architecture">
 <h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-da57e836">
+<div class="need_container docutils container" id="SNCB-6e35f252">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__coverage_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -829,6 +829,8 @@ runtime counters supplies the baseline. On QNX, the runner sets
 host’s <code class="docutils literal notranslate"><span class="pre">COVERAGE_DIR</span></code>. Bazel’s existing collector then handles the per-test
 conversion to LCOV. <code class="docutils literal notranslate"><span class="pre">gcov_reporter.py</span></code> merges these per-test LCOV records,
 adds baseline-only files and uses gcovr to render HTML and the text summary.
+It reads and writes LCOV through <code class="docutils literal notranslate"><span class="pre">score_coverage/lcov.py</span></code>, the record parser
+that the Cobertura conversion uses as well.
 Baseline data is never added to a file that has test data. A <code class="docutils literal notranslate"><span class="pre">.gcno</span></code> file
 that the scope lists but that is missing is an error; a <code class="docutils literal notranslate"><span class="pre">gcov</span></code> failure on
 one notes file is reported and does not abort the run.
