@@ -46,7 +46,7 @@ jobs:
       contents: read
       # Allows bazel.yml to prune replaced cache generations once it supports this.
       actions: write
-    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@f4b422435b639f87739f2b867ea80353c5711ae2 # bazel/dev
+    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@c66f4de43451ac4fbbb0b77df42498261d63daca # bazel/dev
     with:
       test-targets: //tests/end_to_end/tests:cpp_semantics_qnx_test
       # The outer pytest runs on Linux. Its nested Bazel invocation selects
